@@ -254,6 +254,69 @@
       border-color: var(--blue);
     }
 
+    /* Incoming from Balance Card & Button */
+    .incoming-card {
+      display: none;
+      background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+      border: 2px solid var(--teal);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.12);
+    }
+    .incoming-card.show {
+      display: block;
+    }
+    .incoming-card h4 {
+      margin: 0 0 8px;
+      font-size: 12.5px;
+      color: #0f766e;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .incoming-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #0f766e;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.08s ease;
+    }
+    .incoming-btn:hover {
+      background: #ccfbf1;
+    }
+    .incoming-btn:active {
+      transform: scale(0.98);
+    }
+    .incoming-btn small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .incoming-badge {
+      flex-shrink: 0;
+      background: var(--teal);
+      color: #ffffff;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
     /* Controls & Inputs */
     .sub-card {
       background: var(--panel-soft);
@@ -685,17 +748,14 @@
               <stop id="diffBotStop" offset="100%" stop-color="#bae6fd" stop-opacity="0.88" />
             </linearGradient>
 
-            <!-- Exact Interior ClipPath for Pear-Shaped Volumetric Flask -->
             <clipPath id="flaskInteriorClip">
               <path d="M286 72 L314 72 L314 178 C340 194 382 238 380 286 C379 308 360 322 336 322 L264 322 C240 322 221 308 220 286 C218 238 260 194 286 178 Z" />
             </clipPath>
 
-            <!-- Exact Interior ClipPath for Beaker -->
             <clipPath id="beakerInteriorClip">
               <path d="M225 132 L375 132 L375 308 Q375 322 361 322 L239 322 Q225 322 225 308 Z" />
             </clipPath>
 
-            <!-- ClipPath for Eye-Level Meniscus Loupe -->
             <clipPath id="loupeClip">
               <circle cx="536" cy="128" r="64" />
             </clipPath>
@@ -723,7 +783,7 @@
             <text x="300" y="317" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">BUZ BANYOSU (~2.0 °C)</text>
           </g>
 
-          <!-- Main Vessel Group (Scales subtly by volume & tilts on shake) -->
+          <!-- Main Vessel Group -->
           <g id="vesselScaleGroup" transform="translate(300,324) scale(1) translate(-300,-324)">
             <g id="vesselRoot">
               <g id="clippedInterior" clip-path="url(#flaskInteriorClip)">
@@ -763,7 +823,7 @@
             <g id="pourStreamLayer"></g>
           </g>
 
-          <!-- Steam Wisps (> 45°C) -->
+          <!-- Steam Wisps -->
           <g id="steamLayer" style="display:none;">
             <path class="steam-wisp" d="M292 64 Q285 48 295 34" fill="none" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round" />
             <path class="steam-wisp" d="M306 60 Q314 44 304 28" fill="none" stroke="#cbd5e1" stroke-width="2.6" stroke-linecap="round" style="animation-delay:0.45s;" />
@@ -787,7 +847,7 @@
             <rect x="122" y="80" width="16" height="14" rx="3" fill="#0f766e" />
           </g>
 
-          <!-- Eye-Level Meniscus Magnifier (Volumetric Flasks Only) -->
+          <!-- Eye-Level Meniscus Magnifier -->
           <g id="meniscusLoupeGroup">
             <line x1="318" y1="118" x2="472" y2="128" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 3" />
             <circle cx="536" cy="128" r="66" fill="#ffffff" stroke="#334155" stroke-width="3" />
@@ -810,7 +870,7 @@
         <button type="button" class="btn ghost" id="btnToggleIce">🧊 Buz Banyosu: Kapalı</button>
       </div>
 
-      <!-- Magnetic Stirrer RPM Slider (0–1200 RPM) -->
+      <!-- Magnetic Stirrer RPM Slider -->
       <div class="rpm-row">
         <span>🌀 Manyetik Karıştırıcı:</span>
         <input type="range" id="rpmSlider" min="0" max="1200" step="50" value="0" />
@@ -829,8 +889,17 @@
       </div>
     </section>
 
-    <!-- RIGHT COLUMN: Modes, Reagent Picker, Solvent, Metrics & Simple Export -->
+    <!-- RIGHT COLUMN -->
     <section class="card">
+      <!-- TERAZİDEN GELEN REAKTİF (AYRI BUTON ALANI) -->
+      <div class="incoming-card" id="incomingFromBalanceCard">
+        <h4>
+          <span>⚖️ Teraziden Gelen Reaktif</span>
+          <button type="button" class="btn ghost sm" id="btnDismissIncoming" style="padding:2px 8px; min-height:24px;">Temizle</button>
+        </h4>
+        <div id="incomingButtonsList" style="display:flex; flex-direction:column; gap:6px;"></div>
+      </div>
+
       <!-- Mode Tabs -->
       <div class="mode-tabs" id="modeTabsRow">
         <button type="button" class="mode-tab active" data-mode="solid">1. Katıdan Çözelti Hazırlama</button>
@@ -970,7 +1039,7 @@
         </div>
       </div>
 
-      <!-- Simple Outbound Bridge Export (Clean for final site merge) -->
+      <!-- Outbound Bridge Export -->
       <div class="sub-card">
         <h4>Hazırlanan Çözeltiyi Aktar</h4>
         <div class="field">
@@ -1017,20 +1086,21 @@
       "use strict";
 
       const STORAGE_KEY = "kimya_lab_mod_hazirlama_v3";
+      const WEIGHED_QUEUE_KEY = "lab_weighed_queue_v1";
+      const SOLUTIONS_QUEUE_KEY = "lab_solutions_queue_v1";
       const BRIDGE_KEY = "kimya_lab_bridge_v1";
       const AMBIENT_C = 22.0;
       const THERMAL_EXPANSION = 0.00021;
 
-      // Expanded ISO 1042 Class A Volumetric Flasks (8 sizes) & Borosilicate Beakers (4 sizes)
       const VESSELS = {
-        flask_10:   { id: "flask_10",   type: "flask",  capMl: 10,   tolMl: 0.025, scale: 0.78, name: "Balon Joje (10 mL)" },
-        flask_25:   { id: "flask_25",   type: "flask",  capMl: 25,   tolMl: 0.04,  scale: 0.83, name: "Balon Joje (25 mL)" },
-        flask_50:   { id: "flask_50",   type: "flask",  capMl: 50,   tolMl: 0.06,  scale: 0.88, name: "Balon Joje (50 mL)" },
-        flask_100:  { id: "flask_100",  type: "flask",  capMl: 100,  tolMl: 0.10,  scale: 0.94, name: "Balon Joje (100 mL)" },
-        flask_250:  { id: "flask_250",  type: "flask",  capMl: 250,  tolMl: 0.15,  scale: 1.00, name: "Balon Joje (250 mL)" },
-        flask_500:  { id: "flask_500",  type: "flask",  capMl: 500,  tolMl: 0.25,  scale: 1.04, name: "Balon Joje (500 mL)" },
-        flask_1000: { id: "flask_1000", type: "flask",  capMl: 1000, tolMl: 0.40,  scale: 1.08, name: "Balon Joje (1000 mL)" },
-        flask_2000: { id: "flask_2000", type: "flask",  capMl: 2000, tolMl: 0.60,  scale: 1.12, name: "Balon Joje (2000 mL)" },
+        flask_10:    { id: "flask_10",    type: "flask",  capMl: 10,   tolMl: 0.025, scale: 0.78, name: "Balon Joje (10 mL)" },
+        flask_25:    { id: "flask_25",    type: "flask",  capMl: 25,   tolMl: 0.04,  scale: 0.83, name: "Balon Joje (25 mL)" },
+        flask_50:    { id: "flask_50",    type: "flask",  capMl: 50,   tolMl: 0.06,  scale: 0.88, name: "Balon Joje (50 mL)" },
+        flask_100:   { id: "flask_100",   type: "flask",  capMl: 100,  tolMl: 0.10,  scale: 0.94, name: "Balon Joje (100 mL)" },
+        flask_250:   { id: "flask_250",   type: "flask",  capMl: 250,  tolMl: 0.15,  scale: 1.00, name: "Balon Joje (250 mL)" },
+        flask_500:   { id: "flask_500",   type: "flask",  capMl: 500,  tolMl: 0.25,  scale: 1.04, name: "Balon Joje (500 mL)" },
+        flask_1000:  { id: "flask_1000",  type: "flask",  capMl: 1000, tolMl: 0.40,  scale: 1.08, name: "Balon Joje (1000 mL)" },
+        flask_2000:  { id: "flask_2000",  type: "flask",  capMl: 2000, tolMl: 0.60,  scale: 1.12, name: "Balon Joje (2000 mL)" },
         beaker_100:  { id: "beaker_100",  type: "beaker", capMl: 100,  tolMl: 5.0,   scale: 0.88, name: "Beher (100 mL)" },
         beaker_250:  { id: "beaker_250",  type: "beaker", capMl: 250,  tolMl: 12.5,  scale: 0.98, name: "Beher (250 mL)" },
         beaker_500:  { id: "beaker_500",  type: "beaker", capMl: 500,  tolMl: 25.0,  scale: 1.05, name: "Beher (500 mL)" },
@@ -1040,7 +1110,6 @@
       const FLASK_IDS = ["flask_10", "flask_25", "flask_50", "flask_100", "flask_250", "flask_500", "flask_1000", "flask_2000"];
       const BEAKER_IDS = ["beaker_100", "beaker_250", "beaker_500", "beaker_1000"];
 
-      // Complete 51-Reagent Analytical Database
       const REAGENTS_51 = [
         { id:"naoh", name:"Sodyum Hidroksit", formula:"NaOH", mm:39.997, f:0.9940, dH:-44.5, sol20:109.0, kDiss:0.26, color:"#e0f2fe", solidColor:"#f8fafc", phase:"katı", cat:"baz", colored:false, acidType:"strong_base", eq:1, strongAcid:false },
         { id:"koh", name:"Potasyum Hidroksit", formula:"KOH", mm:56.106, f:0.9880, dH:-57.6, sol20:112.0, kDiss:0.28, color:"#e0f2fe", solidColor:"#f1f5f9", phase:"katı", cat:"baz", colored:false, acidType:"strong_base", eq:1, strongAcid:false },
@@ -1139,8 +1208,6 @@
       let state = createDefaultState();
       let modalMode = "solid";
       let modalCategory = "ALL";
-
-      // Smooth visual animation state
       let visualVolMl = 0;
       let stirAngle = 0;
       let splashFrames = 0;
@@ -1148,6 +1215,8 @@
       let liquidPourAnim = { active: false, frames: 0, isDroplet: false, isPipette: false, color: "#bae6fd", drops: [] };
       let ripples = [];
       let suspendedParticles = [];
+      let incomingQueuePayload = null;
+      let lastIncomingSig = "";
 
       function el(id) {
         return document.getElementById(id);
@@ -1163,6 +1232,183 @@
 
       function getReagentById(id) {
         return REAGENTS_51.find(function (r) { return r.id === id; }) || REAGENTS_51[0];
+      }
+
+      function matchReagent(item) {
+        if (!item) return REAGENTS_51[0];
+        if (item.id) {
+          const byId = REAGENTS_51.find(function (r) { return r.id === item.id; });
+          if (byId) return byId;
+        }
+        const fNorm = String(item.formula || "").toLowerCase().trim();
+        if (fNorm) {
+          const byF = REAGENTS_51.find(function (r) { return r.formula.toLowerCase() === fNorm; });
+          if (byF) return byF;
+        }
+        const nNorm = String(item.name || "").toLowerCase().trim();
+        if (nNorm) {
+          const byN = REAGENTS_51.find(function (r) { return r.name.toLowerCase().indexOf(nNorm) !== -1; });
+          if (byN) return byN;
+        }
+        return {
+          id: item.id || "custom_" + Date.now(),
+          name: item.name || "Teraziden Gelen Madde",
+          formula: item.formula || "X",
+          mm: Number(item.mm) || 100.0,
+          f: Number(item.f) || 1.0,
+          dH: 0, sol20: 100.0, kDiss: 0.22,
+          color: item.color || "#e0f2fe",
+          solidColor: item.color || "#f8fafc",
+          phase: (item.phase === "sivi" || item.phase === "sıvı") ? "sıvı" : "katı",
+          cat: "tuz", colored: false, acidType: "neutral", eq: 1, strongAcid: false
+        };
+      }
+
+      function renderIncomingFromBalance(force) {
+        const card = el("incomingFromBalanceCard");
+        const list = el("incomingButtonsList");
+        let rawText = "";
+        try {
+          rawText = window.localStorage.getItem(WEIGHED_QUEUE_KEY) || "";
+        } catch (err) {
+          rawText = "";
+        }
+
+        if (!force && rawText === lastIncomingSig) return;
+        lastIncomingSig = rawText;
+
+        let raw = null;
+        try {
+          raw = rawText ? JSON.parse(rawText) : null;
+        } catch (err) {
+          raw = null;
+        }
+
+        if (!raw || typeof raw !== "object") {
+          incomingQueuePayload = null;
+          card.classList.remove("show");
+          list.innerHTML = "";
+          return;
+        }
+
+        incomingQueuePayload = raw;
+        const entries = [];
+
+        if (Array.isArray(raw.items) && raw.items.length > 0) {
+          raw.items.forEach(function (it, idx) {
+            const g = Number(it.grams != null ? it.grams : (raw.mass_g || raw.netWeightG || 0));
+            if (Number.isFinite(g) && g > 0) {
+              entries.push({ item: it, idx: idx, grams: g });
+            }
+          });
+        } else if (raw.reagent) {
+          const g = Number(raw.mass_g != null ? raw.mass_g : (raw.netWeightG || 0));
+          if (Number.isFinite(g) && g > 0) {
+            entries.push({ item: raw.reagent, idx: 0, grams: g });
+          }
+        } else if (raw.substance || raw.formula) {
+          const g = Number(raw.mass_g != null ? raw.mass_g : (raw.netWeightG || 0));
+          if (Number.isFinite(g) && g > 0) {
+            entries.push({
+              item: {
+                name: raw.substance || raw.name || "Tartılan Madde",
+                formula: raw.formula || "",
+                f: raw.f || 1.0,
+                mm: raw.molar_mass || raw.mm || 100,
+                phase: raw.phase || "katı"
+              },
+              idx: 0,
+              grams: g
+            });
+          }
+        }
+
+        if (!entries.length) {
+          card.classList.remove("show");
+          list.innerHTML = "";
+          return;
+        }
+
+        card.classList.add("show");
+        list.innerHTML = entries.map(function (entry) {
+          const it = entry.item;
+          const isLiq = (it.phase === "sivi" || it.phase === "sıvı");
+          const phaseLabel = isLiq ? "💧 Sıvı" : "🧂 Katı";
+          const gStr = entry.grams.toFixed(4);
+          const fStr = Number(it.f || 1.0).toFixed(4);
+          const formulaTxt = it.formula ? " " + it.formula : "";
+          const nameTxt = it.name ? " (" + it.name + ")" : "";
+          return (
+            '<button type="button" class="incoming-btn" data-inc-idx="' + entry.idx + '">' +
+              '<span>' +
+                phaseLabel + " • " + gStr + " g" + formulaTxt + nameTxt +
+                '<small>Teraziden hazır geldi • f=' + fStr + ' • Kaba eklemek için tıkla</small>' +
+              '</span>' +
+              '<span class="incoming-badge">+ Kaba Ekle</span>' +
+            '</button>'
+          );
+        }).join("");
+      }
+
+      function addIncomingItemToVessel(idx) {
+        if (!incomingQueuePayload) return;
+        let targetItem = null;
+        let grams = 0;
+
+        if (Array.isArray(incomingQueuePayload.items) && incomingQueuePayload.items[idx]) {
+          targetItem = incomingQueuePayload.items[idx];
+          grams = Number(targetItem.grams || 0);
+        } else if (incomingQueuePayload.reagent) {
+          targetItem = incomingQueuePayload.reagent;
+          grams = Number(incomingQueuePayload.mass_g || incomingQueuePayload.netWeightG || 0);
+        } else {
+          targetItem = {
+            name: incomingQueuePayload.substance || incomingQueuePayload.name || "Tartılan Madde",
+            formula: incomingQueuePayload.formula || "",
+            f: incomingQueuePayload.f || 1.0,
+            mm: incomingQueuePayload.molar_mass || incomingQueuePayload.mm || 100,
+            phase: incomingQueuePayload.phase || "katı"
+          };
+          grams = Number(incomingQueuePayload.mass_g || incomingQueuePayload.netWeightG || 0);
+        }
+
+        if (!targetItem || !Number.isFinite(grams) || grams <= 0) {
+          showGlpWarn("Teraziden gelen kütle geçersiz.");
+          return;
+        }
+
+        const base = matchReagent(targetItem);
+        const isLiq = (targetItem.phase === "sivi" || targetItem.phase === "sıvı" || base.phase === "sıvı");
+
+        state.solutes.push(Object.assign({}, base, {
+          grams: grams,
+          dissolvedGrams: isLiq ? grams : 0,
+          f: Number(targetItem.f) || base.f,
+          mm: Number(targetItem.mm) || base.mm,
+          isConcAcid: Boolean(base.strongAcid && isLiq)
+        }));
+
+        if (isLiq) {
+          state.stockLiquidMl += grams;
+          startLiquidPourAnimation(grams, true, base.color);
+          checkOverfill();
+        } else {
+          startSolidPourAnimation(base.solidColor || base.color);
+        }
+
+        state.homogeneity = Math.min(state.homogeneity, 45);
+        log("Teraziden kaba aktarıldı: " + grams.toFixed(4) + " g " + base.formula + " (" + (isLiq ? "sıvı" : "katı") + ", f=" + (Number(targetItem.f) || base.f).toFixed(4) + ")");
+
+        if (Array.isArray(incomingQueuePayload.items) && incomingQueuePayload.items.length > 1) {
+          incomingQueuePayload.items.splice(idx, 1);
+          safeSet(WEIGHED_QUEUE_KEY, incomingQueuePayload);
+        } else {
+          try { window.localStorage.removeItem(WEIGHED_QUEUE_KEY); } catch (err) {}
+          incomingQueuePayload = null;
+        }
+
+        renderIncomingFromBalance(true);
+        safeSet(STORAGE_KEY, state);
       }
 
       function log(msg) {
@@ -1195,7 +1441,6 @@
         el("glpWarnBanner").classList.remove("show");
       }
 
-      /* Populate Volume Dropdown based on Vessel Type */
       function populateVolumeSelect() {
         const sel = el("volumeSelect");
         const ids = state.vesselType === "flask" ? FLASK_IDS : BEAKER_IDS;
@@ -1222,7 +1467,6 @@
         el("vesselScaleGroup").setAttribute("transform", "translate(300,324) scale(" + v.scale + ") translate(-300,-324)");
       }
 
-      /* Accurate Non-Linear Volume-to-Height Mapping */
       function getLiquidSurfaceY(volMl, vessel) {
         if (volMl <= 0) return 322;
         const pct = volMl / vessel.capMl;
@@ -1314,7 +1558,6 @@
         return v1;
       }
 
-      /* 51-Reagent Catalog Modal */
       function openPickerModal(forMode) {
         modalMode = forMode;
         modalCategory = "ALL";
@@ -1391,7 +1634,6 @@
         log("Reaktif seçildi: " + r.name + " (" + r.formula + ", f=" + r.f.toFixed(4) + ")");
       }
 
-      /* Solid & Stock Addition */
       function addManualSolid() {
         const r = getReagentById(state.selectedSolidId);
         const g = parseFloat(el("solidMassInput").value);
@@ -1519,7 +1761,6 @@
         safeSet(STORAGE_KEY, state);
       }
 
-      /* Analytical Calculations */
       function computeMetrics() {
         const totalV = getTotalVolumeMl();
         const volL = totalV / 1000;
@@ -1576,7 +1817,6 @@
         };
       }
 
-      /* Clean Outbound Bridge Save (For final site integration) */
       function exportSolution(target) {
         const m = computeMetrics();
         if (m.totalV <= 0) {
@@ -1586,17 +1826,23 @@
         const primary = state.solutes[0] || getReagentById(state.selectedSolidId);
         const label = el("exportLabelInput").value.trim() || (m.m20.toFixed(4) + " M " + primary.formula);
         const payload = {
+          id: (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID() : String(Date.now()),
           source: "hazirlama_v3",
           target: target,
+          destination: target,
           timestamp: new Date().toISOString(),
+          created_at: Date.now(),
+          name: label,
           label: label,
           reagent: primary.name + " (" + primary.formula + ")",
           netMassG: Number(m.totalGrams.toFixed(4)),
           factorF: primary.f,
           nominalM: Number(m.nominalM.toFixed(5)),
           realM: Number(m.realM.toFixed(5)),
+          molarity_M: Number(m.realM.toFixed(5)),
           corrected20M: Number(m.m20.toFixed(5)),
           volumeMl: Number(m.totalV.toFixed(2)),
+          volume_mL: Number(m.totalV.toFixed(2)),
           tempC: Number(state.tempC.toFixed(2)),
           pH: Number(m.pH.toFixed(2)),
           homogeneityPct: Math.round(state.homogeneity),
@@ -1605,10 +1851,19 @@
         };
 
         safeSet(BRIDGE_KEY, payload);
+        safeSet(SOLUTIONS_QUEUE_KEY, payload);
         const eb = el("exportBanner");
-        eb.textContent = "✓ Kaydedildi (" + BRIDGE_KEY + ") → " + target.toUpperCase() + " | " + label + " (" + m.totalV.toFixed(1) + " mL, Gerçek: " + m.realM.toFixed(4) + " M)";
+        eb.textContent = "✓ Kaydedildi (" + SOLUTIONS_QUEUE_KEY + ") → " + target.toUpperCase() + " | " + label + " (" + m.totalV.toFixed(1) + " mL, Gerçek: " + m.realM.toFixed(4) + " M)";
         eb.classList.add("show");
         log("Köprüye kaydedildi → " + target.toUpperCase() + ": " + label);
+
+        if (target === "bench") {
+          try {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage({ type: "NAVIGATE", target: "bench", queueKey: SOLUTIONS_QUEUE_KEY }, "*");
+            }
+          } catch (err) {}
+        }
       }
 
       function resetModule() {
@@ -1630,11 +1885,11 @@
         setMode("solid");
         updatePickerTriggers();
         updateDilutionCalc();
+        renderIncomingFromBalance(true);
         safeSet(STORAGE_KEY, state);
         log("Modül 2: Çözelti Hazırlama & Seyreltme v3 sıfırlandı.");
       }
 
-      /* High-Fidelity requestAnimationFrame Render & Physics Loop */
       let lastTs = performance.now();
 
       function frameLoop(now) {
@@ -1923,7 +2178,6 @@
         window.requestAnimationFrame(frameLoop);
       }
 
-      /* Bind All Events Cleanly Inside DOMContentLoaded (ZERO inline onclick) */
       document.addEventListener("DOMContentLoaded", function () {
         const saved = safeGet(STORAGE_KEY);
         if (saved && typeof saved === "object") {
@@ -1931,7 +2185,6 @@
         }
         visualVolMl = getTotalVolumeMl();
 
-        // Vessel Type Toggle & Volume Dropdown
         populateVolumeSelect();
 
         el("vesselTypeRow").addEventListener("click", function (e) {
@@ -1970,7 +2223,6 @@
         el("btnInvertShake").addEventListener("click", invertAndShake);
         el("btnResetModule").addEventListener("click", resetModule);
 
-        // Stage controls
         el("btnToggleProbe").addEventListener("click", function () {
           state.probeIn = !state.probeIn;
           el("btnToggleProbe").textContent = state.probeIn ? "🌡 Probu Standa Çıkar" : "🌡 Probu Çözeltiye Daldır";
@@ -2004,6 +2256,25 @@
           log("Simülasyon hızı: " + state.speed + "x");
           safeSet(STORAGE_KEY, state);
         });
+
+        // Teraziden gelen reaktif butonları
+        el("incomingButtonsList").addEventListener("click", function (e) {
+          const btn = e.target.closest("button[data-inc-idx]");
+          if (!btn) return;
+          addIncomingItemToVessel(Number(btn.getAttribute("data-inc-idx")));
+        });
+        el("btnDismissIncoming").addEventListener("click", function () {
+          try { window.localStorage.removeItem(WEIGHED_QUEUE_KEY); } catch (err) {}
+          renderIncomingFromBalance(true);
+          log("Teraziden gelen kuyruk temizlendi.");
+        });
+
+        window.addEventListener("storage", function (e) {
+          if (e.key === WEIGHED_QUEUE_KEY) renderIncomingFromBalance(true);
+        });
+        setInterval(function () {
+          renderIncomingFromBalance(false);
+        }, 600);
 
         // Mode Tabs
         el("modeTabsRow").addEventListener("click", function (e) {
@@ -2076,6 +2347,7 @@
 
         updatePickerTriggers();
         updateDilutionCalc();
+        renderIncomingFromBalance(true);
         log("Modül 2: Çözelti Hazırlama & Seyreltme v3 hazır (izole: kimya_lab_mod_hazirlama_v3).");
         window.requestAnimationFrame(frameLoop);
       });
