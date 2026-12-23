@@ -39,7 +39,6 @@
       min-height: 100vh;
     }
 
-    /* Sticky Topbar */
     .topbar {
       position: sticky;
       top: 0;
@@ -93,7 +92,6 @@
       align-items: center;
     }
 
-    /* Main Grid */
     .container {
       max-width: 1280px;
       margin: 14px auto;
@@ -128,7 +126,6 @@
       gap: 6px;
     }
 
-    /* SVG Balance Stage */
     .scene-wrap {
       position: relative;
       background: linear-gradient(180deg, #e7f1fa 0%, #f8fbff 68%, #dbe7f2 68%, #c9d8e6 100%);
@@ -158,25 +155,10 @@
       z-index: 6;
     }
 
-    .led-display.settling {
-      border-color: var(--amber);
-      color: #fbbf24;
-    }
-
-    .led-display.overload {
-      border-color: var(--red);
-      color: #f87171;
-    }
-
-    .led-display.locked {
-      border-color: var(--teal);
-      color: #5eead4;
-    }
-
-    .led-display.calibrating {
-      border-color: var(--blue);
-      color: #7dd3fc;
-    }
+    .led-display.settling { border-color: var(--amber); color: #fbbf24; }
+    .led-display.overload { border-color: var(--red); color: #f87171; }
+    .led-display.locked { border-color: var(--teal); color: #5eead4; }
+    .led-display.calibrating { border-color: var(--blue); color: #7dd3fc; }
 
     .led-top {
       width: 100%;
@@ -194,7 +176,6 @@
       line-height: 1.15;
     }
 
-    /* Readout Strip */
     .metrics-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -226,7 +207,6 @@
       margin-top: 2px;
     }
 
-    /* Buttons */
     .btn-row {
       display: flex;
       flex-wrap: wrap;
@@ -247,31 +227,15 @@
       min-height: 36px;
     }
 
-    .btn:active {
-      transform: scale(0.97);
-    }
-
+    .btn:active { transform: scale(0.97); }
     .btn.teal { background: var(--teal); }
     .btn.amber { background: var(--amber); }
     .btn.red { background: var(--red); }
     .btn.slate { background: #334155; }
-    .btn.ghost {
-      background: var(--panel-soft);
-      color: var(--ink);
-      border-color: var(--border);
-    }
-    .btn.active-vessel {
-      background: var(--teal-soft);
-      color: #115e59;
-      border-color: var(--teal);
-    }
-    .btn.sm {
-      padding: 5px 9px;
-      font-size: 11px;
-      min-height: 30px;
-    }
+    .btn.ghost { background: var(--panel-soft); color: var(--ink); border-color: var(--border); }
+    .btn.active-vessel { background: var(--teal-soft); color: #115e59; border-color: var(--teal); }
+    .btn.sm { padding: 5px 9px; font-size: 11px; min-height: 30px; }
 
-    /* Forms & Info */
     .field {
       display: flex;
       flex-direction: column;
@@ -333,7 +297,6 @@
     .tag-norm { background: var(--green-soft); color: #166534; }
     .tag-phase { background: #e2e8f0; color: #334155; }
 
-    /* Reagent Picker Trigger */
     .picker-trigger {
       width: 100%;
       display: flex;
@@ -362,7 +325,6 @@
       flex-shrink: 0;
     }
 
-    /* Reagent Picker Modal */
     .modal-bg {
       display: none;
       position: fixed;
@@ -375,9 +337,7 @@
       padding: 14px;
     }
 
-    .modal-bg.open {
-      display: flex;
-    }
+    .modal-bg.open { display: flex; }
 
     .modal-card {
       width: 100%;
@@ -451,16 +411,8 @@
       transition: border-color 0.12s ease, background-color 0.12s ease;
     }
 
-    .reagent-card:hover {
-      border-color: var(--blue);
-      background: #eff8ff;
-    }
-
-    .reagent-card.selected {
-      border-color: var(--teal);
-      background: #f0fdfa;
-      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.18);
-    }
+    .reagent-card:hover { border-color: var(--blue); background: #eff8ff; }
+    .reagent-card.selected { border-color: var(--teal); background: #f0fdfa; box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.18); }
 
     .rc-top {
       display: flex;
@@ -476,7 +428,6 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    /* Banners, Table & Log */
     .bridge-banner {
       display: none;
       margin-top: 9px;
@@ -489,9 +440,7 @@
       font-weight: 700;
     }
 
-    .bridge-banner.show {
-      display: block;
-    }
+    .bridge-banner.show { display: block; }
 
     .alarm-banner {
       display: none;
@@ -505,9 +454,7 @@
       font-weight: 700;
     }
 
-    .alarm-banner.show {
-      display: block;
-    }
+    .alarm-banner.show { display: block; }
 
     .table-wrap {
       max-height: 145px;
@@ -516,25 +463,9 @@
       border-radius: 10px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-    }
-
-    th, td {
-      border-bottom: 1px solid var(--border);
-      padding: 6px 7px;
-      text-align: left;
-    }
-
-    th {
-      background: var(--panel-soft);
-      color: var(--muted);
-      font-weight: 700;
-      position: sticky;
-      top: 0;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 6px 7px; text-align: left; }
+    th { background: var(--panel-soft); color: var(--muted); font-weight: 700; position: sticky; top: 0; }
 
     .log-box {
       margin-top: 10px;
@@ -579,7 +510,6 @@
   </header>
 
   <main class="container">
-    <!-- Left Panel: Interactive SVG Analytical Balance -->
     <section class="card">
       <h3>
         <span>Analitik Terazi Kabini (Rüzgarlık, Kefe &amp; Su Terazisi)</span>
@@ -605,21 +535,17 @@
             </linearGradient>
           </defs>
 
-          <!-- Shadow -->
           <ellipse cx="320" cy="360" rx="228" ry="18" fill="rgba(15,34,56,0.14)" />
 
-          <!-- Draft Shield Back Frame -->
           <rect x="165" y="34" width="310" height="220" rx="6" fill="url(#glassGrad)" stroke="#64748b" stroke-width="2.5" />
           <line x1="184" y1="34" x2="184" y2="254" stroke="#94a3b8" stroke-width="2" />
           <line x1="456" y1="34" x2="456" y2="254" stroke="#94a3b8" stroke-width="2" />
           <rect x="162" y="28" width="316" height="10" rx="4" fill="#475569" />
 
-          <!-- Balance Body -->
           <path d="M124 254 L516 254 Q532 254 536 270 L548 340 Q550 356 534 356 L106 356 Q90 356 92 340 L104 270 Q108 254 124 254 Z"
                 fill="url(#bodyGrad)" stroke="#475569" stroke-width="2.2" />
           <ellipse cx="320" cy="254" rx="148" ry="14" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5" />
 
-          <!-- Bubble Level -->
           <g transform="translate(148,302)">
             <circle cx="0" cy="0" r="13" fill="#e0f2fe" stroke="#334155" stroke-width="1.8" />
             <circle cx="0" cy="0" r="5" fill="none" stroke="#0f766e" stroke-width="1.1" />
@@ -627,11 +553,9 @@
             <text x="0" y="24" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">TERAZİ</text>
           </g>
 
-          <!-- Capacity Marking -->
           <text x="492" y="302" text-anchor="middle" font-size="9" font-weight="800" fill="#334155">MAX 220 g</text>
           <text x="492" y="314" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">d = 0.0001 g</text>
 
-          <!-- Pan Assembly -->
           <g id="panAssembly" style="transition: transform 0.22s ease;">
             <rect x="309" y="218" width="22" height="34" fill="#64748b" />
             <ellipse cx="320" cy="222" rx="94" ry="13" fill="url(#metalPan)" stroke="#475569" stroke-width="1.8" />
@@ -642,21 +566,18 @@
             <g id="bottleCapLayer"></g>
           </g>
 
-          <!-- Spatula Pouring Animation -->
           <g id="spatulaLayer" style="display:none;">
             <path d="M408 110 L338 158" stroke="#475569" stroke-width="6" stroke-linecap="round" />
             <ellipse cx="332" cy="162" rx="15" ry="6" transform="rotate(-32 332 162)" fill="#cbd5e1" stroke="#334155" stroke-width="1.2" />
             <g id="fallingDots"></g>
           </g>
 
-          <!-- Pasteur Pipette Dripping Animation -->
           <g id="pipetteLayer" style="display:none;">
             <ellipse cx="320" cy="84" rx="11" ry="16" fill="#e11d48" stroke="#881337" stroke-width="1.2" />
             <path d="M314 98 L326 98 L322.5 148 L317.5 148 Z" fill="rgba(224,242,254,0.85)" stroke="#475569" stroke-width="1.4" />
             <g id="fallingDrops"></g>
           </g>
 
-          <!-- Sliding Glass Doors -->
           <g id="doorLeft" transform="translate(0,0)" style="transition: transform 0.3s ease;">
             <rect x="167" y="40" width="150" height="212" fill="rgba(219,234,254,0.22)" stroke="#38bdf8" stroke-width="1.4" />
             <rect x="174" y="128" width="6" height="44" rx="3" fill="#334155" />
@@ -667,7 +588,6 @@
           </g>
         </svg>
 
-        <!-- LED Display -->
         <div class="led-display" id="ledBox">
           <div class="led-top">
             <span id="tareIndicator">BRÜT</span>
@@ -677,7 +597,6 @@
         </div>
       </div>
 
-      <!-- Simultaneous Brüt / Dara / Net Strip -->
       <div class="metrics-bar">
         <div class="metric-box">
           <div class="mlabel">Brüt (g)</div>
@@ -693,7 +612,6 @@
         </div>
       </div>
 
-      <!-- Container Buttons -->
       <div class="btn-row">
         <button type="button" class="btn ghost" id="btnV_kayikcik" data-vessel="kayikcik">Tartım Kayıkçığı (1.4200 g • PP)</button>
         <button type="button" class="btn ghost" id="btnV_saat_cami" data-vessel="saat_cami">Saat Camı (18.6500 g • Cam)</button>
@@ -701,7 +619,6 @@
         <button type="button" class="btn amber sm" id="btnBottleCap" style="display:none;">Şişe Kapağını Aç / Kapat</button>
       </div>
 
-      <!-- Core Balance Action Buttons -->
       <div class="btn-row">
         <button type="button" class="btn ghost" id="btnLiftContainer">Kabı Kaldır</button>
         <button type="button" class="btn teal" id="btnTare">DARA AL (TARE)</button>
@@ -713,7 +630,6 @@
       <div class="alarm-banner" id="alarmBox"></div>
     </section>
 
-    <!-- Right Panel: Selectable Reagent Catalog & Weighing Controls -->
     <section class="card">
       <h3>Tartım Kontrolü &amp; 51 Reaktif Kataloğu</h3>
 
@@ -772,14 +688,13 @@
 
       <h3 style="margin-top:14px;">Çözelti Hazırlama Aktarımı</h3>
       <div class="btn-row" id="bridgeButtonsRow">
-        <button type="button" class="btn teal" data-bridge="hazirlama" style="width:100%;">→ Çözelti Hazırlamaya Gönder (Katı + Görünüm)</button>
+        <button type="button" class="btn teal" id="btnSendHazirlama" style="width:100%;">→ Çözelti Hazırlamaya Gönder (Katı + Görünüm)</button>
       </div>
 
       <div class="log-box" id="logBox"></div>
     </section>
   </main>
 
-  <!-- Selectable Reagent Catalog Modal -->
   <div class="modal-bg" id="reagentPickerModal" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
     <div class="modal-card">
       <div class="modal-head">
@@ -874,7 +789,6 @@
         ["c12h22o11","Sakkaroz","C12H22O11",342.297,1.0000,"kati","#ffffff","normal","Disakkarit"],
         ["h2o_dist","Saf Su (Deiyonize)","H2O",18.015,1.0000,"sivi","#bae6fd","normal","Çözücü / seyreltme"]
       ].map(function (row) {
-        const meta = REAGENTS_51_META[row[0]] || {};
         return {
           id: row[0],
           name: row[1],
@@ -928,9 +842,7 @@
       let calibratingTimer = 0;
       let alarmTimeout = null;
 
-      function el(id) {
-        return document.getElementById(id);
-      }
+      function el(id) { return document.getElementById(id); }
 
       function log(msg) {
         const box = el("logBox");
@@ -948,19 +860,13 @@
         box.classList.add("show");
         log("ALARM: " + msg);
         if (alarmTimeout) clearTimeout(alarmTimeout);
-        alarmTimeout = setTimeout(function () {
-          box.classList.remove("show");
-        }, 5000);
+        alarmTimeout = setTimeout(function () { box.classList.remove("show"); }, 5000);
       }
 
       function getGrossWeight() {
-        if (!state.containerOnPan || !state.containerId || !CONTAINERS[state.containerId]) {
-          return 0;
-        }
+        if (!state.containerOnPan || !state.containerId || !CONTAINERS[state.containerId]) return 0;
         const contMass = CONTAINERS[state.containerId].tareG;
-        const itemsMass = state.items.reduce(function (sum, it) {
-          return sum + Number(it.grams || 0);
-        }, 0);
+        const itemsMass = state.items.reduce(function (sum, it) { return sum + Number(it.grams || 0); }, 0);
         return contMass + itemsMass;
       }
 
@@ -970,18 +876,14 @@
       }
 
       function getActiveReagent() {
-        return REAGENTS_51.find(function (r) {
-          return r.id === state.selectedReagentId;
-        }) || REAGENTS_51[0];
+        return REAGENTS_51.find(function (r) { return r.id === state.selectedReagentId; }) || REAGENTS_51[0];
       }
 
       function triggerPanDip() {
         const pan = el("panAssembly");
         if (!pan) return;
         pan.style.transform = "translateY(4px)";
-        setTimeout(function () {
-          pan.style.transform = "translateY(0px)";
-        }, 210);
+        setTimeout(function () { pan.style.transform = "translateY(0px)"; }, 210);
       }
 
       function updateFactorInfo() {
@@ -996,13 +898,9 @@
         addBtn.textContent = r.phase === "sivi" ? "💧 Pastör Pipetiyle Ekle" : "🥄 Spatülle Ekle";
 
         let propBadge = '<span class="tag tag-norm">Kararlı</span>';
-        if (r.prop === "higroskopik") {
-          propBadge = '<span class="tag tag-hygro">↑ Nem Çeker (Higroskopik)</span>';
-        } else if (r.prop === "ucucu") {
-          propBadge = '<span class="tag tag-vol">↓ Uçucu (Buharlaşır)</span>';
-        } else if (r.prop === "organik_cozucu") {
-          propBadge = '<span class="tag tag-org">⚠ Cam Kap Zorunlu + Uçucu</span>';
-        }
+        if (r.prop === "higroskopik") propBadge = '<span class="tag tag-hygro">↑ Nem Çeker (Higroskopik)</span>';
+        else if (r.prop === "ucucu") propBadge = '<span class="tag tag-vol">↓ Uçucu (Buharlaşır)</span>';
+        else if (r.prop === "organik_cozucu") propBadge = '<span class="tag tag-org">⚠ Cam Kap Zorunlu + Uçucu</span>';
         const primerBadge = r.f === 1.0 ? '<span class="tag tag-norm">Primer Standart</span>' : "";
 
         el("factorInfo").innerHTML =
@@ -1080,15 +978,12 @@
       function updateVisuals() {
         el("doorLeft").setAttribute("transform", state.doorLeftOpen ? "translate(-112,0)" : "translate(0,0)");
         el("doorRight").setAttribute("transform", state.doorRightOpen ? "translate(112,0)" : "translate(0,0)");
-
         el("btnDoorLeft").textContent = state.doorLeftOpen ? "Sol Kapı: Açık" : "Sol Kapı";
         el("btnDoorRight").textContent = state.doorRightOpen ? "Sağ Kapı: Açık" : "Sağ Kapı";
 
         ["kayikcik", "saat_cami", "tartim_sisesi"].forEach(function (id) {
           const b = el("btnV_" + id);
-          if (b) {
-            b.className = (state.containerId === id && state.containerOnPan) ? "btn active-vessel" : "btn ghost";
-          }
+          if (b) b.className = (state.containerId === id && state.containerOnPan) ? "btn active-vessel" : "btn ghost";
         });
 
         const capBtn = el("btnBottleCap");
@@ -1106,7 +1001,6 @@
         lockBtn.textContent = state.isLocked ? "🔓 Kilidi Aç" : "🔒 Kütleyi Sabitle (LOCK)";
         lockBtn.className = state.isLocked ? "btn teal" : "btn slate";
 
-        // Container & Bottle Cap SVG
         const cl = el("containerLayer");
         const capLayer = el("bottleCapLayer");
         cl.innerHTML = "";
@@ -1127,7 +1021,6 @@
           }
         }
 
-        // Separate Liquid Meniscus & Solid Pile Rendering
         const liqLayer = el("liquidLayer");
         const pileLayer = el("solidPileLayer");
         liqLayer.innerHTML = "";
@@ -1167,7 +1060,6 @@
           }
         }
 
-        // Table of pan items
         const tbody = el("panTableBody");
         if (state.items.length) {
           tbody.innerHTML = state.items.map(function (it) {
@@ -1178,7 +1070,6 @@
         }
       }
 
-      // Actions
       function placeContainer(id) {
         if (!CONTAINERS[id]) return;
         state.containerId = id;
@@ -1462,7 +1353,6 @@
             return;
           }
 
-          // Drift logic (stops completely when locked or enclosed)
           let drifted = false;
           if (!state.isLocked && state.containerOnPan && state.items.length) {
             state.items.forEach(function (it) {
@@ -1549,7 +1439,6 @@
           state = Object.assign(createDefaultState(), saved);
         }
 
-        // Topbar buttons
         el("btnDoorLeft").addEventListener("click", function () {
           state.doorLeftOpen = !state.doorLeftOpen;
           settleTimer = 6;
@@ -1575,11 +1464,8 @@
 
         el("btnResetModule").addEventListener("click", resetModule);
 
-        // Container buttons
         ["kayikcik", "saat_cami", "tartim_sisesi"].forEach(function (vId) {
-          el("btnV_" + vId).addEventListener("click", function () {
-            placeContainer(vId);
-          });
+          el("btnV_" + vId).addEventListener("click", function () { placeContainer(vId); });
         });
 
         el("btnBottleCap").addEventListener("click", function () {
@@ -1596,20 +1482,15 @@
         el("btnLockMass").addEventListener("click", toggleMassLock);
         el("btnClearPan").addEventListener("click", clearPan);
 
-        // Reagent Picker Modal events
         el("btnOpenPicker").addEventListener("click", openReagentPicker);
         el("btnClosePicker").addEventListener("click", closeReagentPicker);
 
         el("reagentPickerModal").addEventListener("click", function (e) {
-          if (e.target === el("reagentPickerModal")) {
-            closeReagentPicker();
-          }
+          if (e.target === el("reagentPickerModal")) closeReagentPicker();
         });
 
         document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape" && el("reagentPickerModal").classList.contains("open")) {
-            closeReagentPicker();
-          }
+          if (e.key === "Escape" && el("reagentPickerModal").classList.contains("open")) closeReagentPicker();
         });
 
         el("pickerSearchInput").addEventListener("input", renderPickerCards);
@@ -1631,7 +1512,6 @@
           if (id) selectReagent(id);
         });
 
-        // Dosing & Bridge events
         el("quickDoseRow").addEventListener("click", function (e) {
           const btn = e.target.closest("button[data-dose]");
           if (!btn) return;
@@ -1641,14 +1521,7 @@
 
         el("btnAddReagent").addEventListener("click", addReagent);
         el("btnUndo").addEventListener("click", undoLastAddition);
-
-        el("bridgeButtonsRow").addEventListener("click", function (e) {
-          const btn = e.target.closest("button[data-bridge]");
-          if (!btn) return;
-          if (btn.getAttribute("data-bridge") === "hazirlama") {
-            sendToHazirlama();
-          }
-        });
+        el("btnSendHazirlama").addEventListener("click", sendToHazirlama);
 
         displayWeight = getGrossWeight() - state.tareOffset;
         updateFactorInfo();
@@ -1660,6 +1533,7 @@
   </script>
 </body>
 </html>
+
 
 
         
