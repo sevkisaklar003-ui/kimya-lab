@@ -5,24 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kimya Sandbox Lab</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 32px; }
-    .wrap { max-width: 720px; margin: 0 auto; }
-    h1 { font-size: 26px; margin-bottom: 8px; }
-    p { color: #94a3b8; margin-top: 0; }
-    .grid { display: grid; gap: 14px; margin-top: 24px; }
-    a { display: block; padding: 18px 20px; border-radius: 12px; background: #1e293b; color: #f8fafc; text-decoration: none; border: 1px solid #334155; font-weight: 600; }
-    a:hover { border-color: #38bdf8; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: #f8fafc; color: #0f172a;
+      font-family: system-ui, -apple-system, sans-serif; overflow: hidden;
+    }
+    .app { display: flex; flex-direction: column; height: 100dvh; background: #f8fafc; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; background: #ffffff; border-bottom: 1px solid #cbd5e1;
+      flex-shrink: 0;
+    }
+    .brand { font-size: 13px; font-weight: 700; color: #0f172a; white-space: nowrap; }
+    .nav { display: flex; gap: 6px; overflow-x: auto; }
+    .btn {
+      border: 1px solid #cbd5e1; background: #f1f5f9; color: #0f172a;
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
+    }
+    .btn.active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
+    .frame-wrap { flex: 1; background: #f8fafc; }
+    iframe { width: 100%; height: 100%; border: 0; display: block; background: #f8fafc; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>Kimya Lab Simülasyonu</h1>
-    <p>Çalıştırmak istediğin modülü seç:</p>
-    <div class="grid">
-      <a href="./terazi.html">Modül 1: Hassas Terazi</a>
-      <a href="./hazirlama.html">Modül 2: Çözelti Hazırlama &amp; Seyreltme</a>
-      <a href="./bench.html">Modül 3: Bench</a>
-    </div>
+  <div class="app">
+    <header class="topbar">
+      <span class="brand">Kimya Lab — Bench</span>
+      <nav class="nav" aria-label="Modül geçişleri">
+        <button class="btn active" type="button" data-target="bench">Bench</button>
+        <button class="btn" type="button" data-target="terazi">Terazi</button>
+        <button class="btn" type="button" data-target="hazirlama">Çözelti Hazırlama</button>
+      </nav>
+    </header>
+    <main class="frame-wrap">
+      <iframe id="stage" src="./bench.html" title="Bench"></iframe>
+    </main>
   </div>
+  <script>
+    const ROUTES = {
+      bench: "./bench.html",
+      terazi: "./terazi.html",
+      hazirlama: "./hazirlama.html"
+    };
+    const stage = document.getElementById("stage");
+    const buttons = [...document.querySelectorAll(".btn")];
+
+    function openModule(key) {
+      if (!ROUTES[key]) return;
+      buttons.forEach((b) => b.classList.toggle("active", b.dataset.target === key));
+      stage.src = ROUTES[key];
+    }
+
+    buttons.forEach((b) => b.addEventListener("click", () => openModule(b.dataset.target)));
+
+    window.addEventListener("message", (event) => {
+      const data = event.data || {};
+      if (data.type === "NAVIGATE" && data.target) {
+        openModule(data.target);
+      }
+    });
+  </script>
 </body>
 </html>
+
