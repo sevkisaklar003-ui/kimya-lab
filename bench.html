@@ -1,0 +1,2790 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Modül 3: Laboratuvar Tezgâhı — Basamak 6/8 (pH &amp; Termometre Probları)</title>
+  <style>
+    :root {
+      --bg-0: #0b1120;
+      --bg-1: #111827;
+      --bg-2: #1e293b;
+      --card: rgba(30, 41, 59, 0.82);
+      --card-solid: #162033;
+      --border: rgba(148, 163, 184, 0.22);
+      --border-strong: rgba(148, 163, 184, 0.38);
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --teal: #14b8a6;
+      --teal-dark: #0f766e;
+      --blue: #38bdf8;
+      --blue-dark: #0284c7;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --green: #22c55e;
+      --purple: #a855f7;
+      --lcd-bg: #070d19;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #172554 0%, var(--bg-1) 45%, var(--bg-0) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-weight: 800;
+      font-size: 13.5px;
+    }
+
+    .badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+    }
+    .badge.teal {
+      background: rgba(20, 184, 166, 0.16);
+      color: #5eead4;
+      border-color: rgba(20, 184, 166, 0.4);
+    }
+    .badge.warn {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .badge.err {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-weight: 700;
+      font-size: 11.5px;
+      cursor: pointer;
+      background: var(--blue-dark);
+      color: #ffffff;
+      transition: transform 0.08s ease, background-color 0.14s ease, border-color 0.14s ease;
+      min-height: 32px;
+      user-select: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
+    .btn.teal { background: var(--teal-dark); }
+    .btn.amber { background: #d97706; }
+    .btn.red { background: #dc2626; }
+    .btn.green { background: #15803d; }
+    .btn.purple { background: #7e22ce; }
+    .btn.slate { background: #334155; }
+    .btn.ghost {
+      background: rgba(30, 41, 59, 0.88);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn.ghost:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: rgba(56, 189, 248, 0.16);
+    }
+    .btn.toggle-on {
+      background: rgba(20, 184, 166, 0.24);
+      color: #5eead4;
+      border-color: var(--teal);
+    }
+    .btn.sm { padding: 4px 8px; font-size: 11px; min-height: 29px; }
+    .btn.xs { padding: 3px 7px; font-size: 10.5px; min-height: 25px; }
+
+    /* Workspace Layout */
+    .workspace {
+      display: flex;
+      gap: 12px;
+      padding: 10px 12px 20px;
+      max-width: 1580px;
+      margin: 0 auto;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 980px) {
+      .workspace { flex-direction: column; }
+      .right-panel { width: 100% !important; }
+    }
+
+    /* Stage */
+    .stage-wrap {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      backdrop-filter: blur(10px);
+    }
+
+    .stage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .bench-stage {
+      position: relative;
+      width: 100%;
+      height: 74vh;
+      min-height: 540px;
+      max-height: 760px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.12) 0%, transparent 58%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(180deg, #0f172a 0%, #162033 74%, #0b1120 100%);
+      background-size: 100% 100%, 40px 40px, 40px 40px, 100% 100%;
+      touch-action: none;
+      user-select: none;
+    }
+
+    #benchSvg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    /* Pick Mode Banner */
+    .pick-banner {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: rgba(2, 132, 199, 0.96);
+      color: #ffffff;
+      border: 1.5px solid #7dd3fc;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+      max-width: 94%;
+    }
+    .pick-banner.show { display: inline-flex; }
+
+    /* Toast */
+    .stage-toast {
+      position: absolute;
+      left: 50%;
+      top: 12px;
+      transform: translateX(-50%) translateY(-14px);
+      z-index: 45;
+      max-width: 92%;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .stage-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .stage-toast.ok { background: rgba(21, 128, 61, 0.94); color: #f0fdf4; border: 1px solid #4ade80; }
+    .stage-toast.warn { background: rgba(180, 83, 9, 0.95); color: #fef3c7; border: 1px solid #fbbf24; }
+    .stage-toast.err { background: rgba(185, 28, 28, 0.96); color: #fef2f2; border: 1.5px solid #f87171; }
+
+    /* Floating Burette Loupe */
+    .loupe-overlay {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      z-index: 35;
+      display: none;
+      background: rgba(11, 17, 32, 0.92);
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      width: 132px;
+      text-align: center;
+    }
+    .loupe-overlay.show { display: block; }
+    .loupe-title { font-size: 9.5px; font-weight: 800; color: #7dd3fc; margin-bottom: 4px; }
+    .loupe-read { font-size: 12px; font-weight: 800; color: #f8fafc; margin-top: 4px; }
+
+    .stage-ticker {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 6px;
+      z-index: 30;
+      font-size: 10.5px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+
+    /* Right Panel */
+    .right-panel {
+      width: 390px;
+      flex-shrink: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: rgba(15, 23, 42, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ptab-btn {
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      background: transparent;
+      padding: 9px 4px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .ptab-btn.active {
+      color: #5eead4;
+      border-bottom-color: var(--teal);
+      background: rgba(20, 184, 166, 0.1);
+    }
+
+    .tab-mini-live {
+      font-size: 9.5px;
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .tab-pane {
+      display: none;
+      padding: 11px;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+    .tab-pane.active { display: block; }
+
+    .sub-card {
+      background: rgba(15, 23, 42, 0.74);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px;
+      margin-bottom: 9px;
+    }
+    .sub-card h4 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* Catalog */
+    .chip-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--muted);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 28px;
+    }
+    .chip-btn.active { background: var(--teal-dark); color: #ffffff; border-color: var(--teal); }
+
+    .catalog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .cat-card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 3px;
+      color: var(--ink);
+    }
+    .cat-card * { pointer-events: none; }
+    .cat-card:hover { border-color: var(--blue); background: rgba(56, 189, 248, 0.12); }
+    .cat-name { font-size: 11px; font-weight: 800; }
+    .cat-spec { font-size: 9.5px; color: var(--muted); }
+
+    /* Form & Grids */
+    .row { display: flex; gap: 6px; align-items: center; margin-bottom: 7px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #0b1120;
+      color: var(--ink);
+      font-size: 12px;
+      outline: none;
+      font-family: inherit;
+    }
+    input:focus, select:focus { border-color: var(--blue); }
+
+    .slider-wrap { margin-bottom: 7px; }
+    .slider-wrap label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 3px;
+    }
+    .slider-wrap input[type="range"] { width: 100%; accent-color: var(--teal); }
+
+    /* LCD Displays */
+    .lcd-screen {
+      background: var(--lcd-bg);
+      border: 1.5px solid #334155;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+    .lcd-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lcd-val {
+      font-size: 28px;
+      font-weight: 800;
+      color: #38bdf8;
+      line-height: 1.1;
+    }
+    .lcd-val.green { color: #4ade80; }
+    .lcd-sub {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: #94a3b8;
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .warn-box {
+      display: none;
+      background: rgba(185, 28, 28, 0.24);
+      border: 1px solid #f87171;
+      color: #fecaca;
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .warn-box.show { display: block; }
+
+    .rxn-pill {
+      background: rgba(56, 189, 248, 0.12);
+      border-left: 3px solid var(--blue);
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 10.5px;
+      color: #bae6fd;
+      margin-top: 4px;
+    }
+
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.45);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Reagent Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 820px;
+      max-height: 88vh;
+      background: var(--card-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    }
+    .modal-head, .modal-foot {
+      padding: 12px 15px;
+      background: rgba(11, 17, 32, 0.9);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .modal-foot { border-bottom: none; border-top: 1px solid var(--border); }
+    .modal-body { padding: 12px 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; }
+
+    .reagent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 7px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+    .r-card {
+      text-align: left;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 8px;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .r-card * { pointer-events: none; }
+    .r-card:hover { border-color: var(--blue); }
+    .r-card.selected { border-color: var(--teal); background: rgba(20, 184, 166, 0.16); }
+  </style>
+</head>
+<body>
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <span>🧪 Kimya Sandbox Lab</span>
+      <span class="badge teal">Modül 3 • Basamak 6/8: pH &amp; Termometre Probları</span>
+    </div>
+
+    <div class="top-actions" id="topbarActions">
+      <button type="button" class="btn green sm" data-preset="titration">⚡ Titrasyon</button>
+      <button type="button" class="btn amber sm" data-preset="reflux">🔥 Reflü</button>
+      <button type="button" class="btn purple sm" data-preset="extraction">🧪 Ekstraksiyon</button>
+      <button type="button" class="btn teal sm" data-preset="filtration">⏳ Süzme</button>
+      <button type="button" class="btn sm" data-preset="precip">✨ Çökelme</button>
+      <button type="button" class="btn slate sm" data-preset="gas">🫧 Gaz</button>
+      <button type="button" class="btn purple sm" data-preset="redox">🔮 Redoks</button>
+
+      <div class="speed-group" id="speedGroup">
+        <button type="button" class="btn teal xs" data-speed="1">1x</button>
+        <button type="button" class="btn ghost xs" data-speed="3">3x</button>
+        <button type="button" class="btn ghost xs" data-speed="5">5x</button>
+      </div>
+
+      <button type="button" class="btn red sm" data-action="clear-bench">Tezgâhı Temizle</button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT: INTERACTIVE SVG WORKBENCH -->
+    <section class="stage-wrap">
+      <div class="stage-head">
+        <span>Ekipmanları sürükleyip yeşil soketlere oturtun • 📟 Problar sekmesinden herhangi bir kaba pH veya Termometre daldırın.</span>
+        <button type="button" class="btn ghost xs" id="btnToggleSockets" data-action="toggle-sockets">Soketler: KAPALI</button>
+      </div>
+
+      <div class="bench-stage" id="benchStage">
+        <!-- Active Bench Picking Mode Banner -->
+        <div class="pick-banner" id="pickBanner">
+          <span id="pickBannerText">🎯 Hedef kaba dokunun/tıklayın</span>
+          <button type="button" class="btn red xs" data-action="cancel-pick">İptal</button>
+        </div>
+
+        <div class="stage-toast" id="stageToast"></div>
+
+        <!-- Floating Burette Meniscus Magnifier -->
+        <div class="loupe-overlay" id="loupeOverlay">
+          <div class="loupe-title">GÖZ HİZASI MENİSKÜS</div>
+          <svg id="loupeSvg" viewBox="0 0 110 88" width="112" height="88" style="border-radius:8px; border:1px solid #475569; background:#0f172a;"></svg>
+          <div class="loupe-read mono" id="loupeReadout">0.00 mL</div>
+        </div>
+
+        <!-- Main Interactive SVG -->
+        <svg id="benchSvg" viewBox="0 0 960 600" preserveAspectRatio="xMidYMax meet">
+          <defs>
+            <linearGradient id="glassShine" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
+              <stop offset="25%" stop-color="#bae6fd" stop-opacity="0.08" />
+              <stop offset="80%" stop-color="#7dd3fc" stop-opacity="0.10" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.26" />
+            </linearGradient>
+            <linearGradient id="benchGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#334155" />
+              <stop offset="45%" stop-color="#1e293b" />
+              <stop offset="100%" stop-color="#0f172a" />
+            </linearGradient>
+          </defs>
+
+          <!-- Wall Shelf Accent -->
+          <rect x="36" y="56" width="888" height="7" rx="3.5" fill="rgba(148,163,184,0.18)" stroke="rgba(148,163,184,0.28)" stroke-width="1" />
+
+          <!-- Benchtop Surface (Ground Y = 552) -->
+          <rect x="0" y="552" width="960" height="48" fill="url(#benchGrad)" />
+          <line x1="0" y1="552" x2="960" y2="552" stroke="#64748b" stroke-width="2.5" />
+
+          <!-- Ground Snap Guide -->
+          <g id="groundGuide" style="display:none;">
+            <line x1="16" y1="552" x2="944" y2="552" stroke="#14b8a6" stroke-width="2.2" stroke-dasharray="7 5" />
+            <rect x="836" y="530" width="104" height="18" rx="4" fill="#0f172a" stroke="#14b8a6" stroke-width="1" />
+            <text x="888" y="542" text-anchor="middle" font-size="9.5" font-weight="800" fill="#5eead4">ZEMİN HİZASI</text>
+          </g>
+
+          <!-- Dynamic SVG Layers -->
+          <g id="itemsLayer"></g>
+          <g id="probesLayer"></g>
+          <g id="animLayer"></g>
+          <g id="socketsLayer"></g>
+        </svg>
+
+        <div class="stage-ticker mono" id="stageTicker">Hazır — Basamak 6/8 (pH &amp; Termometre Probları) aktif.</div>
+      </div>
+    </section>
+
+    <!-- RIGHT: 3-TAB SIDEBAR -->
+    <aside class="right-panel">
+      <div class="panel-tabs" id="panelTabs">
+        <button type="button" class="ptab-btn active" data-tab="equipment">
+          <span>🧪 Ekipman</span>
+        </button>
+        <button type="button" class="ptab-btn" data-tab="inspector">
+          <span>⚗️ Denetçi &amp; Kimya</span>
+        </button>
+        <button type="button" class="ptab-btn" data-tab="probes">
+          <span>📟 Problar (pH &amp; °C)</span>
+          <span class="tab-mini-live mono" id="probesTabMini">Beklemede</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: EQUIPMENT CATALOG -->
+      <div class="tab-pane active" id="tab-equipment">
+        <div class="chip-bar" id="equipFilterBar">
+          <button type="button" class="chip-btn active" data-ecat="ALL">Tümü (12)</button>
+          <button type="button" class="chip-btn" data-ecat="cam">Cam Kaplar</button>
+          <button type="button" class="chip-btn" data-ecat="olcum">Ölçüm &amp; Aktarım</button>
+          <button type="button" class="chip-btn" data-ecat="cihaz">Destek &amp; Cihaz</button>
+        </div>
+        <div class="catalog-grid" id="equipCatalogGrid"></div>
+      </div>
+
+      <!-- TAB 2: INSPECTOR & CHEMISTRY -->
+      <div class="tab-pane" id="tab-inspector">
+        <div id="inspectorEmpty" class="sub-card" style="text-align:center; color:var(--muted); font-size:12px;">
+          Tezgâhtan bir ekipman seçin. Madde ekleme, aktarım, büret musluğu, ısıtıcı, ekstraksiyon ve canlı reaksiyonlar burada açılır.
+        </div>
+
+        <div id="inspectorBody" style="display:none;">
+          <div class="sub-card">
+            <h4>
+              <span id="inspName">—</span>
+              <span class="badge" id="inspSocketState">Serbest</span>
+            </h4>
+            <div class="row">
+              <input type="text" id="inspLabelInput" maxlength="22" placeholder="Kap etiketi (ör. Analit, B1)..." />
+              <button type="button" class="btn teal sm" data-action="apply-label">Etiket</button>
+            </div>
+            <div class="slider-wrap" id="standHeightWrap" style="display:none;">
+              <label for="standHeightSlider"><span>Kıskaç / Halka Yüksekliği</span><span id="standHeightVal" class="mono">28%</span></label>
+              <input type="range" id="standHeightSlider" min="0" max="100" step="1" value="28" />
+            </div>
+            <div class="grid-3">
+              <button type="button" class="btn ghost xs" data-action="z-front">⬆ Öne</button>
+              <button type="button" class="btn ghost xs" data-action="z-back">⬇ Arkaya</button>
+              <button type="button" class="btn teal xs" data-action="snap-ground">🧲 Zemin</button>
+              <button type="button" class="btn amber xs" id="btnDetach" data-action="detach">🔓 Ayır</button>
+              <button type="button" class="btn ghost xs" data-action="duplicate">➕ Çoğalt</button>
+              <button type="button" class="btn red xs" data-action="delete">🗑 Sil</button>
+            </div>
+          </div>
+
+          <!-- Vessel Contents & Live Reactions -->
+          <div class="sub-card" id="vesselCard" style="display:none;">
+            <h4>
+              <span>⚗️ İçerik &amp; Canlı Kimya</span>
+              <span id="vesselVolBadge" class="badge teal mono">0.0 / 250 mL</span>
+            </h4>
+            <div id="vesselContentsSummary" style="font-size:11.5px; color:#cbd5e1; margin-bottom:7px; line-height:1.45;"></div>
+            <div id="vesselRxnList" style="margin-bottom:7px;"></div>
+            <div class="btn-row" style="margin-top:0;">
+              <button type="button" class="btn teal sm" data-action="open-reagent-modal" style="flex:1;">+ Madde / Çözelti Ekle</button>
+              <button type="button" class="btn ghost sm" data-action="empty-vessel">Boşalt</button>
+            </div>
+            <div class="btn-row" id="vesselPhysToggles" style="display:none;">
+              <button type="button" class="btn ghost xs" id="btnStirBar" data-action="toggle-stirbar">🧲 Balık: Yok</button>
+              <button type="button" class="btn ghost xs" id="btnBoilingChips" data-action="toggle-chips">🪨 Taş: Yok</button>
+              <button type="button" class="btn ghost xs" id="btnStopper" data-action="toggle-stopper">🛑 Tıpa: Açık</button>
+            </div>
+          </div>
+
+          <!-- Hotplate Controls -->
+          <div class="sub-card" id="hotplateCard" style="display:none;">
+            <h4>
+              <span>🔥 Isıtıcı-Karıştırıcı</span>
+              <span id="hotplateBadge" class="badge mono">22 °C</span>
+            </h4>
+            <button type="button" class="btn slate sm" id="btnHeaterToggle" data-action="toggle-heater" style="width:100%; margin-bottom:8px;">Isıtıcı: KAPALI</button>
+            <div class="slider-wrap">
+              <label for="hotplateTempSlider"><span>Hedef Sıcaklık</span><span id="hotplateTempVal" class="mono">100 °C</span></label>
+              <input type="range" id="hotplateTempSlider" min="25" max="350" step="5" value="100" />
+            </div>
+            <div class="slider-wrap" style="margin-bottom:0;">
+              <label for="hotplateRpmSlider"><span>Manyetik Karıştırıcı</span><span id="hotplateRpmVal" class="mono">0 RPM</span></label>
+              <input type="range" id="hotplateRpmSlider" min="0" max="1200" step="50" value="0" />
+            </div>
+          </div>
+
+          <!-- Condenser & Funnel -->
+          <div class="sub-card" id="condenserCard" style="display:none;">
+            <h4><span>💧 Liebig Geri Soğutucu</span><span id="condenserBadge" class="badge">KAPALI</span></h4>
+            <button type="button" class="btn sm" id="btnCoolingToggle" data-action="toggle-cooling" style="width:100%;">Soğutma Suyu: KAPALI</button>
+          </div>
+
+          <div class="sub-card" id="funnelCard" style="display:none;">
+            <h4><span>⏳ Cam Huni &amp; Süzme</span><span id="funnelBadge" class="badge">Kâğıt Yok</span></h4>
+            <button type="button" class="btn teal sm" id="btnFilterPaperToggle" data-action="toggle-filter-paper" style="width:100%;">📄 Süzgeç Kâğıdı Tak</button>
+            <div id="funnelResidueText" style="font-size:11px; color:#cbd5e1; margin-top:6px;"></div>
+          </div>
+
+          <!-- Sep Funnel Extraction -->
+          <div class="sub-card" id="sepCard" style="display:none;">
+            <h4><span>🧪 Ekstraksiyon &amp; Fazlar</span><span id="sepPressureBadge" class="badge">Basınç: 0</span></h4>
+            <div id="sepPhaseText" style="font-size:11px; color:#cbd5e1; margin-bottom:7px; line-height:1.45;"></div>
+            <div class="grid-2">
+              <button type="button" class="btn purple sm" data-action="shake-sep">🫧 Çalkala</button>
+              <button type="button" class="btn amber sm" data-action="vent-sep">💨 Havasını Al</button>
+            </div>
+          </div>
+
+          <!-- Stopcock -->
+          <div class="sub-card" id="stopcockCard" style="display:none;">
+            <h4><span id="stopcockTitle">Musluk Kontrolü</span><span id="stopcockBadge" class="badge">KAPALI</span></h4>
+            <div id="receiverInfo" style="font-size:11px; font-weight:700; margin-bottom:6px;"></div>
+            <div class="grid-3" id="buretteMetrics" style="display:none; margin-bottom:7px;">
+              <div class="lcd-screen" style="padding:5px; text-align:center; margin:0;"><div style="font-size:9px; color:var(--muted);">OKUNAN</div><div id="burRead" class="mono" style="font-size:12px; font-weight:800;">0.00</div></div>
+              <div class="lcd-screen" style="padding:5px; text-align:center; margin:0;"><div style="font-size:9px; color:var(--muted);">ΔV HARCANAN</div><div id="burDelta" class="mono" style="font-size:12px; font-weight:800; color:#5eead4;">0.00</div></div>
+              <div class="lcd-screen" style="padding:5px; text-align:center; margin:0;"><div style="font-size:9px; color:var(--muted);">KALAN</div><div id="burVol" class="mono" style="font-size:12px; font-weight:800;">50.00</div></div>
+            </div>
+            <div class="btn-row" id="valveModesRow" style="margin-top:0;">
+              <button type="button" class="btn slate xs" data-valve="closed">Kapalı</button>
+              <button type="button" class="btn ghost xs" data-valve="drop">Damla</button>
+              <button type="button" class="btn ghost xs" data-valve="slow">Yavaş</button>
+              <button type="button" class="btn ghost xs" data-valve="fast">Hızlı</button>
+            </div>
+            <div class="btn-row" id="microDoseRow">
+              <button type="button" class="btn teal xs" data-micro="0.025">+½ Damla (0.025)</button>
+              <button type="button" class="btn teal xs" data-micro="0.05">+1 Damla (0.05)</button>
+              <button type="button" class="btn ghost xs" data-micro="1.0">+1 mL</button>
+              <button type="button" class="btn ghost xs" data-action="reset-deltav">ΔV=0</button>
+            </div>
+          </div>
+
+          <!-- Transfer Card -->
+          <div class="sub-card" id="transferCard" style="display:none;">
+            <h4><span>🫗 Dökme / Pipet Aktarımı</span><span id="transferMethodBadge" class="badge">Dökerek</span></h4>
+            <div class="grid-2" style="margin-bottom:6px;">
+              <button type="button" class="btn toggle-on xs" id="btnMethodPour" data-tmethod="pour">🫗 Dökerek</button>
+              <button type="button" class="btn ghost xs" id="btnMethodPipette" data-tmethod="pipette">💧 Pipetle</button>
+            </div>
+            <div class="row">
+              <select id="transferTargetSelect"></select>
+              <button type="button" class="btn ghost xs" data-action="pick-transfer" style="white-space:nowrap;">🎯 Seç</button>
+            </div>
+            <div class="row" style="margin-bottom:4px;">
+              <input type="number" id="transferAmountInput" step="0.5" min="0.05" value="25" />
+              <button type="button" class="btn teal sm" data-action="execute-transfer" style="white-space:nowrap;">Aktar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: PROBLAR (pH & °C) — STREAMLINED & UNIVERSAL -->
+      <div class="tab-pane" id="tab-probes">
+        <!-- 1. DİJİTAL pH PROBU -->
+        <div class="sub-card">
+          <h4>
+            <span>📟 Dijital pH Probu</span>
+            <span id="phStatusBadge" class="badge teal">Temiz / Beklemede</span>
+          </h4>
+
+          <div class="lcd-screen">
+            <div class="lcd-main">
+              <span class="lcd-val mono" id="phLcdVal">—.—</span>
+              <span class="mono" style="font-size:13px; color:#7dd3fc;" id="phMvVal">0.0 mV</span>
+            </div>
+            <div class="lcd-sub mono">
+              <span id="phClassLabel">Durum: Beklemede</span>
+              <span id="phTargetLabel">Kap: —</span>
+            </div>
+          </div>
+
+          <div class="warn-box" id="phWarnBox"></div>
+
+          <div class="row">
+            <select id="phVesselSelect" aria-label="pH Probu Hedef Kap"></select>
+            <button type="button" class="btn teal sm" data-action="dip-ph" style="white-space:nowrap;">Daldır</button>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:6px;">
+            <button type="button" class="btn sm" id="btnPickPh" data-action="pick-ph">🎯 Tezgâhtan Seç</button>
+            <button type="button" class="btn ghost sm" id="btnDipPhSelected" data-action="dip-ph-selected">Seçili Kaba Daldır</button>
+          </div>
+
+          <div class="grid-2">
+            <button type="button" class="btn ghost sm" id="btnRemovePh" data-action="remove-ph">⬆ Probu Çıkar</button>
+            <button type="button" class="btn amber sm" data-action="rinse-ph">💧 Saf Suyla Durula</button>
+          </div>
+        </div>
+
+        <!-- 2. DİJİTAL TERMOMETRE PROBU -->
+        <div class="sub-card">
+          <h4>
+            <span>🌡️ Dijital Termometre Probu</span>
+            <span id="tempTrendBadge" class="badge">● Sabit</span>
+          </h4>
+
+          <div class="lcd-screen">
+            <div class="lcd-main">
+              <span class="lcd-val green mono" id="tempLcdVal">22.0 °C</span>
+              <span class="mono" style="font-size:11px; color:#94a3b8;" id="tempTargetLabel">Beklemede</span>
+            </div>
+            <div class="lcd-sub mono">
+              <span id="tempMinVal">Min: —</span>
+              <span id="tempMaxVal">Max: —</span>
+            </div>
+          </div>
+
+          <div class="row">
+            <select id="tempVesselSelect" aria-label="Termometre Probu Hedef Kap"></select>
+            <button type="button" class="btn teal sm" data-action="dip-temp" style="white-space:nowrap;">Daldır</button>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:6px;">
+            <button type="button" class="btn sm" id="btnPickTemp" data-action="pick-temp">🎯 Tezgâhtan Seç</button>
+            <button type="button" class="btn ghost sm" id="btnDipTempSelected" data-action="dip-temp-selected">Seçili Kaba Daldır</button>
+          </div>
+
+          <div class="grid-3">
+            <button type="button" class="btn ghost xs" id="btnRemoveTemp" data-action="remove-temp">⬆ Çıkar</button>
+            <button type="button" class="btn ghost xs" data-action="toggle-temp-unit">°C / K</button>
+            <button type="button" class="btn ghost xs" data-action="reset-temp-minmax">Min/Max=0</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- REAGENT CATALOG MODAL -->
+  <div class="modal-bg" id="reagentModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <strong style="font-size:14px;">Reaktif &amp; Çözelti Kataloğu</strong>
+          <div id="modalTargetText" style="font-size:11px; color:var(--muted);">Hedef Kap: —</div>
+        </div>
+        <button type="button" class="btn ghost sm" data-action="close-reagent-modal">✕ Kapat</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="reagentSearchInput" placeholder="Madde ara (HCl, NaOH, H2SO4, Pb(NO3)2, KI, KMnO4, FeSO4, CH2Cl2, CaCO3...)" />
+        <div class="chip-bar" id="reagentCatBar" style="margin-bottom:0;">
+          <button type="button" class="chip-btn active" data-rcat="ALL">Tümü</button>
+          <button type="button" class="chip-btn" data-rcat="cozucu">Çözücüler</button>
+          <button type="button" class="chip-btn" data-rcat="asit">Asitler</button>
+          <button type="button" class="chip-btn" data-rcat="baz">Bazlar</button>
+          <button type="button" class="chip-btn" data-rcat="tuz">Tuzlar &amp; Redoks</button>
+          <button type="button" class="chip-btn" data-rcat="indikator">İndikatörler</button>
+          <button type="button" class="chip-btn" data-rcat="kati">Katılar</button>
+        </div>
+        <div class="reagent-grid" id="reagentGrid"></div>
+      </div>
+      <div class="modal-foot">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong id="modalSelectedName" style="font-size:12px;">Saf Su (H₂O)</strong>
+          <input type="number" id="modalAmountInput" step="0.5" min="0.05" value="25" style="width:92px;" />
+          <span id="modalUnit" style="font-size:11.5px; color:var(--muted); font-weight:700;">mL</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn amber sm" id="btnFillBuretteZero" data-action="fill-burette-zero" style="display:none;">0.00 mL Doldur</button>
+          <button type="button" class="btn teal sm" data-action="confirm-add-reagent">+ Kaba Ekle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const GROUND_Y = 552;
+      const AMBIENT_C = 22.0;
+      const SNAP_RADIUS = 56;
+      const DETACH_DIST = 12;
+
+      // 25 Reagents (Steps 3–5 complete)
+      const REAGENTS = [
+        { id:"h2o", name:"Saf Su (Deiyonize)", formula:"H₂O", cat:"cozucu", state:"liquid", phase:"aq", bp:100.0, swatch:"#dbeafe" },
+        { id:"etoh", name:"Etanol", formula:"C₂H₅OH", cat:"cozucu", state:"liquid", phase:"aq", bp:78.4, swatch:"#e0f2fe" },
+        { id:"acetone", name:"Aseton", formula:"C₃H₆O", cat:"cozucu", state:"liquid", phase:"aq", bp:56.1, swatch:"#e0f2fe" },
+        { id:"dcm", name:"Diklorometan", formula:"CH₂Cl₂", cat:"cozucu", state:"liquid", phase:"org_heavy", bp:39.6, swatch:"#cbd5e1" },
+        { id:"hex", name:"Hegzan", formula:"C₆H₁₄", cat:"cozucu", state:"liquid", phase:"org_light", bp:68.7, swatch:"#f1f5f9" },
+
+        { id:"hcl_01", name:"0.1 M HCl", formula:"HCl", cat:"asit", state:"liquid", phase:"aq", bp:100.0, swatch:"#dbeafe", ions:{ H:0.1, Cl:0.1 } },
+        { id:"hcl_10", name:"1.0 M HCl", formula:"HCl", cat:"asit", state:"liquid", phase:"aq", bp:101.0, swatch:"#bfdbfe", ions:{ H:1.0, Cl:1.0 } },
+        { id:"h2so4_conc", name:"Derişik H₂SO₄ (18 M)", formula:"H₂SO₄", cat:"asit", state:"liquid", phase:"aq", bp:337.0, swatch:"#fde047", concAcid:true, ions:{ H:36.0, SO4:18.0 } },
+        { id:"acoh_01", name:"0.1 M Asetik Asit", formula:"CH₃COOH", cat:"asit", state:"liquid", phase:"aq", bp:100.2, swatch:"#e0f2fe", ions:{ AcOH:0.1 } },
+
+        { id:"naoh_01", name:"0.1 M NaOH", formula:"NaOH", cat:"baz", state:"liquid", phase:"aq", bp:100.0, swatch:"#dbeafe", ions:{ Na:0.1, OH:0.1 } },
+        { id:"naoh_10", name:"1.0 M NaOH", formula:"NaOH", cat:"baz", state:"liquid", phase:"aq", bp:101.0, swatch:"#bfdbfe", ions:{ Na:1.0, OH:1.0 } },
+        { id:"nh3_01", name:"0.1 M Amonyak", formula:"NH₃", cat:"baz", state:"liquid", phase:"aq", bp:96.0, swatch:"#e0f2fe", ions:{ NH3:0.1 } },
+
+        { id:"cuso4_01", name:"0.1 M CuSO₄", formula:"CuSO₄", cat:"tuz", state:"liquid", phase:"aq", bp:100.2, swatch:"#0284c7", ions:{ Cu2:0.1, SO4:0.1 } },
+        { id:"kmno4_002", name:"0.02 M KMnO₄", formula:"KMnO₄", cat:"tuz", state:"liquid", phase:"aq", bp:100.0, swatch:"#7e22ce", ions:{ K:0.02, MnO4:0.02 } },
+        { id:"ki_02", name:"0.2 M KI", formula:"KI", cat:"tuz", state:"liquid", phase:"aq", bp:100.2, swatch:"#f1f5f9", ions:{ K:0.2, I:0.2 } },
+        { id:"pbno3_02", name:"0.2 M Pb(NO₃)₂", formula:"Pb(NO₃)₂", cat:"tuz", state:"liquid", phase:"aq", bp:100.2, swatch:"#e2e8f0", ions:{ Pb2:0.2 } },
+        { id:"feso4_01", name:"0.1 M FeSO₄ (Asidik)", formula:"FeSO₄+H⁺", cat:"tuz", state:"liquid", phase:"aq", bp:100.2, swatch:"#bbf7d0", ions:{ Fe2:0.1, SO4:0.35, H:0.5 } },
+        { id:"agno3_01", name:"0.1 M AgNO₃", formula:"AgNO₃", cat:"tuz", state:"liquid", phase:"aq", bp:100.0, swatch:"#e2e8f0", ions:{ Ag:0.1 } },
+        { id:"i2_aq", name:"Sulu I₂/KI Çözeltisi", formula:"I₂ (aq)", cat:"tuz", state:"liquid", phase:"aq", bp:100.0, swatch:"#92400e", ions:{ I2_aq:0.05, I:0.1 } },
+
+        { id:"phen", name:"Fenolftalein", formula:"Fenolftalein", cat:"indikator", state:"liquid", phase:"aq", bp:79.0, swatch:"#f472b6", ind:"phen" },
+        { id:"mo", name:"Metil Oranj", formula:"Metil Oranj", cat:"indikator", state:"liquid", phase:"aq", bp:100.0, swatch:"#f59e0b", ind:"mo" },
+        { id:"btb", name:"Bromtimol Mavisi", formula:"BTB", cat:"indikator", state:"liquid", phase:"aq", bp:100.0, swatch:"#10b981", ind:"btb" },
+
+        { id:"cuso4_s", name:"CuSO₄·5H₂O (k)", formula:"CuSO₄·5H₂O", cat:"kati", state:"solid", soluble:true, mm:249.68, swatch:"#0284c7", dissolvesTo:{ Cu2:1, SO4:1 } },
+        { id:"naoh_s", name:"NaOH (k)", formula:"NaOH (k)", cat:"kati", state:"solid", soluble:true, mm:40.0, swatch:"#f8fafc", dissolvesTo:{ Na:1, OH:1 } },
+        { id:"nacl_s", name:"NaCl (k)", formula:"NaCl (k)", cat:"kati", state:"solid", soluble:true, mm:58.44, swatch:"#ffffff", dissolvesTo:{ Na:1, Cl:1 } },
+        { id:"caco3_s", name:"CaCO₃ (k)", formula:"CaCO₃ (k)", cat:"kati", state:"solid", soluble:false, mm:100.09, swatch:"#ffffff" },
+        { id:"carbon_s", name:"Aktif Karbon (k)", formula:"C (k)", cat:"kati", state:"solid", soluble:false, mm:12.01, swatch:"#1e293b" }
+      ];
+
+      function getReagent(id) {
+        return REAGENTS.find(function (r) { return r.id === id; }) || REAGENTS[0];
+      }
+
+      function createChem() {
+        return {
+          aqVol: 0, orgVol: 0, orgSolvent: null,
+          solvents: { h2o: 0, etoh: 0, acetone: 0, dcm: 0, hex: 0 },
+          ions: { H:0, OH:0, Cl:0, SO4:0, Na:0, K:0, AcOH:0, AcO:0, NH3:0, NH4:0, MnO4:0, Fe2:0, Fe3:0, Mn2:0, I:0, Pb2:0, Cu2:0, Ag:0, I2_aq:0, I2_org:0 },
+          ind: { phen: 0, mo: 0, btb: 0 },
+          solids: [],
+          reactions: [],
+          pH: 7.0,
+          gasCo2: 0,
+          concAcid: false,
+          pinkFlash: 0
+        };
+      }
+
+      function getTotalVol(it) { return it && it.chem ? (it.chem.aqVol + it.chem.orgVol) : 0; }
+      function getTotalSolidG(it) { return it && it.chem ? it.chem.solids.reduce(function (s, x) { return s + x.grams; }, 0) : 0; }
+
+      function getVesselBP(it) {
+        const sv = it.chem.solvents;
+        let bp = 100.0;
+        if (sv.dcm > 0.2) bp = Math.min(bp, 39.6);
+        if (sv.acetone > 0.2) bp = Math.min(bp, 56.1);
+        if (sv.hex > 0.2) bp = Math.min(bp, 68.7);
+        if (sv.etoh > 0.2) bp = Math.min(bp, 78.4);
+        return bp;
+      }
+
+      function pushRxn(chem, eq) {
+        if (chem.reactions.indexOf(eq) === -1) {
+          chem.reactions.unshift(eq);
+          if (chem.reactions.length > 4) chem.reactions.pop();
+        }
+      }
+
+      function addSolid(chem, id, name, formula, grams, color, soluble, isPrecip) {
+        if (grams <= 1e-6) return;
+        const ex = chem.solids.find(function (s) { return s.id === id; });
+        if (ex) ex.grams += grams;
+        else chem.solids.push({ id: id, name: name, formula: formula, grams: grams, color: color, soluble: !!soluble, isPrecip: !!isPrecip });
+      }
+
+      function computePH(chem) {
+        const volL = chem.aqVol / 1000;
+        if (volL <= 1e-6) { chem.pH = 7.0; return 7.0; }
+        const i = chem.ions;
+        const cH = i.H / volL, cOH = i.OH / volL;
+        if (cH > 1e-7) { chem.pH = Math.max(0, Math.min(14, -Math.log10(cH))); return chem.pH; }
+        if (cOH > 1e-7) { chem.pH = Math.max(0, Math.min(14, 14 + Math.log10(cOH))); return chem.pH; }
+        const cAcOH = i.AcOH / volL, cAcO = i.AcO / volL;
+        if (cAcOH > 1e-6 && cAcO > 1e-6) { chem.pH = Math.max(0, Math.min(14, 4.76 + Math.log10(cAcO / cAcOH))); return chem.pH; }
+        if (cAcOH > 1e-6) { chem.pH = -Math.log10(Math.sqrt(1.75e-5 * cAcOH)); return chem.pH; }
+        const cNH3 = i.NH3 / volL, cNH4 = i.NH4 / volL;
+        if (cNH3 > 1e-6 && cNH4 > 1e-6) { chem.pH = Math.max(0, Math.min(14, 14 - (4.75 + Math.log10(cNH4 / cNH3)))); return chem.pH; }
+        if (cNH3 > 1e-6) { chem.pH = 14 + Math.log10(Math.sqrt(1.8e-5 * cNH3)); return chem.pH; }
+        if (i.Cu2 / volL > 0.002) { chem.pH = 4.8; return 4.8; }
+        chem.pH = 7.0;
+        return 7.0;
+      }
+
+      function runReactions(item) {
+        const c = item.chem;
+        if (!c || c.aqVol <= 0.001) return;
+        const i = c.ions;
+        const massKg = Math.max(0.02, c.aqVol / 1000);
+
+        if (i.H > 1e-9 && i.OH > 1e-9) {
+          const n = Math.min(i.H, i.OH);
+          i.H -= n; i.OH -= n;
+          item.tempC = Math.min(98, (item.tempC || AMBIENT_C) + (n * 57300) / (massKg * 4184));
+          pushRxn(c, "H⁺ + OH⁻ → H₂O (ΔH = -57.3 kJ/mol)");
+        }
+        if (i.AcOH > 1e-9 && i.OH > 1e-9) {
+          const n = Math.min(i.AcOH, i.OH);
+          i.AcOH -= n; i.OH -= n; i.AcO += n;
+          pushRxn(c, "CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O");
+        }
+        if (i.NH3 > 1e-9 && i.H > 1e-9) {
+          const n = Math.min(i.NH3, i.H);
+          i.NH3 -= n; i.H -= n; i.NH4 += n;
+          pushRxn(c, "NH₃ + H⁺ → NH₄⁺");
+        }
+        if (i.Pb2 > 1e-7 && i.I > 2e-7) {
+          const n = Math.min(i.Pb2, i.I / 2);
+          i.Pb2 -= n; i.I -= 2 * n;
+          addSolid(c, "pbi2", "PbI₂ Çökeleği", "PbI₂ (k)", n * 461.0, "#facc15", false, true);
+          pushRxn(c, "Pb²⁺ + 2 I⁻ → PbI₂(k) ↓ (Altın Sarısı)");
+        }
+        if (i.Ag > 1e-7 && i.Cl > 1e-7) {
+          const n = Math.min(i.Ag, i.Cl);
+          i.Ag -= n; i.Cl -= n;
+          addSolid(c, "agcl", "AgCl Çökeleği", "AgCl (k)", n * 143.32, "#f8fafc", false, true);
+          pushRxn(c, "Ag⁺ + Cl⁻ → AgCl(k) ↓ (Beyaz Çökelek)");
+        }
+        if (i.Cu2 > 1e-7 && i.OH > 2e-7) {
+          const n = Math.min(i.Cu2, i.OH / 2);
+          i.Cu2 -= n; i.OH -= 2 * n;
+          addSolid(c, "cuoh2", "Cu(OH)₂ Çökeleği", "Cu(OH)₂ (k)", n * 97.56, "#38bdf8", false, true);
+          pushRxn(c, "Cu²⁺ + 2 OH⁻ → Cu(OH)₂(k) ↓ (Mavi)");
+        }
+        if (i.MnO4 > 1e-8 && i.Fe2 > 5e-8 && i.H > 8e-8) {
+          const n = Math.min(i.MnO4, i.Fe2 / 5, i.H / 8);
+          i.MnO4 -= n; i.Fe2 -= 5 * n; i.H -= 8 * n; i.Mn2 += n; i.Fe3 += 5 * n;
+          pushRxn(c, "MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O");
+        }
+
+        computePH(c);
+      }
+
+      function computePhaseColor(item, phase) {
+        const c = item.chem;
+        if (phase === "org") {
+          if (c.ions.I2_org > 1e-6) {
+            const conc = c.ions.I2_org / Math.max(0.001, c.orgVol / 1000);
+            const a = Math.max(0.64, Math.min(0.94, 0.52 + conc * 18));
+            return "rgba(139, 31, 168, " + a.toFixed(2) + ")";
+          }
+          return c.orgSolvent === "dcm" ? "rgba(203, 213, 225, 0.48)" : "rgba(241, 245, 249, 0.44)";
+        }
+
+        const volL = Math.max(0.001, c.aqVol / 1000);
+        const i = c.ions, ind = c.ind, pH = c.pH;
+
+        if (i.MnO4 > 1e-7) {
+          const conc = i.MnO4 / volL;
+          return conc < 0.0005 ? "rgba(216, 112, 198, 0.62)" : "rgba(126, 34, 206, 0.90)";
+        }
+        if (i.I2_aq > 1e-6) return "rgba(146, 64, 14, 0.84)";
+
+        if (ind.phen > 0.01) {
+          if (pH >= 9.0) return "rgba(219, 39, 119, 0.82)";
+          if (pH >= 8.2) return "rgba(244, 114, 182, 0.50)";
+          if (c.pinkFlash > 0) return "rgba(244, 114, 182, 0.36)";
+        }
+        if (ind.mo > 0.01) {
+          if (pH < 3.1) return "rgba(220, 38, 38, 0.80)";
+          if (pH <= 4.4) return "rgba(249, 115, 22, 0.80)";
+          return "rgba(250, 204, 21, 0.78)";
+        }
+        if (ind.btb > 0.01) {
+          if (pH < 6.0) return "rgba(250, 204, 21, 0.78)";
+          if (pH <= 7.6) return "rgba(16, 185, 129, 0.78)";
+          return "rgba(2, 132, 199, 0.80)";
+        }
+
+        if (i.Cu2 / volL > 0.002) return "rgba(2, 132, 199, 0.78)";
+        if (i.Fe3 / volL > 0.003) return "rgba(202, 138, 4, 0.56)";
+        if (i.Fe2 / volL > 0.005) return "rgba(134, 239, 172, 0.45)";
+        return "rgba(186, 230, 253, 0.38)";
+      }
+
+      function getPhases(it) {
+        const c = it.chem;
+        const aq = c.aqVol, org = c.orgVol;
+        const heavy = c.orgSolvent === "dcm";
+        const orgLabel = c.orgSolvent === "dcm" ? "CH₂Cl₂" : "Hegzan";
+        const aqL = { kind: "aq", label: "Sulu Faz (H₂O)", vol: aq, color: computePhaseColor(it, "aq") };
+        const orgL = { kind: "org", label: "Organik Faz (" + orgLabel + ")", vol: org, color: computePhaseColor(it, "org") };
+        if (aq > 0.01 && org > 0.01) {
+          return heavy ? { two: true, bottom: orgL, top: aqL, total: aq + org } : { two: true, bottom: aqL, top: orgL, total: aq + org };
+        }
+        if (org > 0.01) return { two: false, bottom: orgL, top: null, total: org };
+        return { two: false, bottom: aqL, top: null, total: aq };
+      }
+
+      // 12 Apparatus Definitions (8 of them are probeable containers!)
+      const APPARATUS = {
+        beher: {
+          id: "beher", name: "Beher", spec: "250 mL • Borosilikat", cat: "cam",
+          w: 88, h: 108, maxVol: 250, allowsLiq: true, allowsSol: true, allowsStir: true, probeable: true,
+          mouthRx: 44, mouthRy: 14, botY: 103,
+          surfY: function (p) { return 103 - p * 78; },
+          clipPath: "M19 18 L19 96 Q19 104 27 104 L61 104 Q69 104 69 96 L69 18 Z",
+          plugs: [{ type: "flat", rx: 44, ry: 106 }],
+          sockets: function () { return [{ id: "top", label: "Beher Ağzı", rx: 44, ry: 14, accepts: ["funnel"] }]; }
+        },
+        erlen: {
+          id: "erlen", name: "Erlenmayer", spec: "250 mL • Konik", cat: "cam",
+          w: 96, h: 120, maxVol: 250, allowsLiq: true, allowsSol: true, allowsStir: true, probeable: true,
+          mouthRx: 48, mouthRy: 12, botY: 116,
+          surfY: function (p) { return 116 - Math.pow(p, 0.72) * 76; },
+          clipPath: "M39 16 L57 16 L57 42 L82 106 Q85 115 75 117 L21 117 Q11 115 14 106 L39 42 Z",
+          plugs: [{ type: "flat", rx: 48, ry: 118 }],
+          sockets: function () { return [{ id: "top", label: "Erlen Ağzı", rx: 48, ry: 12, accepts: ["funnel"] }]; }
+        },
+        balon: {
+          id: "balon", name: "Yuvarlak Balon", spec: "250 mL • NS 29/32", cat: "cam", joint: "NS 29/32",
+          w: 96, h: 126, maxVol: 250, allowsLiq: true, allowsSol: true, allowsStir: true, probeable: true,
+          mouthRx: 48, mouthRy: 12, botY: 121,
+          surfY: function (p) { return 121 - Math.pow(p, 0.8) * 76; },
+          clipPath: "M40 32 L56 32 L56 44 A38 38 0 1 1 40 44 Z",
+          plugs: [{ type: "neck", rx: 48, ry: 34 }, { type: "round", rx: 48, ry: 122 }],
+          sockets: function () { return [{ id: "ns29", label: "Şilif NS 29/32", rx: 48, ry: 12, accepts: ["condenser", "funnel"], reqJoint: "NS 29/32" }]; }
+        },
+        joje: {
+          id: "joje", name: "Balon Joje", spec: "250 mL • ISO 1042 • NS 14/23", cat: "cam", joint: "NS 14/23",
+          w: 88, h: 156, maxVol: 250, allowsLiq: true, allowsSol: true, allowsStir: false, probeable: true,
+          mouthRx: 44, mouthRy: 12, botY: 150,
+          surfY: function (p) { return p <= 0.88 ? (150 - (p / 0.88) * 66) : (84 - ((p - 0.88) / 0.12) * 26); },
+          clipPath: "M39 26 L49 26 L49 84 C68 94 76 122 70 144 Q67 151 56 151 L32 151 Q21 151 18 144 C12 122 20 94 39 84 Z",
+          plugs: [{ type: "vol_flat", rx: 44, ry: 154 }],
+          sockets: function () {
+            return [{
+              id: "ns14", label: "Şilif NS 14/23", rx: 44, ry: 12, accepts: ["funnel"], reqJoint: "NS 14/23",
+              blocks: { condenser: "Şilif Uyumsuzluğu: NS 29/32 ≠ NS 14/23!" }
+            }];
+          }
+        },
+        mezur: {
+          id: "mezur", name: "Mezür", spec: "100 mL • ISO 1042", cat: "cam",
+          w: 58, h: 162, maxVol: 100, allowsLiq: true, allowsSol: false, allowsStir: false, probeable: true,
+          mouthRx: 29, mouthRy: 12, botY: 146,
+          surfY: function (p) { return 146 - p * 118; },
+          clipPath: "M22 16 H38 V146 H22 Z",
+          plugs: [{ type: "vol_flat", rx: 29, ry: 160 }],
+          sockets: function () { return [{ id: "top", label: "Mezür Ağzı", rx: 29, ry: 12, accepts: ["funnel"] }]; }
+        },
+        buret: {
+          id: "buret", name: "Büret", spec: "50 mL • PTFE Musluk", cat: "olcum",
+          w: 54, h: 232, maxVol: 50, allowsLiq: true, allowsSol: false, hasStopcock: true, probeable: true,
+          mouthRx: 27, mouthRy: 10, tipRx: 27, tipRy: 229, botY: 180,
+          surfY: function (p) { return 168 - p * 144; },
+          clipPath: "M23 11 H31 V180 H23 Z",
+          plugs: [{ type: "shaft", rx: 27, ry: 106 }],
+          sockets: function () { return [{ id: "top", label: "Büret Ağzı", rx: 27, ry: 10, accepts: ["funnel"] }]; }
+        },
+        ayirma_hunisi: {
+          id: "ayirma_hunisi", name: "Ayırma Hunisi", spec: "250 mL • Musluklu", cat: "olcum",
+          w: 84, h: 204, maxVol: 250, allowsLiq: true, allowsSol: false, hasStopcock: true, probeable: true,
+          mouthRx: 42, mouthRy: 14, tipRx: 42, tipRy: 201, botY: 145,
+          surfY: function (p) { return 145 - Math.pow(p, 0.72) * 102; },
+          clipPath: "M37 26 L47 26 L47 36 C66 43 70 72 60 96 L45 145 L39 145 L24 96 C14 72 18 43 37 36 Z",
+          plugs: [{ type: "ring", rx: 42, ry: 96 }],
+          sockets: function () { return [{ id: "top", label: "Huni Ağzı", rx: 42, ry: 14, accepts: ["funnel"] }]; }
+        },
+        huni: {
+          id: "huni", name: "Cam Huni", spec: "60° • Süzme / Aktarım", cat: "olcum", passThrough: true,
+          w: 64, h: 78, maxVol: 0, allowsLiq: false, allowsSol: false, probeable: false,
+          mouthRx: 32, mouthRy: 10, tipRx: 32, tipRy: 74,
+          plugs: [{ type: "funnel", rx: 32, ry: 48 }, { type: "ring", rx: 32, ry: 34 }],
+          sockets: function () { return []; }
+        },
+        sogutucu: {
+          id: "sogutucu", name: "Liebig Soğutucu", spec: "NS 29/32 • Su Ceketli", cat: "olcum", joint: "NS 29/32",
+          w: 68, h: 196, maxVol: 0, allowsLiq: false, allowsSol: false, probeable: false,
+          plugs: [{ type: "condenser", joint: "NS 29/32", rx: 34, ry: 188 }],
+          sockets: function () { return []; }
+        },
+        spor: {
+          id: "spor", name: "Destek Sporu", spec: "Kıskaç / Halka", cat: "cihaz",
+          w: 174, h: 390, maxVol: 0, allowsLiq: false, allowsSol: false, probeable: false,
+          plugs: [],
+          sockets: function (it) {
+            const pct = it && typeof it.clampPct === "number" ? it.clampPct : 28;
+            const cy = Math.round(85 + (pct / 100) * 170);
+            return [
+              { id: "clamp", label: "Kıskaç / Halka", rx: 106, ry: cy, accepts: ["shaft", "neck", "ring"] },
+              { id: "base", label: "Spor Tabanı", rx: 106, ry: 374, accepts: ["flat", "vol_flat", "hotplate", "icebath"] }
+            ];
+          }
+        },
+        isitici: {
+          id: "isitici", name: "Isıtıcı-Karıştırıcı", spec: "350°C • 1200 RPM", cat: "cihaz",
+          w: 152, h: 92, maxVol: 0, allowsLiq: false, allowsSol: false, probeable: false,
+          plugs: [{ type: "hotplate", rx: 76, ry: 92 }],
+          sockets: function () {
+            return [{
+              id: "plate", label: "Isıtıcı Tablası", rx: 76, ry: 14, accepts: ["flat", "round"],
+              blocks: { vol_flat: "ISO 1042 Kuralı: Balon joje ve mezür ısıtılamaz!" }
+            }];
+          }
+        },
+        buz_banyosu: {
+          id: "buz_banyosu", name: "Buz Banyosu", spec: "Soğutma • 0.5 °C", cat: "cihaz",
+          w: 138, h: 78, maxVol: 0, allowsLiq: false, allowsSol: false, probeable: true,
+          mouthRx: 69, mouthRy: 14, botY: 62,
+          plugs: [{ type: "icebath", rx: 69, ry: 78 }],
+          sockets: function () { return [{ id: "basin", label: "Buz Banyosu", rx: 69, ry: 44, accepts: ["flat", "round"] }]; }
+        }
+      };
+
+      const APPARATUS_LIST = Object.keys(APPARATUS).map(function (k) { return APPARATUS[k]; });
+
+      // Application State
+      let state = {
+        items: [],
+        selectedId: null,
+        nextSeq: 1,
+        nextZ: 10,
+        simSpeed: 1,
+        showSockets: false,
+        equipCat: "ALL",
+        transferMethod: "pour",
+        pickMode: null, // null | { type: "ph" | "temp" | "transfer" }
+        modalCat: "ALL",
+        modalReagentId: "h2o",
+        phProbe: {
+          vesselId: null,
+          needsRinse: false,
+          lastVesselId: null,
+          lastMeasuredPh: null,
+          driftActive: false,
+          rinseTimer: 0,
+          warningMsg: ""
+        },
+        tempProbe: {
+          vesselId: null,
+          unit: "C",
+          readingC: AMBIENT_C,
+          prevReadingC: AMBIENT_C,
+          minC: null,
+          maxC: null
+        }
+      };
+
+      let drag = null;
+      let activeTransfer = null;
+      let droplets = [];
+      let steam = [];
+      let dropAccum = {};
+      let simClock = 0;
+      let toastTimer = null;
+
+      function el(id) { return document.getElementById(id); }
+      function getDef(id) { return APPARATUS[id] || APPARATUS.beher; }
+      function getItem(uid) { return state.items.find(function (x) { return x.uid === uid; }) || null; }
+      function getChildren(uid) { return state.items.filter(function (x) { return x.parentId === uid; }); }
+
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function toast(msg, tone) {
+        const t = el("stageToast");
+        t.textContent = msg;
+        t.className = "stage-toast show " + (tone || "ok");
+        el("stageTicker").textContent = msg;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 4200);
+      }
+
+      function switchTab(tab) {
+        document.querySelectorAll("#panelTabs .ptab-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-tab") === tab);
+        });
+        document.querySelectorAll(".tab-pane").forEach(function (p) {
+          p.classList.toggle("active", p.id === "tab-" + tab);
+        });
+      }
+
+      function setPickMode(type) {
+        state.pickMode = type ? { type: type } : null;
+        const banner = el("pickBanner");
+        if (state.pickMode) {
+          const msg = type === "ph"
+            ? "🎯 pH Probunu daldırmak için tezgâhtaki herhangi bir kaba dokunun/tıklayın"
+            : (type === "temp"
+              ? "🎯 Termometre Probunu daldırmak için tezgâhtaki herhangi bir kaba dokunun/tıklayın"
+              : "🎯 Aktarım hedefi için tezgâhtaki bir kaba dokunun/tıklayın");
+          el("pickBannerText").textContent = msg;
+          banner.classList.add("show");
+        } else {
+          banner.classList.remove("show");
+        }
+        el("btnPickPh").className = (state.pickMode && state.pickMode.type === "ph") ? "btn toggle-on sm" : "btn sm";
+        el("btnPickTemp").className = (state.pickMode && state.pickMode.type === "temp") ? "btn toggle-on sm" : "btn sm";
+        renderBench();
+      }
+
+      function clientToSvg(clientX, clientY) {
+        const svg = el("benchSvg");
+        const pt = svg.createSVGPoint();
+        pt.x = clientX;
+        pt.y = clientY;
+        const ctm = svg.getScreenCTM();
+        if (!ctm) return { x: 480, y: 300 };
+        const p = pt.matrixTransform(ctm.inverse());
+        return { x: p.x, y: p.y };
+      }
+
+      /* Socket & Hierarchy Helpers */
+      function isDescendant(potChild, ancId) {
+        let cur = getItem(potChild), g = 0;
+        while (cur && cur.parentId && g < 20) { if (cur.parentId === ancId) return true; cur = getItem(cur.parentId); g++; }
+        return false;
+      }
+
+      function getAllDescendants(uid) {
+        const res = [], st = getChildren(uid);
+        while (st.length) { const c = st.pop(); res.push(c); getChildren(c.uid).forEach(function (k) { st.push(k); }); }
+        return res;
+      }
+
+      function isOccupied(hostUid, sockId, ignoreUid) {
+        return state.items.some(function (it) { return it.parentId === hostUid && it.parentSocket === sockId && it.uid !== ignoreUid; });
+      }
+
+      function evalSocket(dragIt, hostIt, sock) {
+        const dDef = getDef(dragIt.typeId);
+        if (isOccupied(hostIt.uid, sock.id, dragIt.uid)) return { status: "occupied", reason: "Soket dolu" };
+        if (sock.blocks) {
+          for (let i = 0; i < dDef.plugs.length; i++) {
+            const p = dDef.plugs[i];
+            if (sock.blocks[p.type]) return { status: "blocked", reason: sock.blocks[p.type], plug: p };
+          }
+        }
+        for (let i = 0; i < dDef.plugs.length; i++) {
+          const p = dDef.plugs[i];
+          if (sock.accepts.indexOf(p.type) !== -1) {
+            if (sock.reqJoint && p.joint && p.joint !== sock.reqJoint) {
+              return { status: "blocked", reason: "Şilif Uyumsuzluğu: " + p.joint + " ≠ " + sock.reqJoint, plug: p };
+            }
+            return { status: "compat", plug: p };
+          }
+        }
+        return { status: "incompat", reason: "Uyumsuz soket" };
+      }
+
+      function syncChildren(parentUid) {
+        const p = getItem(parentUid);
+        if (!p) return;
+        const socks = getDef(p.typeId).sockets(p);
+        getChildren(parentUid).forEach(function (ch) {
+          const sock = socks.find(function (s) { return s.id === ch.parentSocket; });
+          const cDef = getDef(ch.typeId);
+          const plug = cDef.plugs.find(function (pl) { return pl.type === ch.plugType; }) || cDef.plugs[0];
+          if (sock && plug) {
+            ch.x = Math.round(p.x + sock.rx - plug.rx);
+            ch.y = Math.round(p.y + sock.ry - plug.ry);
+            syncChildren(ch.uid);
+          }
+        });
+      }
+
+      function snapToSocket(child, host, sock, plug, silent) {
+        child.parentId = host.uid;
+        child.parentSocket = sock.id;
+        child.plugType = plug.type;
+        child.x = Math.round(host.x + sock.rx - plug.rx);
+        child.y = Math.round(host.y + sock.ry - plug.ry);
+        child.z = Math.max(host.z + 2, child.z);
+        state.nextZ = Math.max(state.nextZ, child.z + 1);
+        syncChildren(child.uid);
+        if (!silent) toast("🧲 " + getDef(child.typeId).name + " → " + sock.label + " soketine oturdu.", "ok");
+      }
+
+      function detachItem(it) {
+        if (!it || !it.parentId) return;
+        it.parentId = null; it.parentSocket = null; it.plugType = null;
+      }
+
+      /* Reagents & Transfer */
+      function addReagent(item, reagentId, amt, silent) {
+        const def = getDef(item.typeId), r = getReagent(reagentId), c = item.chem;
+        if (r.state === "solid") {
+          if (!def.allowsSol) { toast("⛔ GLP Engeli: " + def.name + " içine katı eklenemez!", "err"); return false; }
+          addSolid(c, r.id, r.name, r.formula, amt, r.swatch, r.soluble, false);
+          if (!silent) toast("+" + amt.toFixed(1) + " g " + r.name + " eklendi.", "ok");
+          return true;
+        }
+        if (!def.allowsLiq) return false;
+        const space = Math.max(0, def.maxVol - getTotalVol(item));
+        const ml = Math.min(amt, space);
+        if (ml <= 0.0001) { if (!silent) toast("🚨 " + def.name + " dolu! Taşma engellendi.", "err"); return false; }
+
+        // K01 Safety Alarm: Adding water onto concentrated H2SO4
+        if (!silent && r.id === "h2o" && c.concAcid && c.aqVol > 0 && c.aqVol < 120) {
+          item.tempC = Math.min(96, (item.tempC || AMBIENT_C) + 42);
+          toast("🚨 K01 GÜVENLİK ALARMI: Derişik H₂SO₄ üzerine su dökülmez! Ekzotermik sıçrama (+42 °C)!", "err");
+        }
+
+        if (r.phase === "org_heavy" || r.phase === "org_light") {
+          c.orgVol += ml;
+          c.orgSolvent = r.id;
+          c.solvents[r.id] = (c.solvents[r.id] || 0) + ml;
+        } else {
+          c.aqVol += ml;
+          if (r.id === "etoh" || r.id === "acetone") c.solvents[r.id] += ml;
+          else c.solvents.h2o += ml;
+          if (r.concAcid) c.concAcid = true;
+          if (r.ind) c.ind[r.ind] += ml;
+          if (r.ions) {
+            const volL = ml / 1000;
+            Object.keys(r.ions).forEach(function (k) { c.ions[k] = (c.ions[k] || 0) + r.ions[k] * volL; });
+          }
+        }
+        runReactions(item);
+        if (!silent) toast("+" + ml.toFixed(1) + " mL " + r.name + " eklendi.", "ok");
+        return true;
+      }
+
+      function transferChunk(fromIt, toIt, ml, includeSolids, funnelIt) {
+        const fc = fromIt.chem, tc = toIt.chem;
+        const fVol = getTotalVol(fromIt);
+        if (fVol <= 0.0001 || ml <= 0) return 0;
+        const space = Math.max(0, getDef(toIt.typeId).maxVol - getTotalVol(toIt));
+        const actual = Math.min(ml, fVol, space);
+        if (actual <= 0.0001) return 0;
+        const ratio = actual / fVol;
+
+        if (fc.ions.OH > 1e-6 && tc.ind.phen > 0.01 && tc.pH < 8.2 && tc.pH > 2.2) tc.pinkFlash = 0.25;
+
+        const aqP = fc.aqVol * ratio, orgP = fc.orgVol * ratio;
+        fc.aqVol -= aqP; tc.aqVol += aqP;
+        fc.orgVol -= orgP; tc.orgVol += orgP;
+        if (orgP > 0.0001 && fc.orgSolvent) tc.orgSolvent = fc.orgSolvent;
+
+        Object.keys(fc.solvents).forEach(function (k) { const p = fc.solvents[k] * ratio; fc.solvents[k] -= p; tc.solvents[k] += p; });
+        Object.keys(fc.ions).forEach(function (k) { const p = fc.ions[k] * ratio; fc.ions[k] -= p; tc.ions[k] += p; });
+        Object.keys(fc.ind).forEach(function (k) { const p = fc.ind[k] * ratio; fc.ind[k] -= p; tc.ind[k] += p; });
+
+        if (includeSolids && fc.solids.length) {
+          fc.solids.forEach(function (s) {
+            const pg = s.grams * ratio; s.grams -= pg;
+            if (funnelIt && funnelIt.hasFilterPaper) {
+              if (!funnelIt.residue) funnelIt.residue = [];
+              const ex = funnelIt.residue.find(function (x) { return x.id === s.id; });
+              if (ex) ex.grams += pg; else funnelIt.residue.push({ id: s.id, name: s.name, grams: pg, color: s.color });
+            } else {
+              addSolid(tc, s.id, s.name, s.formula, pg, s.color, s.soluble, s.isPrecip);
+            }
+          });
+          fc.solids = fc.solids.filter(function (s) { return s.grams > 0.001; });
+        }
+
+        runReactions(toIt);
+        computePH(fc);
+        return actual;
+      }
+
+      function drainSepBottom(sepIt, toIt, ml) {
+        const sc = sepIt.chem, tc = toIt.chem;
+        const ph = getPhases(sepIt);
+        if (ph.bottom.vol <= 0.001) return { moved: 0, done: true, color: ph.bottom.color };
+        const space = Math.max(0, getDef(toIt.typeId).maxVol - getTotalVol(toIt));
+        const actual = Math.min(ml, ph.bottom.vol, space);
+        if (actual <= 0.0001) return { moved: 0, done: false, color: ph.bottom.color };
+        const ratio = actual / ph.bottom.vol;
+        const drainCol = ph.bottom.color;
+
+        if (ph.bottom.kind === "org") {
+          sc.orgVol = Math.max(0, sc.orgVol - actual);
+          tc.orgVol += actual;
+          tc.orgSolvent = sc.orgSolvent || "dcm";
+          const svK = tc.orgSolvent;
+          const svP = (sc.solvents[svK] || 0) * ratio;
+          sc.solvents[svK] = Math.max(0, (sc.solvents[svK] || 0) - svP);
+          tc.solvents[svK] = (tc.solvents[svK] || 0) + svP;
+          const i2P = (sc.ions.I2_org || 0) * ratio;
+          sc.ions.I2_org = Math.max(0, (sc.ions.I2_org || 0) - i2P);
+          tc.ions.I2_org = (tc.ions.I2_org || 0) + i2P;
+        } else {
+          sc.aqVol = Math.max(0, sc.aqVol - actual);
+          tc.aqVol += actual;
+          ["h2o", "etoh", "acetone"].forEach(function (k) { const p = (sc.solvents[k] || 0) * ratio; sc.solvents[k] -= p; tc.solvents[k] += p; });
+          Object.keys(sc.ions).forEach(function (k) { if (k !== "I2_org") { const p = sc.ions[k] * ratio; sc.ions[k] -= p; tc.ions[k] += p; } });
+          Object.keys(sc.ind).forEach(function (k) { const p = sc.ind[k] * ratio; sc.ind[k] -= p; tc.ind[k] += p; });
+        }
+
+        runReactions(toIt);
+        const nextPh = getPhases(sepIt);
+        const done = ph.two && (nextPh.bottom.kind !== ph.bottom.kind || nextPh.bottom.vol <= 0.06);
+        return { moved: actual, done: done, color: drainCol };
+      }
+
+      function findReceiver(src) {
+        const sDef = getDef(src.typeId);
+        if (!sDef.hasStopcock) return null;
+        const tx = src.x + sDef.tipRx, ty = src.y + sDef.tipRy;
+        let best = null, bestDy = Infinity;
+        state.items.forEach(function (c) {
+          if (c.uid === src.uid) return;
+          const cd = getDef(c.typeId);
+          let dest = c;
+          if (cd.passThrough) {
+            if (!c.parentId) return;
+            const p = getItem(c.parentId);
+            if (!p || !getDef(p.typeId).allowsLiq) return;
+            dest = p;
+          } else if (!cd.allowsLiq) return;
+          const mx = c.x + cd.mouthRx, my = c.y + cd.mouthRy;
+          const dx = Math.abs(tx - mx), dy = my - ty;
+          if (dx <= Math.max(26, cd.w * 0.44) && dy >= -24 && dy <= 230 && dy < bestDy) {
+            bestDy = dy; best = { visual: c, dest: dest, mx: mx, my: my };
+          }
+        });
+        return best;
+      }
+
+      /* STEP 6: UNIVERSAL pH PROBE & THERMOMETER PROBE LOGIC */
+      function getVesselDisplayName(it) {
+        const def = getDef(it.typeId);
+        const lbl = it.label ? " [" + it.label + "]" : "";
+        if (it.typeId === "buz_banyosu") return "#" + it.seq + " " + def.name + lbl + " (0.5 °C)";
+        return "#" + it.seq + " " + def.name + lbl + " (" + getTotalVol(it).toFixed(1) + " mL)";
+      }
+
+      // CRITICAL FIX: Only rebuild dropdown <select> options when vessel list/labels change, NEVER inside 60fps loop!
+      function syncVesselDropdowns() {
+        const probeables = state.items.filter(function (it) { return getDef(it.typeId).probeable; });
+        const optsHtml = probeables.length
+          ? probeables.map(function (v) { return '<option value="' + v.uid + '">' + esc(getVesselDisplayName(v)) + '</option>'; }).join("")
+          : '<option value="">Tezgâhta kap yok</option>';
+
+        ["phVesselSelect", "tempVesselSelect"].forEach(function (selId) {
+          const sel = el(selId);
+          const prevVal = sel.value;
+          const targetActive = selId === "phVesselSelect" ? state.phProbe.vesselId : state.tempProbe.vesselId;
+          sel.innerHTML = optsHtml;
+          if (targetActive && probeables.some(function (v) { return v.uid === targetActive; })) {
+            sel.value = targetActive;
+          } else if (prevVal && probeables.some(function (v) { return v.uid === prevVal; })) {
+            sel.value = prevVal;
+          } else if (state.selectedId && probeables.some(function (v) { return v.uid === state.selectedId; })) {
+            sel.value = state.selectedId;
+          }
+        });
+
+        // Also sync transfer target dropdown
+        const selT = el("transferTargetSelect");
+        if (selT) {
+          const prevT = selT.value;
+          const curIt = getItem(state.selectedId);
+          const tgs = state.items.filter(function (c) {
+            if (curIt && c.uid === curIt.uid) return false;
+            const cd = getDef(c.typeId);
+            return cd.allowsLiq || (cd.passThrough && c.parentId && getDef(getItem(c.parentId).typeId).allowsLiq);
+          });
+          selT.innerHTML = tgs.length
+            ? tgs.map(function (t) { return '<option value="' + t.uid + '">' + esc(getDef(t.typeId).name + (t.label ? " [" + t.label + "]" : "")) + '</option>'; }).join("")
+            : '<option value="">Hedef kap yok</option>';
+          if (prevT && tgs.some(function (t) { return t.uid === prevT; })) selT.value = prevT;
+        }
+      }
+
+      function getLivePhReading() {
+        const p = state.phProbe;
+        if (!p.vesselId) return { mode: "standby", pH: null, mV: 0, tempC: AMBIENT_C, cls: "Beklemede" };
+        const it = getItem(p.vesselId);
+        if (!it) { p.vesselId = null; return { mode: "standby", pH: null, mV: 0, tempC: AMBIENT_C, cls: "Beklemede" }; }
+
+        // Ice bath water has pH 7.00 at 0.5 °C
+        if (it.typeId === "buz_banyosu") {
+          let val = 7.00;
+          if (p.driftActive && typeof p.lastMeasuredPh === "number") val = 7.00 * 0.65 + p.lastMeasuredPh * 0.35;
+          const mV = (7.00 - val) * 59.16 * (273.65 / 298.15);
+          return { mode: "valid", pH: val, mV: mV, tempC: 0.5, cls: "Nötr (Buz Suyu)" };
+        }
+
+        const c = it.chem;
+        if (getTotalVol(it) <= 0.01) return { mode: "dry", pH: null, mV: 0, tempC: it.tempC || AMBIENT_C, cls: "Sıvı yok (---)" };
+        if (c.aqVol <= 0.01 && c.orgVol > 0.01) return { mode: "nonaq", pH: null, mV: 0, tempC: it.tempC || AMBIENT_C, cls: "Susuz faz (kararsız)" };
+
+        let measured = c.pH;
+        if (p.driftActive && typeof p.lastMeasuredPh === "number") {
+          measured = c.pH * 0.62 + p.lastMeasuredPh * 0.38;
+        }
+        const T_K = (it.tempC || AMBIENT_C) + 273.15;
+        const mV = (7.00 - measured) * 59.16 * (T_K / 298.15);
+        const cls = measured < 6.5 ? "Asidik" : (measured > 7.5 ? "Bazik" : "Nötr");
+        return { mode: "valid", pH: measured, mV: mV, tempC: it.tempC || AMBIENT_C, cls: cls };
+      }
+
+      function dipPhProbe(vesselId) {
+        const it = getItem(vesselId);
+        if (!it || !getDef(it.typeId).probeable) { toast("Tezgâhta daldırılacak geçerli kap bulunamadı.", "warn"); return; }
+        if (it.hasStopper) { toast("🛑 Tıpa kapalı! Önce kabın tıpasını açın.", "err"); return; }
+
+        const p = state.phProbe;
+        p.warningMsg = "";
+        p.driftActive = false;
+
+        // GLP Rinse / Carryover Rule
+        if (p.needsRinse && p.lastVesselId && p.lastVesselId !== it.uid) {
+          p.driftActive = true;
+          p.warningMsg = "⚠️ Durulama İhlali: Elektrot kalıntı taşıyor! Saf suyla durulamadan başka kaba daldırıldığı için pH sapması oluştu.";
+          toast("⚠️ Durulama İhlali: Elektrot kalıntı taşıyor! 'Saf Suyla Durula' ile temizleyin.", "err");
+        } else {
+          toast("📟 pH Probu → " + getDef(it.typeId).name + " kabına daldırıldı.", "ok");
+        }
+
+        p.vesselId = it.uid;
+        el("phVesselSelect").value = it.uid;
+
+        // Mark needsRinse if dipped into aqueous solution
+        if (it.typeId === "buz_banyosu") {
+          p.lastVesselId = it.uid;
+          if (!p.driftActive) p.lastMeasuredPh = 7.0;
+        } else if (it.chem.aqVol > 0.01) {
+          p.needsRinse = true;
+          p.lastVesselId = it.uid;
+          if (!p.driftActive) p.lastMeasuredPh = it.chem.pH;
+        }
+
+        renderBench();
+        updateProbeReadouts();
+      }
+
+      function rinsePhProbe() {
+        const p = state.phProbe;
+        p.needsRinse = false;
+        p.driftActive = false;
+        p.warningMsg = "";
+        p.lastVesselId = null;
+        p.lastMeasuredPh = null;
+        p.rinseTimer = 1.0;
+
+        if (p.vesselId) {
+          const it = getItem(p.vesselId);
+          if (it && it.typeId !== "buz_banyosu" && it.chem.aqVol > 0.01) {
+            p.needsRinse = true;
+            p.lastVesselId = it.uid;
+            p.lastMeasuredPh = it.chem.pH;
+          }
+        }
+        toast("💧 pH elektrotu saf suyla durulandı — kalıntı temizlendi!", "ok");
+        renderBench();
+        updateProbeReadouts();
+      }
+
+      function dipTempProbe(vesselId) {
+        const it = getItem(vesselId);
+        if (!it || !getDef(it.typeId).probeable) { toast("Tezgâhta daldırılacak geçerli kap bulunamadı.", "warn"); return; }
+        if (it.hasStopper) { toast("🛑 Tıpa kapalı! Önce kabın tıpasını açın.", "err"); return; }
+        state.tempProbe.vesselId = it.uid;
+        el("tempVesselSelect").value = it.uid;
+        toast("🌡️ Termometre Probu → " + getDef(it.typeId).name + " kabına daldırıldı.", "ok");
+        renderBench();
+        updateProbeReadouts();
+      }
+
+      /* FAST 60FPS READOUT UPDATE (NO <select> DOM REBUILD!) */
+      function updateProbeReadouts() {
+        const livePh = getLivePhReading();
+        const phIt = state.phProbe.vesselId ? getItem(state.phProbe.vesselId) : null;
+
+        if (livePh.mode === "valid") {
+          el("phLcdVal").textContent = livePh.pH.toFixed(2);
+          el("phMvVal").textContent = (livePh.mV >= 0 ? "+" : "") + livePh.mV.toFixed(1) + " mV";
+        } else {
+          el("phLcdVal").textContent = "—.—";
+          el("phMvVal").textContent = "0.0 mV";
+        }
+        el("phClassLabel").textContent = "Durum: " + livePh.cls;
+        el("phTargetLabel").textContent = phIt ? ("Kap: #" + phIt.seq + " " + getDef(phIt.typeId).name) : "Kap: —";
+
+        const phBadge = el("phStatusBadge");
+        if (state.phProbe.driftActive) {
+          phBadge.textContent = "⚠️ Durulama İhlali";
+          phBadge.className = "badge err";
+        } else if (phIt) {
+          phBadge.textContent = "Ölçümde";
+          phBadge.className = "badge teal";
+        } else if (state.phProbe.needsRinse) {
+          phBadge.textContent = "Kalıntılı (Durula)";
+          phBadge.className = "badge warn";
+        } else {
+          phBadge.textContent = "Temiz / Beklemede";
+          phBadge.className = "badge teal";
+        }
+
+        const wb = el("phWarnBox");
+        if (state.phProbe.warningMsg) { wb.textContent = state.phProbe.warningMsg; wb.classList.add("show"); }
+        else wb.classList.remove("show");
+
+        // Thermometer LCD
+        const tp = state.tempProbe;
+        const tIt = tp.vesselId ? getItem(tp.vesselId) : null;
+        const tStr = tp.unit === "K" ? (tp.readingC + 273.15).toFixed(1) + " K" : tp.readingC.toFixed(1) + " °C";
+        el("tempLcdVal").textContent = tStr;
+        el("tempTargetLabel").textContent = tIt ? ("#" + tIt.seq + " " + getDef(tIt.typeId).name) : "Beklemede";
+
+        const diff = tp.readingC - tp.prevReadingC;
+        const trB = el("tempTrendBadge");
+        if (diff > 0.03) { trB.textContent = "▲ Isınıyor"; trB.className = "badge err"; }
+        else if (diff < -0.03) { trB.textContent = "▼ Soğuyor"; trB.className = "badge"; }
+        else { trB.textContent = "● Sabit"; trB.className = "badge teal"; }
+
+        const fmtMM = function (v) { return v === null ? "—" : (tp.unit === "K" ? (v + 273.15).toFixed(1) + " K" : v.toFixed(1) + " °C"); };
+        el("tempMinVal").textContent = "Min: " + fmtMM(tp.minC);
+        el("tempMaxVal").textContent = "Max: " + fmtMM(tp.maxC);
+
+        // Quick-button enable state
+        const selIt = getItem(state.selectedId);
+        const selProbeable = Boolean(selIt && getDef(selIt.typeId).probeable);
+        el("btnDipPhSelected").disabled = !selProbeable;
+        el("btnDipTempSelected").disabled = !selProbeable;
+        el("btnRemovePh").disabled = !phIt;
+        el("btnRemoveTemp").disabled = !tIt;
+
+        // Live mini readout on Problar Tab header!
+        const parts = [];
+        if (phIt) parts.push(livePh.mode === "valid" ? ("pH " + livePh.pH.toFixed(2)) : "pH ---");
+        if (tIt) parts.push(tStr);
+        el("probesTabMini").textContent = parts.length ? parts.join(" • ") : "Beklemede";
+      }
+
+      /* RENDERING: SVG WORKBENCH */
+      function buildItemSvg(it) {
+        const def = getDef(it.typeId);
+        const isSel = it.uid === state.selectedId;
+        const isPickTarget = state.pickMode && (
+          ((state.pickMode.type === "ph" || state.pickMode.type === "temp") && def.probeable) ||
+          (state.pickMode.type === "transfer" && it.uid !== state.selectedId && (def.allowsLiq || (def.passThrough && it.parentId)))
+        );
+        const cid = "clip-" + it.uid;
+        let inner = "";
+
+        if (def.allowsLiq) {
+          const ph = getPhases(it);
+          const pct = Math.min(1, ph.total / def.maxVol);
+          const surfY = def.surfY(pct);
+          const parentHot = it.parentId ? getItem(it.parentId) : null;
+          const rpm = (parentHot && parentHot.typeId === "isitici" && it.hasStirBar) ? (parentHot.rpm || 0) : 0;
+
+          let fill = "";
+          if (ph.total > 0.01) {
+            if (it.emulsionTimer > 0) {
+              fill += '<rect x="0" y="' + surfY.toFixed(1) + '" width="' + def.w + '" height="' + (def.h - surfY + 4).toFixed(1) + '" fill="rgba(168,85,247,0.58)"/>';
+            } else if (ph.two) {
+              const yInt = def.surfY(Math.min(1, ph.bottom.vol / def.maxVol));
+              fill +=
+                '<rect x="0" y="' + surfY.toFixed(1) + '" width="' + def.w + '" height="' + Math.max(0, yInt - surfY).toFixed(1) + '" fill="' + ph.top.color + '"/>' +
+                '<rect x="0" y="' + yInt.toFixed(1) + '" width="' + def.w + '" height="' + (def.h - yInt + 4).toFixed(1) + '" fill="' + ph.bottom.color + '"/>' +
+                '<line x1="0" y1="' + yInt.toFixed(1) + '" x2="' + def.w + '" y2="' + yInt.toFixed(1) + '" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>';
+            } else {
+              const dip = rpm > 0 ? Math.min(8, (rpm / 1200) * 8) : 0;
+              fill += '<path d="M0 ' + surfY.toFixed(1) + ' Q' + (def.w / 2) + ' ' + (surfY + dip).toFixed(1) + ' ' + def.w + ' ' + surfY.toFixed(1) + ' L' + def.w + ' ' + (def.h + 4) + ' L0 ' + (def.h + 4) + ' Z" fill="' + ph.bottom.color + '"/>';
+            }
+          }
+
+          const solG = getTotalSolidG(it);
+          if (solG > 0.002) {
+            const lastS = it.chem.solids[it.chem.solids.length - 1];
+            const mh = Math.min(18, 3.5 + Math.sqrt(solG) * 6);
+            const mw = Math.min(def.w * 0.36, 12 + Math.sqrt(solG) * 8);
+            const cx = def.w / 2;
+            fill += '<path d="M' + (cx - mw).toFixed(1) + ' ' + def.botY + ' Q' + cx + ' ' + (def.botY - mh * 1.5).toFixed(1) + ' ' + (cx + mw).toFixed(1) + ' ' + def.botY + ' Z" fill="' + lastS.color + '" stroke="#475569" stroke-width="0.7"/>';
+          }
+
+          if (it.hasBoilingChips) {
+            fill += '<circle cx="' + (def.w / 2 - 8) + '" cy="' + (def.botY - 2) + '" r="2.2" fill="#94a3b8"/><circle cx="' + (def.w / 2 + 8) + '" cy="' + (def.botY - 2) + '" r="2.2" fill="#cbd5e1"/>';
+          }
+          if (it.hasStirBar) {
+            const bw = rpm > 0 ? Math.max(7, Math.abs(Math.cos(simClock * (rpm / 90))) * 22) : 22;
+            fill += '<rect x="' + (def.w / 2 - bw / 2).toFixed(1) + '" y="' + (def.botY - 6) + '" width="' + bw.toFixed(1) + '" height="5" rx="2.5" fill="#ffffff" stroke="#334155" stroke-width="1"/>';
+          }
+
+          const isGas = it.chem.gasCo2 > 0.05 && ph.total > 0.5;
+          const isBoil = ph.total > 1 && (it.tempC || AMBIENT_C) >= getVesselBP(it) - 1.2;
+          if (isGas || isBoil) {
+            const span = Math.max(12, def.botY - surfY);
+            for (let b = 0; b < 8; b++) {
+              const prog = ((simClock * 2.1) + b * 0.21) % 1;
+              const bx = def.w / 2 + Math.sin(b * 2.5 + simClock * 3) * (def.w * 0.2);
+              const by = def.botY - 4 - prog * span;
+              fill += '<circle cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="2" fill="rgba(255,255,255,0.75)"/>';
+            }
+          }
+
+          inner += '<defs><clipPath id="' + cid + '"><path d="' + def.clipPath + '"/></clipPath></defs>';
+          inner += '<g clip-path="url(#' + cid + ')">' + fill + '</g>';
+        }
+
+        // Glassware & Device Outlines
+        if (it.typeId === "beher") {
+          inner += '<path d="M11 14 L18 20 L18 96 Q18 105 27 105 L61 105 Q70 105 70 96 L70 16 L75 14 Z" fill="url(#glassShine)" stroke="#94a3b8" stroke-width="2"/>' +
+            '<ellipse cx="44" cy="14" rx="26" ry="3" fill="none" stroke="#94a3b8" stroke-width="1.4"/>' +
+            '<text x="58" y="36" font-size="7" fill="#cbd5e1" font-family="monospace">250</text><text x="58" y="68" font-size="7" fill="#cbd5e1" font-family="monospace">150</text>';
+        } else if (it.typeId === "erlen") {
+          inner += '<path d="M36 12 L60 12 L58 42 L84 106 Q87 116 76 118 L20 118 Q9 116 12 106 L38 42 Z" fill="url(#glassShine)" stroke="#94a3b8" stroke-width="2"/>' +
+            '<ellipse cx="48" cy="12" rx="13" ry="3" fill="none" stroke="#94a3b8" stroke-width="1.5"/>' +
+            '<text x="48" y="109" text-anchor="middle" font-size="7" font-weight="800" fill="#5eead4">250 mL</text>';
+        } else if (it.typeId === "balon") {
+          inner += '<rect x="37" y="10" width="22" height="22" rx="2" fill="rgba(148,163,184,0.32)" stroke="#94a3b8" stroke-width="1.6"/>' +
+            '<path d="M39 32 L57 32 L57 44 A40 40 0 1 1 39 44 Z" fill="url(#glassShine)" stroke="#94a3b8" stroke-width="2"/>' +
+            '<text x="48" y="96" text-anchor="middle" font-size="7" font-weight="800" fill="#5eead4">NS 29/32</text>';
+        } else if (it.typeId === "joje") {
+          inner += '<rect x="37" y="10" width="14" height="16" rx="1.5" fill="rgba(148,163,184,0.32)" stroke="#94a3b8" stroke-width="1.5"/>' +
+            '<path d="M38 26 L50 26 L50 84 C70 94 78 122 72 144 Q69 152 57 152 L31 152 Q19 152 16 144 C10 122 18 94 38 84 Z" fill="url(#glassShine)" stroke="#94a3b8" stroke-width="2"/>' +
+            '<line x1="34" y1="58" x2="54" y2="58" stroke="#ef4444" stroke-width="1.6"/>' +
+            '<text x="44" y="136" text-anchor="middle" font-size="7" font-weight="800" fill="#7dd3fc">250mL • 14/23</text>';
+        } else if (it.typeId === "mezur") {
+          inner += '<path d="M16 10 L21 16 L21 146 L39 146 L39 14 L42 10 Z" fill="url(#glassShine)" stroke="#94a3b8" stroke-width="1.8"/>' +
+            '<polygon points="7,158 14,146 44,146 51,158" fill="#475569" stroke="#94a3b8" stroke-width="1.6"/>';
+        } else if (it.typeId === "buret") {
+          const open = it.valveMode && it.valveMode !== "closed";
+          inner += '<rect x="22" y="10" width="10" height="172" rx="1.5" fill="url(#glassShine)" stroke="#94a3b8" stroke-width="1.6"/>' +
+            '<text x="18" y="26" text-anchor="end" font-size="7" fill="#cbd5e1" font-family="monospace">0</text>' +
+            '<text x="18" y="98" text-anchor="end" font-size="7" fill="#cbd5e1" font-family="monospace">25</text>' +
+            '<text x="18" y="170" text-anchor="end" font-size="7" fill="#cbd5e1" font-family="monospace">50</text>' +
+            '<rect x="19" y="182" width="16" height="10" rx="2" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>' +
+            (open ? '<rect x="24" y="177" width="6" height="20" rx="2" fill="#14b8a6"/>' : '<rect x="8" y="184" width="13" height="6" rx="2" fill="#38bdf8"/>') +
+            '<path d="M24 192 L30 192 L28.2 228 L25.8 228 Z" fill="rgba(186,230,253,0.4)" stroke="#94a3b8" stroke-width="1.4"/>';
+        } else if (it.typeId === "ayirma_hunisi") {
+          const open = it.valveMode && it.valveMode !== "closed";
+          inner += '<rect x="35" y="10" width="14" height="15" rx="2" fill="rgba(148,163,184,0.38)" stroke="#94a3b8" stroke-width="1.5"/>' +
+            '<path d="M36 25 L48 25 L48 36 C68 43 72 72 62 96 L46 146 L38 146 L22 96 C12 72 16 43 36 36 Z" fill="url(#glassShine)" stroke="#94a3b8" stroke-width="2"/>' +
+            '<rect x="34" y="146" width="16" height="10" rx="2" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>' +
+            (open ? '<rect x="39" y="142" width="6" height="18" rx="2" fill="#14b8a6"/>' : '<rect x="50" y="148" width="13" height="6" rx="2" fill="#14b8a6"/>') +
+            '<path d="M39 156 L45 156 L43.5 200 L40.5 200 Z" fill="rgba(186,230,253,0.4)" stroke="#94a3b8" stroke-width="1.4"/>';
+        } else if (it.typeId === "huni") {
+          if (it.hasFilterPaper) {
+            inner += '<polygon points="12,11 52,11 32,42" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" opacity="0.92"/>';
+            if (it.residue && it.residue.length) {
+              inner += '<polygon points="22,26 42,26 32,41" fill="' + it.residue[it.residue.length - 1].color + '" stroke="#475569" stroke-width="0.6"/>';
+            }
+          }
+          inner += '<path d="M8 10 L56 10 L36 44 L36 74 L28 70 L28 44 Z" fill="url(#glassShine)" stroke="#94a3b8" stroke-width="1.8"/>';
+        } else if (it.typeId === "sogutucu") {
+          const on = it.coolingWaterOn;
+          inner += '<rect x="29" y="6" width="10" height="24" rx="1.5" fill="url(#glassShine)" stroke="#94a3b8" stroke-width="1.5"/>' +
+            '<rect x="20" y="30" width="28" height="128" rx="8" fill="' + (on ? "rgba(56,189,248,0.34)" : "rgba(186,230,253,0.12)") + '" stroke="#94a3b8" stroke-width="1.8"/>' +
+            '<rect x="30" y="30" width="8" height="134" fill="rgba(255,255,255,0.22)" stroke="#cbd5e1" stroke-width="1"/>' +
+            '<path d="M26 164 L42 164 L39 189 L29 189 Z" fill="rgba(148,163,184,0.6)" stroke="#cbd5e1" stroke-width="1.5"/>';
+        } else if (it.typeId === "spor") {
+          const cy = Math.round(85 + ((it.clampPct || 28) / 100) * 170);
+          const clamped = getChildren(it.uid).find(function (c) { return c.parentSocket === "clamp"; });
+          const isRing = clamped && (clamped.typeId === "ayirma_hunisi" || clamped.typeId === "huni");
+          inner += '<path d="M12 374 L162 374 L168 388 L6 388 Z" fill="#0f172a" stroke="#64748b" stroke-width="1.8"/>' +
+            '<rect x="29" y="14" width="6" height="358" rx="2" fill="#94a3b8" stroke="#475569" stroke-width="1.2"/>' +
+            '<rect x="22" y="' + (cy - 8) + '" width="20" height="16" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="1.2"/>' +
+            '<rect x="42" y="' + (cy - 3) + '" width="50" height="6" rx="2" fill="#94a3b8"/>' +
+            (isRing
+              ? '<ellipse cx="106" cy="' + cy + '" rx="26" ry="7" fill="none" stroke="#14b8a6" stroke-width="3.5"/>'
+              : '<path d="M90 ' + (cy - 5) + ' C102 ' + (cy - 15) + ' 118 ' + (cy - 11) + ' 118 ' + cy + ' C118 ' + (cy + 11) + ' 102 ' + (cy + 15) + ' 90 ' + (cy + 5) + '" fill="none" stroke="#14b8a6" stroke-width="4" stroke-linecap="round"/>');
+        } else if (it.typeId === "isitici") {
+          const pT = Math.round(it.plateTempC || AMBIENT_C);
+          const glow = pT > 55 ? Math.min(0.85, (pT - 55) / 260) : 0;
+          inner += '<rect x="16" y="8" width="120" height="12" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8"/>' +
+            (glow > 0 ? '<rect x="20" y="10" width="112" height="8" rx="3" fill="rgba(239,68,68,' + glow.toFixed(2) + ')"/>' : "") +
+            '<path d="M10 20 L142 20 L148 80 Q148 88 138 88 L14 88 Q4 88 4 80 Z" fill="#334155" stroke="#64748b" stroke-width="1.8"/>' +
+            '<rect x="16" y="30" width="120" height="48" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1.2"/>' +
+            '<text x="52" y="52" text-anchor="middle" font-size="9" font-weight="800" fill="' + (it.heaterOn ? "#f87171" : "#38bdf8") + '" font-family="monospace">' + (it.heaterOn ? pT + "°C" : "OFF") + ' ' + (it.rpm || 0) + '</text>' +
+            '<circle cx="102" cy="54" r="9" fill="#475569" stroke="#94a3b8" stroke-width="1.2"/><circle cx="124" cy="54" r="9" fill="#475569" stroke="#94a3b8" stroke-width="1.2"/>';
+        } else if (it.typeId === "buz_banyosu") {
+          inner += '<path d="M8 14 L130 14 L122 68 Q120 75 110 75 L28 75 Q18 75 16 68 Z" fill="#0369a1" stroke="#38bdf8" stroke-width="2"/>' +
+            '<ellipse cx="69" cy="14" rx="61" ry="7.5" fill="#bae6fd" stroke="#38bdf8" stroke-width="1.5"/>' +
+            '<text x="69" y="50" text-anchor="middle" font-size="9" font-weight="800" fill="#e0f2fe">BUZ BANYOSU 0.5°C</text>';
+        }
+
+        if (it.hasStopper && def.mouthRx) {
+          inner += '<rect x="' + (def.mouthRx - 11) + '" y="' + (def.mouthRy - 11) + '" width="22" height="12" rx="2" fill="#475569" stroke="#cbd5e1" stroke-width="1.2"/>';
+        }
+        if (def.allowsLiq && (it.tempC || AMBIENT_C) < 10) {
+          inner += '<g fill="#bae6fd" opacity="0.75"><circle cx="26" cy="' + (def.botY - 18) + '" r="2"/><circle cx="' + (def.w - 26) + '" cy="' + (def.botY - 28) + '" r="2.2"/></g>';
+        }
+
+        if (isPickTarget) {
+          inner += '<rect x="-5" y="-5" width="' + (def.w + 10) + '" height="' + (def.h + 10) + '" rx="9" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="2.6"/>';
+        } else if (isSel) {
+          inner += '<rect x="-3" y="-3" width="' + (def.w + 6) + '" height="' + (def.h + 6) + '" rx="8" fill="none" stroke="#14b8a6" stroke-width="2" stroke-dasharray="5 3"/>';
+        }
+
+        const vol = getTotalVol(it);
+        if (it.typeId === "buret" && (vol > 0 || isSel)) {
+          inner += '<rect x="0" y="-20" width="54" height="15" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/><text x="27" y="-9.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#7dd3fc" font-family="monospace">' + Math.max(0, 50 - vol).toFixed(2) + '</text>';
+        } else if (vol > 0.01) {
+          inner += '<rect x="' + (def.w / 2 - 26) + '" y="-20" width="52" height="15" rx="7" fill="#0f172a" stroke="#475569" stroke-width="1"/><text x="' + (def.w / 2) + '" y="-9.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#f8fafc" font-family="monospace">' + vol.toFixed(0) + ' mL</text>';
+        }
+
+        if (it.label) {
+          inner += '<rect x="' + (def.w / 2 - 34) + '" y="' + (def.h * 0.52) + '" width="68" height="15" rx="4" fill="rgba(15,23,42,0.88)" stroke="#64748b" stroke-width="1"/><text x="' + (def.w / 2) + '" y="' + (def.h * 0.52 + 10.5) + '" text-anchor="middle" font-size="8.5" font-weight="800" fill="#f8fafc">' + esc(it.label.slice(0, 12)) + '</text>';
+        }
+
+        return '<g class="bench-item" data-id="' + it.uid + '" transform="translate(' + it.x + ',' + it.y + ')" style="cursor:' + (isPickTarget ? "pointer" : "grab") + ';">' + inner + '</g>';
+      }
+
+      /* RENDER PHYSICAL pH & THERMOMETER PROBES ON BENCH */
+      function renderProbesLayer() {
+        let html = "";
+
+        // 1. pH Electrode (angled left of center)
+        const phIt = state.phProbe.vesselId ? getItem(state.phProbe.vesselId) : null;
+        if (phIt) {
+          const def = getDef(phIt.typeId);
+          const tipX = phIt.x + def.mouthRx - 7;
+          const tipY = phIt.y + Math.min(def.botY - 12, def.mouthRy + 66);
+          const topX = tipX - 18;
+          const topY = phIt.y - 34;
+          const live = getLivePhReading();
+          const strokeCol = state.phProbe.driftActive ? "#ef4444" : "#14b8a6";
+          const txt = live.mode === "valid" ? ((state.phProbe.driftActive ? "⚠ " : "") + "pH " + live.pH.toFixed(2)) : "pH ---";
+
+          html +=
+            '<path d="M' + topX + ' ' + topY + ' Q' + (topX - 45) + ' ' + (topY - 24) + ' 16 ' + (topY + 12) + '" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 2" opacity="0.65"/>' +
+            '<line x1="' + topX + '" y1="' + topY + '" x2="' + tipX + '" y2="' + tipY + '" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>' +
+            '<line x1="' + topX + '" y1="' + topY + '" x2="' + tipX + '" y2="' + tipY + '" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>' +
+            '<circle cx="' + tipX + '" cy="' + tipY + '" r="4" fill="#38bdf8" stroke="#ffffff" stroke-width="1"/>' +
+            '<rect x="' + (topX - 40) + '" y="' + (topY - 22) + '" width="80" height="19" rx="5" fill="#070d19" stroke="' + strokeCol + '" stroke-width="1.4"/>' +
+            '<text x="' + topX + '" y="' + (topY - 9) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + (state.phProbe.driftActive ? "#fca5a5" : "#38bdf8") + '" font-family="monospace">' + txt + '</text>';
+
+          if (state.phProbe.rinseTimer > 0) {
+            html += '<circle cx="' + tipX + '" cy="' + tipY + '" r="11" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3 2"/>';
+          }
+        }
+
+        // 2. Digital Thermometer Probe (angled right of center)
+        const tIt = state.tempProbe.vesselId ? getItem(state.tempProbe.vesselId) : null;
+        if (tIt) {
+          const def = getDef(tIt.typeId);
+          const tipX = tIt.x + def.mouthRx + 7;
+          const tipY = tIt.y + Math.min(def.botY - 12, def.mouthRy + 66);
+          const topX = tipX + 18;
+          const topY = tIt.y - 34;
+          const valStr = state.tempProbe.unit === "K"
+            ? (state.tempProbe.readingC + 273.15).toFixed(1) + " K"
+            : state.tempProbe.readingC.toFixed(1) + " °C";
+
+          html +=
+            '<line x1="' + topX + '" y1="' + topY + '" x2="' + tipX + '" y2="' + tipY + '" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>' +
+            '<circle cx="' + tipX + '" cy="' + tipY + '" r="3.5" fill="#ef4444" stroke="#ffffff" stroke-width="0.9"/>' +
+            '<rect x="' + (topX - 36) + '" y="' + (topY - 22) + '" width="72" height="19" rx="5" fill="#070d19" stroke="#22c55e" stroke-width="1.4"/>' +
+            '<text x="' + topX + '" y="' + (topY - 9) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#4ade80" font-family="monospace">' + valStr + '</text>';
+        }
+
+        el("probesLayer").innerHTML = html;
+      }
+
+      function renderSocketsLayer() {
+        const layer = el("socketsLayer");
+        if (drag) return;
+        if (!state.showSockets) { layer.innerHTML = ""; return; }
+        let html = "";
+        state.items.forEach(function (it) {
+          getDef(it.typeId).sockets(it).forEach(function (s) {
+            const occ = isOccupied(it.uid, s.id, null);
+            html += '<circle cx="' + (it.x + s.rx) + '" cy="' + (it.y + s.ry) + '" r="6" fill="' + (occ ? "rgba(20,184,166,0.45)" : "rgba(56,189,248,0.3)") + '" stroke="' + (occ ? "#14b8a6" : "#38bdf8") + '" stroke-width="1.6"/>';
+          });
+        });
+        layer.innerHTML = html;
+      }
+
+      function renderLoupeOverlay() {
+        const it = getItem(state.selectedId);
+        const box = el("loupeOverlay");
+        if (!it || it.typeId !== "buret") { box.classList.remove("show"); return; }
+        box.classList.add("show");
+        const vol = getTotalVol(it), reading = Math.max(0, 50 - vol);
+        const col = getPhases(it).bottom.color;
+        el("loupeReadout").textContent = reading.toFixed(2) + " mL";
+
+        let ticks = "";
+        const minT = Math.max(0, Math.floor((reading - 1.8) * 10)), maxT = Math.min(500, Math.ceil((reading + 1.8) * 10));
+        for (let t = minT; t <= maxT; t++) {
+          const y = 44 + (t / 10 - reading) * 22;
+          if (y < 4 || y > 84) continue;
+          const maj = t % 10 === 0;
+          ticks += '<line x1="28" y1="' + y.toFixed(1) + '" x2="' + (maj ? 56 : 44) + '" y2="' + y.toFixed(1) + '" stroke="#94a3b8" stroke-width="' + (maj ? 1.5 : 0.9) + '"/>';
+          if (maj) ticks += '<text x="62" y="' + (y + 3).toFixed(1) + '" font-size="9" font-weight="800" fill="#f8fafc" font-family="monospace">' + (t / 10).toFixed(0) + '</text>';
+        }
+        const liq = vol > 0.001 ? '<path d="M24 40 Q55 48 86 40 L86 88 L24 88 Z" fill="' + col + '"/>' : "";
+        el("loupeSvg").innerHTML = '<rect x="24" y="0" width="62" height="88" fill="rgba(56,189,248,0.08)" stroke="#64748b"/>' + liq + ticks + '<line x1="6" y1="44" x2="104" y2="44" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="3 2"/>';
+      }
+
+      function renderBench() {
+        const sorted = state.items.slice().sort(function (a, b) { return a.z - b.z; });
+        el("itemsLayer").innerHTML = sorted.map(buildItemSvg).join("");
+        renderProbesLayer();
+        renderSocketsLayer();
+        renderLoupeOverlay();
+      }
+
+      function renderEquipCatalog() {
+        const list = APPARATUS_LIST.filter(function (a) { return state.equipCat === "ALL" || a.cat === state.equipCat; });
+        el("equipCatalogGrid").innerHTML = list.map(function (a) {
+          return '<button type="button" class="cat-card" data-add-app="' + a.id + '"><div class="cat-name">' + a.name + '</div><div class="cat-spec">' + a.spec + '</div></button>';
+        }).join("");
+      }
+
+      function renderInspector() {
+        const it = getItem(state.selectedId);
+        if (!it) {
+          el("inspectorEmpty").style.display = "block";
+          el("inspectorBody").style.display = "none";
+          return;
+        }
+        const def = getDef(it.typeId);
+        el("inspectorEmpty").style.display = "none";
+        el("inspectorBody").style.display = "block";
+        el("inspName").textContent = "#" + it.seq + " " + def.name;
+        const parent = it.parentId ? getItem(it.parentId) : null;
+        el("inspSocketState").textContent = parent ? ("Bağlı: " + getDef(parent.typeId).name) : "Serbest";
+        el("btnDetach").disabled = !parent;
+        if (document.activeElement !== el("inspLabelInput")) el("inspLabelInput").value = it.label || "";
+
+        el("standHeightWrap").style.display = it.typeId === "spor" ? "block" : "none";
+        if (it.typeId === "spor") {
+          el("standHeightSlider").value = String(it.clampPct || 28);
+          el("standHeightVal").textContent = (it.clampPct || 28) + "%";
+        }
+
+        const isV = def.allowsLiq || def.allowsSol;
+        el("vesselCard").style.display = isV ? "block" : "none";
+        if (isV) {
+          const ph = getPhases(it);
+          el("vesselVolBadge").textContent = ph.total.toFixed(1) + " / " + def.maxVol + " mL • " + (it.tempC || AMBIENT_C).toFixed(1) + "°C";
+          let txt = ph.two
+            ? ("Üst: " + ph.top.label + " (" + ph.top.vol.toFixed(1) + " mL) | Alt: " + ph.bottom.label + " (" + ph.bottom.vol.toFixed(1) + " mL)")
+            : (ph.total > 0.01 ? ph.bottom.label + " (" + ph.total.toFixed(1) + " mL)" : "Sıvı yok");
+          if (it.chem.aqVol > 0.01) txt += " • pH " + it.chem.pH.toFixed(2);
+          if (it.chem.solids.length) txt += "<br/>Katı: " + it.chem.solids.map(function (s) { return s.formula + " (" + s.grams.toFixed(2) + "g)"; }).join(", ");
+          el("vesselContentsSummary").innerHTML = txt;
+          el("vesselRxnList").innerHTML = it.chem.reactions.map(function (r) { return '<div class="rxn-pill mono">' + esc(r) + '</div>'; }).join("");
+
+          el("vesselPhysToggles").style.display = def.allowsStir ? "flex" : "none";
+          if (def.allowsStir) {
+            el("btnStirBar").textContent = it.hasStirBar ? "🧲 Balık: VAR" : "🧲 Balık: Yok";
+            el("btnStirBar").className = it.hasStirBar ? "btn toggle-on xs" : "btn ghost xs";
+            el("btnBoilingChips").textContent = it.hasBoilingChips ? "🪨 Taş: VAR" : "🪨 Taş: Yok";
+            el("btnBoilingChips").className = it.hasBoilingChips ? "btn toggle-on xs" : "btn ghost xs";
+            el("btnStopper").textContent = it.hasStopper ? "🛑 Tıpa: KAPALI" : "🛑 Tıpa: Açık";
+            el("btnStopper").className = it.hasStopper ? "btn amber xs" : "btn ghost xs";
+          }
+        }
+
+        const hp = it.typeId === "isitici" ? it : (parent && parent.typeId === "isitici" ? parent : null);
+        el("hotplateCard").style.display = hp ? "block" : "none";
+        if (hp) {
+          el("hotplateBadge").textContent = Math.round(hp.plateTempC || AMBIENT_C) + " °C";
+          el("btnHeaterToggle").textContent = hp.heaterOn ? "🔥 Isıtıcı: AÇIK (Kapat)" : "Isıtıcı: KAPALI (Aç)";
+          el("btnHeaterToggle").className = hp.heaterOn ? "btn red sm" : "btn slate sm";
+          el("hotplateTempSlider").value = String(hp.targetTempC || 100);
+          el("hotplateTempVal").textContent = (hp.targetTempC || 100) + " °C";
+          el("hotplateRpmSlider").value = String(hp.rpm || 0);
+          el("hotplateRpmVal").textContent = (hp.rpm || 0) + " RPM";
+        }
+
+        el("condenserCard").style.display = it.typeId === "sogutucu" ? "block" : "none";
+        if (it.typeId === "sogutucu") {
+          el("condenserBadge").textContent = it.coolingWaterOn ? "AÇIK" : "KAPALI";
+          el("btnCoolingToggle").textContent = it.coolingWaterOn ? "💧 Soğutma Suyu: AÇIK" : "💧 Soğutma Suyu: KAPALI";
+          el("btnCoolingToggle").className = it.coolingWaterOn ? "btn teal sm" : "btn ghost sm";
+        }
+
+        el("funnelCard").style.display = it.typeId === "huni" ? "block" : "none";
+        if (it.typeId === "huni") {
+          el("funnelBadge").textContent = it.hasFilterPaper ? "Kâğıt Takılı ✓" : "Kâğıt Yok";
+          el("btnFilterPaperToggle").textContent = it.hasFilterPaper ? "📄 Kâğıdı Çıkar" : "📄 Süzgeç Kâğıdı Tak";
+          el("funnelResidueText").textContent = (it.residue && it.residue.length)
+            ? "Kalıntı: " + it.residue.map(function (r) { return r.name + " (" + r.grams.toFixed(2) + "g)"; }).join(", ")
+            : "";
+        }
+
+        el("sepCard").style.display = it.typeId === "ayirma_hunisi" ? "block" : "none";
+        if (it.typeId === "ayirma_hunisi") {
+          const ph = getPhases(it);
+          el("sepPressureBadge").textContent = "Basınç: +" + (it.pressure || 0);
+          el("sepPhaseText").innerHTML = ph.two
+            ? ("Üst: " + ph.top.label + " (" + ph.top.vol.toFixed(1) + " mL)<br/>Alt: " + ph.bottom.label + " (" + ph.bottom.vol.toFixed(1) + " mL)")
+            : (ph.total > 0.01 ? ph.bottom.label + " (" + ph.total.toFixed(1) + " mL)" : "Boş");
+        }
+
+        el("stopcockCard").style.display = def.hasStopcock ? "block" : "none";
+        if (def.hasStopcock) {
+          const isBur = it.typeId === "buret";
+          el("stopcockTitle").textContent = isBur ? "Büret Musluğu" : "Ayırma Hunisi Musluğu";
+          el("stopcockBadge").textContent = (it.valveMode || "closed").toUpperCase();
+          const rec = findReceiver(it);
+          el("receiverInfo").textContent = rec ? ("✓ Alıcı: " + getDef(rec.dest.typeId).name) : "⚠️ Altında alıcı kap yok!";
+          el("receiverInfo").style.color = rec ? "#4ade80" : "#f87171";
+          el("buretteMetrics").style.display = isBur ? "grid" : "none";
+          el("microDoseRow").style.display = isBur ? "flex" : "none";
+          if (isBur) {
+            const vol = getTotalVol(it), r = Math.max(0, 50 - vol);
+            el("burRead").textContent = r.toFixed(2);
+            el("burDelta").textContent = Math.max(0, r - (it.initialReading || 0)).toFixed(2);
+            el("burVol").textContent = vol.toFixed(2);
+          }
+          document.querySelectorAll("#valveModesRow button").forEach(function (b) {
+            b.className = b.getAttribute("data-valve") === (it.valveMode || "closed") ? "btn teal xs" : "btn ghost xs";
+          });
+        }
+
+        el("transferCard").style.display = (def.allowsLiq && getTotalVol(it) > 0.01) ? "block" : "none";
+      }
+
+      // Full structural UI refresh (called ONLY on user actions, NOT at 60fps)
+      function renderAllStructural() {
+        syncVesselDropdowns();
+        renderBench();
+        renderInspector();
+        updateProbeReadouts();
+      }
+
+      /* SPAWN & 7 PRESETS */
+      function spawn(typeId, x, y, extra) {
+        const def = getDef(typeId);
+        const seq = state.nextSeq++;
+        state.nextZ++;
+        const it = Object.assign({
+          uid: "EQ-" + seq,
+          seq: seq,
+          typeId: def.id,
+          x: Math.round(x), y: Math.round(y), z: state.nextZ,
+          label: "", clampPct: 28,
+          parentId: null, parentSocket: null, plugType: null,
+          chem: createChem(), tempC: def.id === "buz_banyosu" ? 0.5 : AMBIENT_C,
+          hasStirBar: false, hasBoilingChips: false, hasStopper: false,
+          heaterOn: false, targetTempC: 100, plateTempC: AMBIENT_C, rpm: 0,
+          coolingWaterOn: false, hasFilterPaper: false, residue: [],
+          valveMode: "closed", initialReading: 50,
+          pressure: 0, emulsionTimer: 0
+        }, extra || {});
+        state.items.push(it);
+        return it;
+      }
+
+      function clearProbes() {
+        state.phProbe = { vesselId: null, needsRinse: false, lastVesselId: null, lastMeasuredPh: null, driftActive: false, rinseTimer: 0, warningMsg: "" };
+        state.tempProbe = { vesselId: null, unit: state.tempProbe.unit, readingC: AMBIENT_C, prevReadingC: AMBIENT_C, minC: null, maxC: null };
+      }
+
+      function buildPreset(kind) {
+        state.items = []; state.nextSeq = 1; state.nextZ = 10; activeTransfer = null; setPickMode(null); clearProbes();
+        const sx = 310, sy = GROUND_Y - 390;
+
+        if (kind === "titration") {
+          const st = spawn("spor", sx, sy, { clampPct: 24 });
+          const bur = spawn("buret", 0, 0, { label: "0.1M NaOH" });
+          const erl = spawn("erlen", 0, 0, { label: "Analit HCl" });
+          const s = getDef("spor").sockets(st);
+          snapToSocket(bur, st, s[0], getDef("buret").plugs[0], true);
+          snapToSocket(erl, st, s[1], getDef("erlen").plugs[0], true);
+          addReagent(bur, "naoh_01", 50, true); bur.initialReading = 0;
+          addReagent(erl, "hcl_01", 25, true); addReagent(erl, "phen", 0.2, true);
+          state.selectedId = bur.uid;
+          toast("⚡ Titrasyon hazır! 📟 Problar sekmesinden pH probunu erlene daldırıp titrasyonu izleyin.", "ok");
+        } else if (kind === "reflux") {
+          const st = spawn("spor", sx, sy, { clampPct: 72 });
+          const hp = spawn("isitici", 0, 0, { targetTempC: 120, rpm: 300 });
+          const rb = spawn("balon", 0, 0, { label: "Etanol", hasBoilingChips: true });
+          const cd = spawn("sogutucu", 0, 0, { coolingWaterOn: true });
+          const s = getDef("spor").sockets(st);
+          snapToSocket(hp, st, s[1], getDef("isitici").plugs[0], true);
+          snapToSocket(rb, hp, getDef("isitici").sockets(hp)[0], getDef("balon").plugs[1], true);
+          snapToSocket(cd, rb, getDef("balon").sockets(rb)[0], getDef("sogutucu").plugs[0], true);
+          addReagent(rb, "etoh", 80, true);
+          state.selectedId = hp.uid;
+          toast("🔥 Reflü hazır! Isıtıcıyı açıp termometre probunu balona daldırabilirsiniz.", "ok");
+        } else if (kind === "extraction") {
+          const st = spawn("spor", sx, sy, { clampPct: 36 });
+          const sep = spawn("ayirma_hunisi", 0, 0, { label: "I₂ + CH₂Cl₂" });
+          const erl = spawn("erlen", 0, 0, { label: "Mor Alt Faz" });
+          const s = getDef("spor").sockets(st);
+          snapToSocket(sep, st, s[0], getDef("ayirma_hunisi").plugs[0], true);
+          snapToSocket(erl, st, s[1], getDef("erlen").plugs[0], true);
+          addReagent(sep, "i2_aq", 40, true); addReagent(sep, "dcm", 40, true);
+          state.selectedId = sep.uid;
+          toast("🧪 Ekstraksiyon hazır! 'Çalkala' ile alt fazı mor yapıp erlene boşaltın.", "ok");
+        } else if (kind === "filtration") {
+          const erl = spawn("erlen", 480, GROUND_Y - 120, { label: "Süzüntü" });
+          const fun = spawn("huni", 0, 0, { hasFilterPaper: true });
+          snapToSocket(fun, erl, getDef("erlen").sockets(erl)[0], getDef("huni").plugs[0], true);
+          const bk = spawn("beher", 300, GROUND_Y - 108, { label: "CaCO₃ Süsp." });
+          addReagent(bk, "h2o", 60, true); addReagent(bk, "caco3_s", 3, true);
+          state.selectedId = bk.uid;
+          toast("⏳ Süzme hazır! Beherden Huni üzerine aktarın.", "ok");
+        } else if (kind === "precip") {
+          const b1 = spawn("erlen", 240, GROUND_Y - 120, { label: "Pb(NO₃)₂" });
+          const b2 = spawn("beher", 380, GROUND_Y - 108, { label: "0.2M KI" });
+          const erl = spawn("erlen", 560, GROUND_Y - 120, { label: "Süzüntü" });
+          const fun = spawn("huni", 0, 0, { hasFilterPaper: true });
+          snapToSocket(fun, erl, getDef("erlen").sockets(erl)[0], getDef("huni").plugs[0], true);
+          addReagent(b1, "pbno3_02", 40, true); addReagent(b2, "ki_02", 40, true);
+          state.selectedId = b2.uid;
+          toast("✨ Çökelme hazır! KI beherini Pb(NO₃)₂ üzerine döküp Altın Yağmuru (PbI₂) oluşturun.", "ok");
+        } else if (kind === "gas") {
+          const erl = spawn("erlen", 460, GROUND_Y - 120, { label: "CaCO₃" });
+          const bk = spawn("beher", 290, GROUND_Y - 108, { label: "1.0M HCl" });
+          addReagent(erl, "caco3_s", 5, true); addReagent(erl, "h2o", 30, true);
+          addReagent(bk, "hcl_10", 40, true);
+          state.selectedId = bk.uid;
+          toast("🫧 Gaz çıkışı hazır! HCl'yi CaCO₃ erlenine dökün.", "ok");
+        } else if (kind === "redox") {
+          const st = spawn("spor", sx, sy, { clampPct: 24 });
+          const bur = spawn("buret", 0, 0, { label: "0.02M KMnO₄" });
+          const erl = spawn("erlen", 0, 0, { label: "FeSO₄+H⁺" });
+          const s = getDef("spor").sockets(st);
+          snapToSocket(bur, st, s[0], getDef("buret").plugs[0], true);
+          snapToSocket(erl, st, s[1], getDef("erlen").plugs[0], true);
+          addReagent(bur, "kmno4_002", 50, true); bur.initialReading = 0;
+          addReagent(erl, "feso4_01", 25, true);
+          state.selectedId = bur.uid;
+          toast("🔮 Redoks hazır! KMnO₄ musluğunu açıp renk geçişini izleyin.", "ok");
+        }
+        switchTab("inspector");
+        renderAllStructural();
+      }
+
+      /* POINTER EVENTS ON SVG (PICK MODE INTERCEPTED BEFORE DRAG!) */
+      function onSvgPointerDown(e) {
+        const g = e.target.closest("[data-id]");
+        if (!g) {
+          if (state.pickMode) { setPickMode(null); return; }
+          state.selectedId = null;
+          renderAllStructural();
+          return;
+        }
+        const uid = g.getAttribute("data-id"), it = getItem(uid);
+        if (!it) return;
+
+        // INTERCEPT PICK MODE FIRST — BEFORE ANY DRAG LOGIC!
+        if (state.pickMode) {
+          e.stopPropagation();
+          const modeType = state.pickMode.type;
+          const def = getDef(it.typeId);
+          if (modeType === "ph") {
+            if (def.probeable) { setPickMode(null); dipPhProbe(uid); }
+            else toast("⚠️ Bu ekipmana prob daldırılamaz; bir kap seçin.", "warn");
+            return;
+          }
+          if (modeType === "temp") {
+            if (def.probeable) { setPickMode(null); dipTempProbe(uid); }
+            else toast("⚠️ Bu ekipmana prob daldırılamaz; bir kap seçin.", "warn");
+            return;
+          }
+          if (modeType === "transfer" && uid !== state.selectedId) {
+            if (def.allowsLiq || (def.passThrough && it.parentId)) {
+              el("transferTargetSelect").value = uid;
+              setPickMode(null);
+              toast("🎯 Aktarım hedefi seçildi: " + def.name, "ok");
+            }
+            return;
+          }
+          return;
+        }
+
+        state.selectedId = uid;
+        const pt = clientToSvg(e.clientX, e.clientY);
+        drag = { uid: uid, pid: e.pointerId, sx: pt.x, sy: pt.y, ox: pt.x - it.x, oy: pt.y - it.y, moved: false, cand: null };
+        try { el("benchSvg").setPointerCapture(e.pointerId); } catch (err) {}
+        renderAllStructural();
+      }
+
+      function onSvgPointerMove(e) {
+        if (!drag || e.pointerId !== drag.pid) return;
+        const it = getItem(drag.uid);
+        if (!it) return;
+        const def = getDef(it.typeId);
+        const pt = clientToSvg(e.clientX, e.clientY);
+
+        if (Math.hypot(pt.x - drag.sx, pt.y - drag.sy) > DETACH_DIST && it.parentId) detachItem(it);
+
+        const nx = Math.round(Math.max(6, Math.min(954 - def.w, pt.x - drag.ox)));
+        const ny = Math.round(Math.max(10, Math.min(592 - def.h, pt.y - drag.oy)));
+        const dx = nx - it.x, dy = ny - it.y;
+        if (dx !== 0 || dy !== 0) {
+          drag.moved = true;
+          it.x = nx; it.y = ny;
+          getAllDescendants(it.uid).forEach(function (d) { d.x += dx; d.y += dy; });
+        }
+
+        el("groundGuide").style.display = Math.abs((it.y + def.h) - GROUND_Y) <= 34 ? "block" : "none";
+
+        let sHtml = "", best = null, bestD = SNAP_RADIUS;
+        state.items.forEach(function (host) {
+          if (host.uid === it.uid || isDescendant(host.uid, it.uid)) return;
+          getDef(host.typeId).sockets(host).forEach(function (sock) {
+            const sx = host.x + sock.rx, sy = host.y + sock.ry;
+            const ev = evalSocket(it, host, sock);
+            let minD = Infinity, cPlug = def.plugs[0] || { rx: def.w / 2, ry: def.h / 2 };
+            if (ev.plug) { minD = Math.hypot((it.x + ev.plug.rx) - sx, (it.y + ev.plug.ry) - sy); cPlug = ev.plug; }
+            else def.plugs.forEach(function (p) { const d = Math.hypot((it.x + p.rx) - sx, (it.y + p.ry) - sy); if (d < minD) { minD = d; cPlug = p; } });
+
+            if (ev.status === "compat") {
+              sHtml += '<circle cx="' + sx + '" cy="' + sy + '" r="10" fill="rgba(34,197,94,0.28)" stroke="#22c55e" stroke-width="2.5"/>';
+              if (minD <= bestD) { bestD = minD; best = { host: host, sock: sock, ev: ev, sx: sx, sy: sy, plug: cPlug }; }
+            } else if (minD <= SNAP_RADIUS + 36) {
+              sHtml += '<circle cx="' + sx + '" cy="' + sy + '" r="10" fill="rgba(239,68,68,0.28)" stroke="#ef4444" stroke-width="2.5"/>';
+              if (minD <= bestD && (!best || best.ev.status !== "compat")) { bestD = minD; best = { host: host, sock: sock, ev: ev, sx: sx, sy: sy, plug: cPlug }; }
+            }
+          });
+        });
+
+        if (best) {
+          const ok = best.ev.status === "compat";
+          sHtml += '<line x1="' + (it.x + best.plug.rx) + '" y1="' + (it.y + best.plug.ry) + '" x2="' + best.sx + '" y2="' + best.sy + '" stroke="' + (ok ? "#14b8a6" : "#ef4444") + '" stroke-width="2.2" stroke-dasharray="5 4"/>';
+        }
+        el("socketsLayer").innerHTML = sHtml;
+        drag.cand = best;
+        renderBench();
+      }
+
+      function onSvgPointerUp(e) {
+        if (!drag || e.pointerId !== drag.pid) return;
+        const it = getItem(drag.uid), cand = drag.cand, moved = drag.moved;
+        el("groundGuide").style.display = "none";
+        el("socketsLayer").innerHTML = "";
+        if (it && moved) {
+          const def = getDef(it.typeId);
+          if (cand && cand.ev.status === "compat") snapToSocket(it, cand.host, cand.sock, cand.plug, false);
+          else if (cand && (cand.ev.status === "blocked" || cand.ev.status === "occupied")) toast("⛔ " + cand.ev.reason, "err");
+          else if (Math.abs((it.y + def.h) - GROUND_Y) <= 34) {
+            const dy = (GROUND_Y - def.h) - it.y; it.y = GROUND_Y - def.h;
+            getAllDescendants(it.uid).forEach(function (d) { d.y += dy; });
+          }
+        }
+        drag = null;
+        renderAllStructural();
+      }
+
+      /* 60FPS PHYSICS & FAST READOUT LOOP (ZERO <select> REBUILDS!) */
+      let lastTs = performance.now(), uiTick = 0;
+
+      function mainLoop(now) {
+        const dtReal = Math.min(0.05, (now - lastTs) / 1000);
+        lastTs = now;
+        const dtSim = dtReal * state.simSpeed;
+        simClock += dtReal;
+        let dirty = false, animHtml = "";
+
+        if (state.phProbe.rinseTimer > 0) { state.phProbe.rinseTimer = Math.max(0, state.phProbe.rinseTimer - dtReal); dirty = true; }
+
+        // Thermometer thermal equilibration
+        const tTargetIt = state.tempProbe.vesselId ? getItem(state.tempProbe.vesselId) : null;
+        const targetTempC = tTargetIt ? (tTargetIt.typeId === "buz_banyosu" ? 0.5 : (tTargetIt.tempC || AMBIENT_C)) : AMBIENT_C;
+        state.tempProbe.prevReadingC = state.tempProbe.readingC;
+        state.tempProbe.readingC += (targetTempC - state.tempProbe.readingC) * Math.min(1, dtReal * 5.5);
+        if (tTargetIt) {
+          if (state.tempProbe.minC === null || state.tempProbe.readingC < state.tempProbe.minC) state.tempProbe.minC = state.tempProbe.readingC;
+          if (state.tempProbe.maxC === null || state.tempProbe.readingC > state.tempProbe.maxC) state.tempProbe.maxC = state.tempProbe.readingC;
+        }
+
+        // Apparatus Physics
+        state.items.forEach(function (it) {
+          const def = getDef(it.typeId);
+          if (it.typeId === "isitici") {
+            const tg = it.heaterOn ? (it.targetTempC || 100) : AMBIENT_C;
+            const prev = it.plateTempC || AMBIENT_C;
+            it.plateTempC = prev + (tg - prev) * Math.min(1, dtSim * 0.25);
+            if (Math.abs(it.plateTempC - prev) > 0.05) dirty = true;
+          }
+          if (it.typeId === "ayirma_hunisi" && it.emulsionTimer > 0) {
+            it.emulsionTimer = Math.max(0, it.emulsionTimer - dtSim);
+            dirty = true;
+          }
+          if (!def.allowsLiq) return;
+
+          const c = it.chem, vol = getTotalVol(it);
+          if (c.pinkFlash > 0) { c.pinkFlash = Math.max(0, c.pinkFlash - dtReal); dirty = true; }
+
+          const parent = it.parentId ? getItem(it.parentId) : null;
+          const bp = getVesselBP(it);
+          let tC = typeof it.tempC === "number" ? it.tempC : AMBIENT_C;
+
+          if (parent && parent.typeId === "isitici") {
+            const pt = parent.plateTempC || AMBIENT_C;
+            tC += (pt > tC ? (pt - tC) * 0.09 : (AMBIENT_C - tC) * 0.02) * Math.min(1, dtSim);
+            if (vol > 0.5 && tC > bp) tC = bp;
+            dirty = true;
+          } else if (parent && parent.typeId === "buz_banyosu") {
+            tC += (0.5 - tC) * Math.min(1, dtSim * 0.24);
+            dirty = true;
+          } else if (Math.abs(tC - AMBIENT_C) > 0.05) {
+            tC += (AMBIENT_C - tC) * Math.min(1, dtSim * 0.03);
+            dirty = true;
+          }
+          it.tempC = tC;
+
+          c.gasCo2 = Math.max(0, c.gasCo2 - dtReal * 0.35);
+          if (c.aqVol > 0.5 && c.ions.H > 1e-6 && c.solids.length) {
+            c.solids.forEach(function (s) {
+              if (s.id === "caco3_s" && s.grams > 0.001 && c.ions.H > 2e-6) {
+                const n = Math.min(s.grams / 100.09, c.ions.H / 2, 0.003 * dtSim);
+                s.grams -= n * 100.09; c.ions.H -= 2 * n; c.gasCo2 = 1.0;
+                pushRxn(c, "CaCO₃(k) + 2 HCl → CaCl₂ + H₂O + CO₂(g) ↑");
+                computePH(c); dirty = true;
+              }
+            });
+            c.solids = c.solids.filter(function (s) { return s.grams > 0.002; });
+          }
+
+          if (it.hasStopper && c.gasCo2 > 0.1) {
+            it.hasStopper = false;
+            toast("🚨 KAPALI KAPTA GAZ BASINCI! Tıpa güvenlik için otomatik açıldı!", "err");
+            dirty = true;
+          }
+
+          const rpm = (parent && parent.typeId === "isitici" && it.hasStirBar) ? (parent.rpm || 0) : 0;
+          if (c.aqVol > 1 && c.solids.length) {
+            const mult = (1 + rpm / 220) * Math.max(0.6, 1 + (tC - 22) * 0.04);
+            c.solids.forEach(function (s) {
+              const ref = getReagent(s.id);
+              if (s.soluble && s.grams > 0.001) {
+                const stepG = Math.min(s.grams, 0.08 * mult * dtSim);
+                s.grams -= stepG;
+                if (ref.dissolvesTo && ref.mm) {
+                  const mol = stepG / ref.mm;
+                  Object.keys(ref.dissolvesTo).forEach(function (ik) { c.ions[ik] = (c.ions[ik] || 0) + mol * ref.dissolvesTo[ik]; });
+                  runReactions(it);
+                }
+                dirty = true;
+              }
+            });
+            c.solids = c.solids.filter(function (s) { return s.grams > 0.002; });
+          }
+
+          const isBoil = vol > 0.5 && tC >= bp - 1.0 && parent && parent.typeId === "isitici" && parent.heaterOn;
+          if (isBoil) {
+            dirty = true;
+            const cond = getChildren(it.uid).find(function (ch) { return ch.typeId === "sogutucu"; });
+            if (cond && cond.coolingWaterOn) {
+              if (Math.random() < 0.25) droplets.push({ x: cond.x + 34, y: cond.y + 70, ty: it.y + def.mouthRy + 16, vy: 150, col: "rgba(224,242,254,0.85)", r: 2.3 });
+            } else {
+              if (c.aqVol > 0.2 * dtSim) c.aqVol -= 0.2 * dtSim;
+              if (Math.random() < 0.25) steam.push({ x: it.x + def.mouthRx + (Math.random() - 0.5) * 14, y: it.y + def.mouthRy - 4, vy: 28, a: 0.65, r: 4 });
+            }
+          }
+          if (rpm > 0 || c.gasCo2 > 0.05) dirty = true;
+        });
+
+        // Open Stopcocks
+        state.items.forEach(function (it) {
+          const def = getDef(it.typeId);
+          if (!def.hasStopcock || !it.valveMode || it.valveMode === "closed") return;
+          if (getTotalVol(it) <= 0.001) { it.valveMode = "closed"; dirty = true; return; }
+          const rec = findReceiver(it);
+          if (!rec) { it.valveMode = "closed"; toast("🚨 Altında alıcı kap yok! Musluk kapatıldı.", "err"); dirty = true; return; }
+
+          const tx = it.x + def.tipRx, ty = it.y + def.tipRy, endY = rec.my + 12;
+          const col = getPhases(it).bottom.color;
+
+          if (it.valveMode === "drop") {
+            dropAccum[it.uid] = (dropAccum[it.uid] || 0) + dtReal * 2.5 * state.simSpeed;
+            if (dropAccum[it.uid] >= 1) {
+              dropAccum[it.uid] -= 1;
+              if (it.typeId === "ayirma_hunisi") {
+                const res = drainSepBottom(it, rec.dest, 0.3);
+                if (res.moved > 0) { droplets.push({ x: tx, y: ty, ty: endY, vy: 210, col: res.color, r: 3 }); dirty = true; }
+                if (res.done) { it.valveMode = "closed"; toast("✓ Alt faz tamamlandı — musluk otomatik kapatıldı.", "ok"); dirty = true; }
+              } else {
+                const mv = transferChunk(it, rec.dest, 0.05, false, null);
+                if (mv > 0) { droplets.push({ x: tx, y: ty, ty: endY, vy: 210, col: col, r: 3 }); dirty = true; }
+              }
+            }
+          } else {
+            const rate = (it.valveMode === "slow" ? 1.0 : 3.2) * state.simSpeed;
+            if (it.typeId === "ayirma_hunisi") {
+              const res = drainSepBottom(it, rec.dest, rate * dtReal);
+              if (res.moved > 0) { animHtml += '<line x1="' + tx + '" y1="' + ty + '" x2="' + tx + '" y2="' + endY + '" stroke="' + res.color + '" stroke-width="3.2" stroke-linecap="round"/>'; dirty = true; }
+              if (res.done) { it.valveMode = "closed"; toast("✓ Alt faz tamamlandı — musluk otomatik kapatıldı.", "ok"); dirty = true; }
+            } else {
+              const mv = transferChunk(it, rec.dest, rate * dtReal, false, null);
+              if (mv > 0) { animHtml += '<line x1="' + tx + '" y1="' + ty + '" x2="' + tx + '" y2="' + endY + '" stroke="' + col + '" stroke-width="' + (it.valveMode === "fast" ? 3.2 : 2) + '" stroke-linecap="round"/>'; dirty = true; }
+              else { it.valveMode = "closed"; dirty = true; }
+            }
+          }
+        });
+
+        // Active Transfer
+        if (activeTransfer) {
+          const f = getItem(activeTransfer.fromUid), t = getItem(activeTransfer.toUid), d = getItem(activeTransfer.destUid);
+          const fun = activeTransfer.funnelUid ? getItem(activeTransfer.funnelUid) : null;
+          if (!f || !t || !d) activeTransfer = null;
+          else {
+            activeTransfer.elapsed += dtReal;
+            const frac = Math.min(1, activeTransfer.elapsed / activeTransfer.duration);
+            const chunk = activeTransfer.totalMl * frac - activeTransfer.movedMl;
+            if (chunk > 0.001) { activeTransfer.movedMl += transferChunk(f, d, chunk, activeTransfer.method === "pour", fun); dirty = true; }
+
+            const fd = getDef(f.typeId), td = getDef(t.typeId);
+            const sx = f.x + fd.mouthRx, sy = f.y + fd.mouthRy, tx = t.x + td.mouthRx, ty = t.y + td.mouthRy;
+            if (activeTransfer.method === "pour") {
+              animHtml += '<path d="M' + sx + ' ' + sy + ' Q' + ((sx + tx) / 2) + ' ' + (Math.min(sy, ty) - 44) + ' ' + tx + ' ' + (ty + 8) + '" fill="none" stroke="' + activeTransfer.col + '" stroke-width="4" stroke-linecap="round"/>';
+            } else {
+              animHtml += '<path d="M' + (tx - 4) + ' ' + (ty - 48) + ' L' + (tx + 4) + ' ' + (ty - 48) + ' L' + (tx + 1.5) + ' ' + (ty - 14) + ' L' + (tx - 1.5) + ' ' + (ty - 14) + ' Z" fill="#e0f2fe" stroke="#334155"/><ellipse cx="' + tx + '" cy="' + (ty - 52) + '" rx="6" ry="8" fill="#e11d48"/>';
+            }
+            if (frac >= 1) { activeTransfer = null; dirty = true; }
+          }
+        }
+
+        // Droplets & Steam
+        for (let i = droplets.length - 1; i >= 0; i--) {
+          const dr = droplets[i]; dr.y += dr.vy * dtReal;
+          if (dr.y >= dr.ty) droplets.splice(i, 1);
+          else animHtml += '<ellipse cx="' + dr.x.toFixed(1) + '" cy="' + dr.y.toFixed(1) + '" rx="' + dr.r + '" ry="' + (dr.r * 1.4).toFixed(1) + '" fill="' + dr.col + '"/>';
+        }
+        for (let i = steam.length - 1; i >= 0; i--) {
+          const st = steam[i]; st.y -= st.vy * dtReal; st.r += 4 * dtReal; st.a -= 0.7 * dtReal;
+          if (st.a <= 0) steam.splice(i, 1);
+          else animHtml += '<circle cx="' + st.x.toFixed(1) + '" cy="' + st.y.toFixed(1) + '" r="' + st.r.toFixed(1) + '" fill="rgba(148,163,184,' + st.a.toFixed(2) + ')"/>';
+        }
+
+        el("animLayer").innerHTML = animHtml;
+
+        if (dirty || tTargetIt || state.phProbe.vesselId) {
+          uiTick += dtReal;
+          if (uiTick >= 0.08) {
+            uiTick = 0;
+            renderBench();
+            renderInspector();
+            updateProbeReadouts();
+          }
+        }
+
+        window.requestAnimationFrame(mainLoop);
+      }
+
+      /* REAGENT MODAL */
+      function renderReagentModal() {
+        const q = (el("reagentSearchInput").value || "").trim().toLowerCase();
+        const list = REAGENTS.filter(function (r) {
+          if (state.modalCat !== "ALL" && r.cat !== state.modalCat) return false;
+          if (!q) return true;
+          return r.name.toLowerCase().indexOf(q) !== -1 || r.formula.toLowerCase().indexOf(q) !== -1;
+        });
+        el("reagentGrid").innerHTML = list.map(function (r) {
+          const sel = r.id === state.modalReagentId;
+          return '<button type="button" class="r-card' + (sel ? " selected" : "") + '" data-rid="' + r.id + '"><div style="display:flex;align-items:center;gap:6px;"><span class="swatch" style="background:' + r.swatch + ';"></span><strong style="font-size:11.5px;">' + r.name + '</strong></div><div class="mono" style="font-size:10px;color:#5eead4;">' + r.formula + ' • ' + (r.state === "liquid" ? "Sıvı" : "Katı") + '</div></button>';
+        }).join("");
+        const selR = getReagent(state.modalReagentId);
+        el("modalSelectedName").textContent = selR.name;
+        el("modalUnit").textContent = selR.state === "liquid" ? "mL" : "g";
+      }
+
+      /* EVENT BINDING INSIDE DOMContentLoaded (ZERO INLINE HANDLERS) */
+      document.addEventListener("DOMContentLoaded", function () {
+        el("topbarActions").addEventListener("click", function (e) {
+          const pBtn = e.target.closest("[data-preset]");
+          if (pBtn) { buildPreset(pBtn.getAttribute("data-preset")); return; }
+          const sBtn = e.target.closest("[data-speed]");
+          if (sBtn) {
+            state.simSpeed = Number(sBtn.getAttribute("data-speed")) || 1;
+            document.querySelectorAll("#speedGroup button").forEach(function (b) { b.className = b === sBtn ? "btn teal xs" : "btn ghost xs"; });
+            return;
+          }
+          if (e.target.closest("[data-action='clear-bench']")) {
+            state.items = []; state.selectedId = null; activeTransfer = null; setPickMode(null); clearProbes();
+            renderAllStructural(); toast("Tezgâh temizlendi.", "ok");
+          }
+        });
+
+        el("panelTabs").addEventListener("click", function (e) {
+          const b = e.target.closest("[data-tab]");
+          if (b) switchTab(b.getAttribute("data-tab"));
+        });
+
+        el("btnToggleSockets").addEventListener("click", function () {
+          state.showSockets = !state.showSockets;
+          el("btnToggleSockets").textContent = state.showSockets ? "Soketler: AÇIK" : "Soketler: KAPALI";
+          el("btnToggleSockets").className = state.showSockets ? "btn toggle-on xs" : "btn ghost xs";
+          renderSocketsLayer();
+        });
+
+        el("equipFilterBar").addEventListener("click", function (e) {
+          const b = e.target.closest("[data-ecat]"); if (!b) return;
+          state.equipCat = b.getAttribute("data-ecat");
+          document.querySelectorAll("#equipFilterBar button").forEach(function (x) { x.classList.toggle("active", x === b); });
+          renderEquipCatalog();
+        });
+
+        el("equipCatalogGrid").addEventListener("click", function (e) {
+          const c = e.target.closest("[data-add-app]"); if (!c) return;
+          const def = getDef(c.getAttribute("data-add-app"));
+          const x = 60 + ((state.items.length * 105) % 720);
+          const y = Math.max(40, GROUND_Y - def.h);
+          const it = spawn(def.id, x, y);
+          state.selectedId = it.uid;
+          switchTab("inspector");
+          renderAllStructural();
+          toast("Eklendi: " + def.name, "ok");
+        });
+
+        // Probe dropdown change auto-dips if probe is already active
+        el("phVesselSelect").addEventListener("change", function (e) {
+          if (state.phProbe.vesselId && e.target.value) dipPhProbe(e.target.value);
+        });
+        el("tempVesselSelect").addEventListener("change", function (e) {
+          if (state.tempProbe.vesselId && e.target.value) dipTempProbe(e.target.value);
+        });
+
+        // SVG Pointer Events
+        const svg = el("benchSvg");
+        svg.addEventListener("pointerdown", onSvgPointerDown);
+        svg.addEventListener("pointermove", onSvgPointerMove);
+        svg.addEventListener("pointerup", onSvgPointerUp);
+        svg.addEventListener("pointercancel", onSvgPointerUp);
+
+        // Global Action Delegation
+        document.body.addEventListener("click", function (e) {
+          const actBtn = e.target.closest("[data-action]");
+          if (actBtn) {
+            const act = actBtn.getAttribute("data-action");
+            const it = getItem(state.selectedId);
+
+            if (act === "cancel-pick") setPickMode(null);
+            else if (act === "apply-label" && it) { it.label = el("inspLabelInput").value.trim(); renderAllStructural(); }
+            else if (act === "z-front" && it) { state.nextZ++; it.z = state.nextZ; getAllDescendants(it.uid).forEach(function (d) { state.nextZ++; d.z = state.nextZ; }); renderBench(); }
+            else if (act === "z-back" && it) { it.z = Math.max(2, it.z - 2); renderBench(); }
+            else if (act === "snap-ground" && it) { if (it.parentId) detachItem(it); const dy = (GROUND_Y - getDef(it.typeId).h) - it.y; it.y += dy; getAllDescendants(it.uid).forEach(function (d) { d.y += dy; }); renderAllStructural(); }
+            else if (act === "detach" && it) { detachItem(it); renderAllStructural(); }
+            else if (act === "duplicate" && it) { const c = spawn(it.typeId, Math.min(820, it.x + 36), it.y, { label: it.label, clampPct: it.clampPct }); state.selectedId = c.uid; renderAllStructural(); }
+            else if (act === "delete" && it) {
+              if (state.phProbe.vesselId === it.uid) { state.phProbe.vesselId = null; state.phProbe.driftActive = false; state.phProbe.warningMsg = ""; }
+              if (state.tempProbe.vesselId === it.uid) state.tempProbe.vesselId = null;
+              getChildren(it.uid).forEach(detachItem);
+              state.items = state.items.filter(function (x) { return x.uid !== it.uid; });
+              state.selectedId = null;
+              renderAllStructural();
+            }
+            else if (act === "open-reagent-modal" && it) {
+              el("modalTargetText").textContent = "Hedef Kap: " + getDef(it.typeId).name;
+              el("btnFillBuretteZero").style.display = it.typeId === "buret" ? "inline-block" : "none";
+              el("reagentModal").classList.add("open");
+              renderReagentModal();
+            }
+            else if (act === "close-reagent-modal") el("reagentModal").classList.remove("open");
+            else if (act === "confirm-add-reagent" && it) {
+              const amt = parseFloat(el("modalAmountInput").value);
+              if (Number.isFinite(amt) && amt > 0 && addReagent(it, state.modalReagentId, amt, false)) {
+                if (it.typeId === "buret") it.initialReading = Math.max(0, 50 - getTotalVol(it));
+                el("reagentModal").classList.remove("open");
+                renderAllStructural();
+              }
+            }
+            else if (act === "fill-burette-zero" && it && it.typeId === "buret") {
+              const r = getReagent(state.modalReagentId);
+              if (r.state === "liquid") {
+                it.chem = createChem(); addReagent(it, r.id, 50, true); it.initialReading = 0;
+                el("reagentModal").classList.remove("open"); renderAllStructural(); toast("✓ Büret 0.00 mL dolduruldu.", "ok");
+              }
+            }
+            else if (act === "empty-vessel" && it) { it.chem = createChem(); it.valveMode = "closed"; it.initialReading = 50; it.pressure = 0; renderAllStructural(); }
+            else if (act === "toggle-stirbar" && it) { it.hasStirBar = !it.hasStirBar; renderAllStructural(); }
+            else if (act === "toggle-chips" && it) { it.hasBoilingChips = !it.hasBoilingChips; renderAllStructural(); }
+            else if (act === "toggle-stopper" && it) { it.hasStopper = !it.hasStopper; renderAllStructural(); }
+            else if (act === "toggle-heater" && it) {
+              const hp = it.typeId === "isitici" ? it : (it.parentId ? getItem(it.parentId) : null);
+              if (hp && hp.typeId === "isitici") { hp.heaterOn = !hp.heaterOn; renderAllStructural(); }
+            }
+            else if (act === "toggle-cooling" && it) { it.coolingWaterOn = !it.coolingWaterOn; renderAllStructural(); }
+            else if (act === "toggle-filter-paper" && it) { it.hasFilterPaper = !it.hasFilterPaper; if (!it.hasFilterPaper) it.residue = []; renderAllStructural(); }
+            else if (act === "shake-sep" && it && it.typeId === "ayirma_hunisi") {
+              const ph = getPhases(it);
+              if (ph.two) {
+                it.emulsionTimer = 2.0; it.pressure = (it.pressure || 0) + 1;
+                if (it.chem.ions.I2_aq > 1e-6) {
+                  const mv = it.chem.ions.I2_aq * 0.92; it.chem.ions.I2_aq -= mv; it.chem.ions.I2_org += mv;
+                  toast("🧪 Ekstraksiyon: İyot (I₂) alt CH₂Cl₂ fazına geçerek mor renk verdi!", "ok");
+                }
+                if (it.pressure >= 3) toast("🚨 Yüksek İç Basınç! 'Havasını Al' butonuna basın!", "err");
+                renderAllStructural();
+              }
+            }
+            else if (act === "vent-sep" && it) { it.pressure = 0; toast("💨 İç basınç tahliye edildi (Vent).", "ok"); renderAllStructural(); }
+            else if (act === "reset-deltav" && it && it.typeId === "buret") { it.initialReading = Math.max(0, 50 - getTotalVol(it)); renderInspector(); }
+            else if (act === "pick-transfer") setPickMode(state.pickMode && state.pickMode.type === "transfer" ? null : "transfer");
+            else if (act === "execute-transfer" && it) {
+              const tg = getItem(el("transferTargetSelect").value);
+              const amt = parseFloat(el("transferAmountInput").value);
+              if (!tg || !Number.isFinite(amt) || amt <= 0) return;
+              let dest = tg, fun = null;
+              if (tg.typeId === "huni") { fun = tg; dest = tg.parentId ? getItem(tg.parentId) : null; }
+              else { const mf = getChildren(tg.uid).find(function (c) { return c.typeId === "huni"; }); if (mf) fun = mf; }
+              if (!dest) { toast("Huninin altında kap yok!", "err"); return; }
+              activeTransfer = { fromUid: it.uid, toUid: fun ? fun.uid : tg.uid, destUid: dest.uid, funnelUid: fun ? fun.uid : null, method: state.transferMethod, totalMl: Math.min(getTotalVol(it), amt), movedMl: 0, col: getPhases(it).bottom.color, elapsed: 0, duration: 0.7 };
+            }
+            // PROBE ACTIONS
+            else if (act === "dip-ph") dipPhProbe(el("phVesselSelect").value);
+            else if (act === "dip-ph-selected") { if (state.selectedId) dipPhProbe(state.selectedId); }
+            else if (act === "pick-ph") setPickMode(state.pickMode && state.pickMode.type === "ph" ? null : "ph");
+            else if (act === "remove-ph") { state.phProbe.vesselId = null; state.phProbe.driftActive = false; state.phProbe.warningMsg = ""; renderBench(); updateProbeReadouts(); }
+            else if (act === "rinse-ph") rinsePhProbe();
+            else if (act === "dip-temp") dipTempProbe(el("tempVesselSelect").value);
+            else if (act === "dip-temp-selected") { if (state.selectedId) dipTempProbe(state.selectedId); }
+            else if (act === "pick-temp") setPickMode(state.pickMode && state.pickMode.type === "temp" ? null : "temp");
+            else if (act === "remove-temp") { state.tempProbe.vesselId = null; renderBench(); updateProbeReadouts(); }
+            else if (act === "toggle-temp-unit") { state.tempProbe.unit = state.tempProbe.unit === "C" ? "K" : "C"; renderBench(); updateProbeReadouts(); }
+            else if (act === "reset-temp-minmax") { state.tempProbe.minC = null; state.tempProbe.maxC = null; updateProbeReadouts(); }
+            return;
+          }
+
+          const vBtn = e.target.closest("[data-valve]");
+          if (vBtn) { const it = getItem(state.selectedId); if (it) { it.valveMode = vBtn.getAttribute("data-valve"); renderBench(); renderInspector(); } return; }
+          const mBtn = e.target.closest("[data-micro]");
+          if (mBtn) {
+            const it = getItem(state.selectedId); if (!it) return;
+            const rec = findReceiver(it); if (!rec) { toast("🚨 Altında alıcı kap yok!", "err"); return; }
+            const mv = transferChunk(it, rec.dest, parseFloat(mBtn.getAttribute("data-micro")), false, null);
+            if (mv > 0) { const d = getDef(it.typeId); droplets.push({ x: it.x + d.tipRx, y: it.y + d.tipRy, ty: rec.my + 12, vy: 220, col: getPhases(it).bottom.color, r: 3 }); renderBench(); renderInspector(); updateProbeReadouts(); }
+            return;
+          }
+          const tmBtn = e.target.closest("[data-tmethod]");
+          if (tmBtn) {
+            state.transferMethod = tmBtn.getAttribute("data-tmethod");
+            el("transferMethodBadge").textContent = state.transferMethod === "pour" ? "Dökerek" : "Pipetle";
+            el("btnMethodPour").className = state.transferMethod === "pour" ? "btn toggle-on xs" : "btn ghost xs";
+            el("btnMethodPipette").className = state.transferMethod === "pipette" ? "btn toggle-on xs" : "btn ghost xs";
+            return;
+          }
+          const rcBtn = e.target.closest("[data-rcat]");
+          if (rcBtn) {
+            state.modalCat = rcBtn.getAttribute("data-rcat");
+            document.querySelectorAll("#reagentCatBar button").forEach(function (x) { x.classList.toggle("active", x === rcBtn); });
+            renderReagentModal(); return;
+          }
+          const rCard = e.target.closest("[data-rid]");
+          if (rCard) { state.modalReagentId = rCard.getAttribute("data-rid"); renderReagentModal(); return; }
+        });
+
+        el("standHeightSlider").addEventListener("input", function (e) {
+          const it = getItem(state.selectedId); if (!it || it.typeId !== "spor") return;
+          it.clampPct = Number(e.target.value); syncChildren(it.uid); renderBench(); renderInspector();
+        });
+        el("hotplateTempSlider").addEventListener("input", function (e) {
+          const it = getItem(state.selectedId); if (!it) return;
+          const hp = it.typeId === "isitici" ? it : (it.parentId ? getItem(it.parentId) : null);
+          if (hp && hp.typeId === "isitici") { hp.targetTempC = Number(e.target.value); el("hotplateTempVal").textContent = hp.targetTempC + " °C"; }
+        });
+        el("hotplateRpmSlider").addEventListener("input", function (e) {
+          const it = getItem(state.selectedId); if (!it) return;
+          const hp = it.typeId === "isitici" ? it : (it.parentId ? getItem(it.parentId) : null);
+          if (hp && hp.typeId === "isitici") { hp.rpm = Number(e.target.value); el("hotplateRpmVal").textContent = hp.rpm + " RPM"; renderBench(); }
+        });
+        el("reagentSearchInput").addEventListener("input", renderReagentModal);
+
+        renderEquipCatalog();
+        renderAllStructural();
+        window.requestAnimationFrame(mainLoop);
+      });
+    })();
+  </script>
+</body>
+</html>
