@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kimya Sandbox Lab — Modül 2: Çözelti Hazırlama &amp; Seyreltme v4</title>
+  <title>101Lab — Çözelti Hazırlama</title>
   <style>
     :root {
       --bg-top: #f4f9fd;
@@ -34,29 +34,17 @@
       min-height: 100vh;
     }
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 16px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 12px rgba(15, 34, 56, 0.05);
+      position: sticky; top: 0; z-index: 30;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 16px; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); box-shadow: 0 2px 12px rgba(15, 34, 56, 0.05);
     }
-    .brand { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: 800; font-size: 15px; }
+    .brand { display: flex; flex-direction: column; gap: 2px; }
+    .brand-title { font-weight: 900; font-size: 16px; color: var(--ink); letter-spacing: -0.2px; }
+    .brand-sub { font-size: 11.5px; font-weight: 700; color: var(--teal); }
     .pill {
       background: var(--blue-soft); color: #0369a1; border: 1px solid #bae6fd;
       padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
-    }
-    .pill-iso {
-      background: var(--green-soft); color: #166534; border: 1px solid #bbf7d0;
-      padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     .top-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .container {
@@ -109,6 +97,7 @@
     .btn.slate { background: #334155; }
     .btn.ghost { background: var(--panel-soft); color: var(--ink); border-color: var(--border); }
     .btn.active-toggle { background: var(--teal-soft); color: #115e59; border-color: var(--teal); }
+    .btn.active-heat { background: #fee2e2; color: #991b1b; border-color: #dc2626; }
     .btn.sm { padding: 5px 9px; font-size: 11px; min-height: 30px; }
     .btn.sm.active-speed { background: var(--blue); color: #fff; border-color: var(--blue); }
     .incoming-card {
@@ -184,7 +173,7 @@
     .banner-warn { background: #fef3c7; border: 1.5px solid #f59e0b; color: #92400e; }
     .banner-err { background: #fef2f2; border: 1.5px solid #dc2626; color: #991b1b; }
     .rpm-row, .speed-row {
-      display: flex; align-items: center; gap: 8px; margin-top: 10px;
+      display: flex; align-items: center; gap: 8px; margin-top: 8px;
       background: var(--panel-soft); border: 1px solid var(--border);
       border-radius: 10px; padding: 7px 11px; font-size: 12px; font-weight: 700;
     }
@@ -252,9 +241,8 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <span>🧪 Kimya Sandbox Lab — Modül 2: Çözelti Hazırlama &amp; Seyreltme v4</span>
-      <span class="pill">ISO 1042 Sınıf A • Çoklu Çözücü</span>
-      <span class="pill-iso">İzole: kimya_lab_mod_hazirlama_v3</span>
+      <div class="brand-title">101Lab</div>
+      <div class="brand-sub">Çözelti Hazırlama</div>
     </div>
     <div class="top-actions">
       <button type="button" class="btn ghost sm" id="btnToggleStopper">Cam Tıpa: Açık</button>
@@ -310,9 +298,9 @@
 
           <g id="stirrerBase">
             <rect x="190" y="334" width="220" height="34" rx="9" fill="#e2e8f0" stroke="#475569" stroke-width="2.2" />
-            <rect x="210" y="324" width="180" height="12" rx="4" fill="#334155" />
+            <rect id="hotplateTopRect" x="210" y="324" width="180" height="12" rx="4" fill="#334155" />
             <circle id="stirLed" cx="386" cy="351" r="6" fill="#64748b" />
-            <text id="stirText" x="212" y="355" font-size="10" font-weight="800" fill="#334155" font-family="ui-monospace, monospace">MANYETİK KARIŞTIRICI: 0 RPM</text>
+            <text id="stirText" x="206" y="355" font-size="9.5" font-weight="800" fill="#334155" font-family="ui-monospace, monospace">HOTPLATE: OFF • 0 RPM</text>
           </g>
 
           <g id="iceBathLayer" style="display:none;">
@@ -354,9 +342,6 @@
             </g>
             <g id="pipetteTip" style="display:none;">
               <path d="M294 12 L306 12 L303 68 L297 68 Z" fill="rgba(224,242,254,0.85)" stroke="#334155" stroke-width="1.8" />
-              <line x1="295" y1="26" x2="302" y2="26" stroke="#475569" stroke-width="1.2" />
-              <line x1="295" y1="38" x2="302" y2="38" stroke="#475569" stroke-width="1.2" />
-              <line x1="296" y1="50" x2="302" y2="50" stroke="#475569" stroke-width="1.2" />
             </g>
             <g id="pourStreamLayer"></g>
           </g>
@@ -364,7 +349,6 @@
           <g id="steamLayer" style="display:none;">
             <path class="steam-wisp" d="M292 64 Q285 48 295 34" fill="none" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round" />
             <path class="steam-wisp" d="M306 60 Q314 44 304 28" fill="none" stroke="#cbd5e1" stroke-width="2.6" stroke-linecap="round" style="animation-delay:0.45s;" />
-            <path class="steam-wisp" d="M300 66 Q293 50 302 36" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" style="animation-delay:0.9s;" />
           </g>
 
           <g id="splashLayer" style="display:none;">
@@ -401,6 +385,13 @@
       <div class="btn-row">
         <button type="button" class="btn" id="btnToggleProbe">🌡 Probu Çözeltiye Daldır</button>
         <button type="button" class="btn ghost" id="btnToggleIce">🧊 Buz Banyosu: Kapalı</button>
+        <button type="button" class="btn ghost" id="btnToggleHeater">🔥 Hotplate: Kapalı</button>
+      </div>
+
+      <div class="rpm-row">
+        <span>🔥 Hedef Sıcaklık:</span>
+        <input type="range" id="heaterTempSlider" min="25" max="110" step="5" value="60" />
+        <span id="heaterTempLabel" style="min-width:64px; text-align:right; font-family:monospace;">60 °C</span>
       </div>
 
       <div class="rpm-row">
@@ -486,23 +477,24 @@
         </div>
       </div>
 
-      <!-- MULTI-SOLVENT SELECTOR -->
       <div class="sub-card">
         <h4>
-          <span>Çözücü Seçimi — Piset &amp; Damla Ayarı</span>
+          <span>Çözücü Seçimi — Piset &amp; Faz Ayrımı</span>
           <span class="pill" id="solventBadge">Saf Su (H₂O)</span>
         </h4>
         <div class="field">
-          <label for="solventSelect">Aktif Çözücü (gerçek yoğunluk, genleşme, buharlaşma &amp; çözünürlük)</label>
+          <label for="solventSelect">Aktif Çözücü (gerçek yoğunluk, çözünürlük &amp; karışmazlık)</label>
           <select id="solventSelect">
             <option value="h2o">Saf Su — Deiyonize (H₂O • ρ=0.998 g/mL)</option>
-            <option value="etoh">Etanol %99.9 (C₂H₅OH • ρ=0.789 g/mL • Alevlenir)</option>
-            <option value="meoh">Metanol %99.8 (CH₃OH • ρ=0.792 g/mL • Toksik/Alevlenir)</option>
-            <option value="acetone">Aseton %99.5 (C₃H₆O • ρ=0.784 g/mL • Uçucu/Alevlenir)</option>
-            <option value="hexane">n-Hekzan (C₆H₁₄ • ρ=0.659 g/mL • Apolar)</option>
+            <option value="etanol">Etanol %99.9 (C₂H₅OH • ρ=0.789 g/mL • Alevlenir)</option>
+            <option value="metanol">Metanol %99.8 (CH₃OH • ρ=0.792 g/mL • Toksik)</option>
+            <option value="izopropanol">İzopropanol (C₃H₈O • ρ=0.786 g/mL • Alevlenir)</option>
+            <option value="aseton">Aseton %99.5 (C₃H₆O • ρ=0.784 g/mL • Uçucu)</option>
+            <option value="hekzan">n-Hekzan (C₆H₁₄ • ρ=0.659 g/mL • Apolar)</option>
+            <option value="dietil_eter">Dietil Eter (C₄H₁₀O • ρ=0.713 g/mL • Apolar)</option>
           </select>
           <div class="solvent-meta" id="solventMetaBox">
-            <strong>Saf Su (H₂O)</strong> • Polar (ε=80.1) • ρ=0.998 g/mL • Kaynama: 100.0 °C • α=0.00021 /°C • pH ölçeği aktif.
+            <strong>Saf Su (H₂O)</strong> • Polar protik (ε=80.1) • ρ=0.998 g/mL • Kaynama: 100.0 °C • α=0.00021 /°C
           </div>
         </div>
         <div class="btn-row" style="margin-top:0;" id="waterButtonsRow">
@@ -510,8 +502,8 @@
           <button type="button" class="btn ghost sm" data-water="10">+10 mL</button>
           <button type="button" class="btn ghost sm" data-water="50">+50 mL</button>
           <button type="button" class="btn ghost sm" data-water="100">+100 mL</button>
-          <button type="button" class="btn ghost sm" data-water="0.1">+0.1 mL (Damla)</button>
-          <button type="button" class="btn ghost sm" data-water="0.02">+0.02 mL (Mikro)</button>
+          <button type="button" class="btn ghost sm" data-water="0.1">+0.1 mL</button>
+          <button type="button" class="btn ghost sm" data-water="0.02">+0.02 mL</button>
           <button type="button" class="btn teal sm" id="btnFillToMark">Çizgiye Tamamla</button>
         </div>
       </div>
@@ -521,8 +513,8 @@
 
       <div class="sub-card" style="margin-top:10px;">
         <h4>
-          <span>Analitik Sonuçlar &amp; Çözünme Durumu</span>
-          <span id="saturationBadge" class="pill" style="display:none; background:#fee2e2; color:#991b1b; border-color:#fecaca;">Doygun (Çökelek Var)</span>
+          <span>Analitik Sonuçlar &amp; Çözünme Motoru</span>
+          <span id="saturationBadge" class="pill" style="display:none; background:#fee2e2; color:#991b1b; border-color:#fecaca;">Doygun / Çökelek Var</span>
         </h4>
         <div class="grid-3">
           <div class="metric-box"><div class="mlabel">Nominal M</div><div class="mval" id="mNominalVal">0.0000 M</div></div>
@@ -532,23 +524,21 @@
         <div class="grid-3" style="margin-top:7px;">
           <div class="metric-box"><div class="mlabel">Hacim / Kap</div><div class="mval" id="volReadout" style="font-size:12px;">0.0 / 250 mL</div></div>
           <div class="metric-box"><div class="mlabel">Çözünme (%)</div><div class="mval" id="dissolvePctVal">100.0 %</div></div>
-          <div class="metric-box"><div class="mlabel">Homojenlik (%)</div><div class="mval" id="homogPctVal">100 %</div></div>
+          <div class="metric-box"><div class="mlabel">Katı Hacim (ΔV)</div><div class="mval" id="deltaVVal">+0.00 mL</div></div>
         </div>
-        <div class="grid-2" style="margin-top:7px;">
-          <div class="metric-box"><div class="mlabel">Çözelti Sıcaklığı</div><div class="mval" id="tempReadout">22.00 °C</div></div>
+        <div class="grid-3" style="margin-top:7px;">
+          <div class="metric-box"><div class="mlabel">Homojenlik</div><div class="mval" id="homogPctVal">100 %</div></div>
+          <div class="metric-box"><div class="mlabel">Sıcaklık</div><div class="mval" id="tempReadout">22.00 °C</div></div>
           <div class="metric-box"><div class="mlabel" id="phMetricLabel">Tahmini pH</div><div class="mval" id="phReadout">7.00</div></div>
         </div>
       </div>
 
       <div class="sub-card">
-        <h4>Hazırlanan Çözeltiyi Aktar</h4>
+        <h4>Bench'e Gönder (Çoklu Kuyruk)</h4>
         <div class="field">
           <input id="exportLabelInput" type="text" placeholder="Şişe etiketi (opsiyonel, örn: 0.1000 M NaOH Standart)" />
         </div>
-        <div class="btn-row" style="margin-top:0;" id="exportButtonsRow">
-          <button type="button" class="btn" data-export="bench">→ Bench'e Gönder</button>
-          <button type="button" class="btn amber" data-export="stok">→ Stok Rafına Şişele</button>
-        </div>
+        <button type="button" class="btn teal" style="width:100%;" id="btnExportBench">→ Bench'e Gönder</button>
         <div class="banner banner-ok" id="exportBanner"></div>
       </div>
 
@@ -566,7 +556,7 @@
         <button type="button" class="btn ghost sm" id="btnClosePicker">✕ Kapat</button>
       </div>
       <div style="padding:10px 16px 0;">
-        <input id="pickerSearchInput" type="text" placeholder="Ad veya formül ara: NaOH, CuSO4, KMnO4, H2SO4, NH4Cl, KHP..." />
+        <input id="pickerSearchInput" type="text" placeholder="Ad veya formül ara: NaOH, CuSO4, KMnO4, H2SO4, CaCO3, NH4Cl..." />
       </div>
       <div class="chip-bar" id="pickerChipBar">
         <button type="button" class="chip-btn active" data-cat="ALL">Tümü</button>
@@ -582,189 +572,164 @@
   <script>
     (function () {
       "use strict";
-
       const STORAGE_KEY = "kimya_lab_mod_hazirlama_v3";
       const WEIGHED_QUEUE_KEY = "lab_weighed_queue_v1";
       const SOLUTIONS_QUEUE_KEY = "lab_solutions_queue_v1";
-      const BRIDGE_KEY = "kimya_lab_bridge_v1";
       const AMBIENT_C = 22.0;
 
       const SOLVENTS = {
-        h2o: {
-          id: "h2o", name: "Saf Su (Deiyonize)", formula: "H₂O", density: 0.998,
-          alpha: 0.00021, bp: 100.0, dielectric: 80.1, color: "#bae6fd",
-          isAqueous: true, flammable: false, evapRate: 0.0002,
-          polarity: "Polar protik", hazard: ""
-        },
-        etoh: {
-          id: "etoh", name: "Etanol (%99.9)", formula: "C₂H₅OH", density: 0.789,
-          alpha: 0.00109, bp: 78.4, dielectric: 24.5, color: "#dbeafe",
-          isAqueous: false, flammable: true, evapRate: 0.0022,
-          polarity: "Polar protik (organik)", hazard: "Alevlenir! Açık alevden uzak tutun."
-        },
-        meoh: {
-          id: "meoh", name: "Metanol (%99.8)", formula: "CH₃OH", density: 0.792,
-          alpha: 0.00120, bp: 64.7, dielectric: 32.7, color: "#e0f2fe",
-          isAqueous: false, flammable: true, evapRate: 0.0038,
-          polarity: "Polar protik (organik)", hazard: "Toksik ve alevlenir! Çeker ocak altında çalışın."
-        },
-        acetone: {
-          id: "acetone", name: "Aseton (%99.5)", formula: "C₃H₆O", density: 0.784,
-          alpha: 0.00143, bp: 56.0, dielectric: 20.7, color: "#f0f9ff",
-          isAqueous: false, flammable: true, evapRate: 0.0075,
-          polarity: "Polar aprotik", hazard: "Çok uçucu & alevlenir! Plastik/polimer aksamdan uzak tutun."
-        },
-        hexane: {
-          id: "hexane", name: "n-Hekzan", formula: "C₆H₁₄", density: 0.659,
-          alpha: 0.00138, bp: 68.7, dielectric: 1.88, color: "#fefce8",
-          isAqueous: false, flammable: true, evapRate: 0.0052,
-          polarity: "Apolar hidrokarbon", hazard: "İyonik tuzları çözmez; alevlenir ve nörotoksik buhar."
-        }
+        h2o: { id:"h2o", name:"Saf Su (Deiyonize)", formula:"H₂O", density:0.998, alpha:0.00021, bp:100.0, dielectric:80.1, color:"#bae6fd", isAqueous:true, flammable:false, evapRate:0.0002, polarity:"Polar protik", hazard:"", polar:true },
+        etanol: { id:"etanol", name:"Etanol (%99.9)", formula:"C₂H₅OH", density:0.789, alpha:0.00109, bp:78.4, dielectric:24.5, color:"#dbeafe", isAqueous:false, flammable:true, evapRate:0.0022, polarity:"Polar protik (organik)", hazard:"Alevlenir! Açık alevden uzak tutun.", polar:true },
+        metanol: { id:"metanol", name:"Metanol (%99.8)", formula:"CH₃OH", density:0.792, alpha:0.00120, bp:64.7, dielectric:32.7, color:"#e0f2fe", isAqueous:false, flammable:true, evapRate:0.0038, polarity:"Polar protik (organik)", hazard:"Toksik ve alevlenir! Çeker ocakta çalışın.", polar:true },
+        izopropanol: { id:"izopropanol", name:"İzopropanol", formula:"C₃H₈O", density:0.786, alpha:0.00107, bp:82.6, dielectric:19.9, color:"#e0f2fe", isAqueous:false, flammable:true, evapRate:0.0018, polarity:"Polar protik (organik)", hazard:"Alevlenir! Havalandırma şart.", polar:true },
+        aseton: { id:"aseton", name:"Aseton (%99.5)", formula:"C₃H₆O", density:0.784, alpha:0.00143, bp:56.0, dielectric:20.7, color:"#f0f9ff", isAqueous:false, flammable:true, evapRate:0.0075, polarity:"Polar aprotik", hazard:"Çok uçucu & alevlenir! Plastikle temastan kaçının.", polar:true },
+        hekzan: { id:"hekzan", name:"n-Hekzan", formula:"C₆H₁₄", density:0.659, alpha:0.00138, bp:68.7, dielectric:1.88, color:"#fefce8", isAqueous:false, flammable:true, evapRate:0.0052, polarity:"Apolar hidrokarbon", hazard:"Suyla karışmaz, iyonik tuzları çözmez; alevlenir.", polar:false },
+        dietil_eter: { id:"dietil_eter", name:"Dietil Eter", formula:"C₄H₁₀O", density:0.713, alpha:0.00165, bp:34.6, dielectric:4.3, color:"#fef9c3", isAqueous:false, flammable:true, evapRate:0.0110, polarity:"Zayıf polar / apolar", hazard:"Suyla karışmaz, son derece uçucu & alevlenir!", polar:false }
       };
 
       const VESSELS = {
-        flask_10:    { id: "flask_10",    type: "flask",  capMl: 10,   tolMl: 0.025, scale: 0.78, name: "Balon Joje (10 mL)" },
-        flask_25:    { id: "flask_25",    type: "flask",  capMl: 25,   tolMl: 0.04,  scale: 0.83, name: "Balon Joje (25 mL)" },
-        flask_50:    { id: "flask_50",    type: "flask",  capMl: 50,   tolMl: 0.06,  scale: 0.88, name: "Balon Joje (50 mL)" },
-        flask_100:   { id: "flask_100",   type: "flask",  capMl: 100,  tolMl: 0.10,  scale: 0.94, name: "Balon Joje (100 mL)" },
-        flask_250:   { id: "flask_250",   type: "flask",  capMl: 250,  tolMl: 0.15,  scale: 1.00, name: "Balon Joje (250 mL)" },
-        flask_500:   { id: "flask_500",   type: "flask",  capMl: 500,  tolMl: 0.25,  scale: 1.04, name: "Balon Joje (500 mL)" },
-        flask_1000:  { id: "flask_1000",  type: "flask",  capMl: 1000, tolMl: 0.40,  scale: 1.08, name: "Balon Joje (1000 mL)" },
-        flask_2000:  { id: "flask_2000",  type: "flask",  capMl: 2000, tolMl: 0.60,  scale: 1.12, name: "Balon Joje (2000 mL)" },
-        beaker_100:  { id: "beaker_100",  type: "beaker", capMl: 100,  tolMl: 5.0,   scale: 0.88, name: "Beher (100 mL)" },
-        beaker_250:  { id: "beaker_250",  type: "beaker", capMl: 250,  tolMl: 12.5,  scale: 0.98, name: "Beher (250 mL)" },
-        beaker_500:  { id: "beaker_500",  type: "beaker", capMl: 500,  tolMl: 25.0,  scale: 1.05, name: "Beher (500 mL)" },
-        beaker_1000: { id: "beaker_1000", type: "beaker", capMl: 1000, tolMl: 50.0,  scale: 1.11, name: "Beher (1000 mL)" }
+        flask_10:{id:"flask_10",type:"flask",capMl:10,tolMl:0.025,scale:0.78,name:"Balon Joje (10 mL)"},
+        flask_25:{id:"flask_25",type:"flask",capMl:25,tolMl:0.04,scale:0.83,name:"Balon Joje (25 mL)"},
+        flask_50:{id:"flask_50",type:"flask",capMl:50,tolMl:0.06,scale:0.88,name:"Balon Joje (50 mL)"},
+        flask_100:{id:"flask_100",type:"flask",capMl:100,tolMl:0.10,scale:0.94,name:"Balon Joje (100 mL)"},
+        flask_250:{id:"flask_250",type:"flask",capMl:250,tolMl:0.15,scale:1.00,name:"Balon Joje (250 mL)"},
+        flask_500:{id:"flask_500",type:"flask",capMl:500,tolMl:0.25,scale:1.04,name:"Balon Joje (500 mL)"},
+        flask_1000:{id:"flask_1000",type:"flask",capMl:1000,tolMl:0.40,scale:1.08,name:"Balon Joje (1000 mL)"},
+        flask_2000:{id:"flask_2000",type:"flask",capMl:2000,tolMl:0.60,scale:1.12,name:"Balon Joje (2000 mL)"},
+        beaker_100:{id:"beaker_100",type:"beaker",capMl:100,tolMl:5.0,scale:0.88,name:"Beher (100 mL)"},
+        beaker_250:{id:"beaker_250",type:"beaker",capMl:250,tolMl:12.5,scale:0.98,name:"Beher (250 mL)"},
+        beaker_500:{id:"beaker_500",type:"beaker",capMl:500,tolMl:25.0,scale:1.05,name:"Beher (500 mL)"},
+        beaker_1000:{id:"beaker_1000",type:"beaker",capMl:1000,tolMl:50.0,scale:1.11,name:"Beher (1000 mL)"}
       };
+      const FLASK_IDS = ["flask_10","flask_25","flask_50","flask_100","flask_250","flask_500","flask_1000","flask_2000"];
+      const BEAKER_IDS = ["beaker_100","beaker_250","beaker_500","beaker_1000"];
 
-      const FLASK_IDS = ["flask_10", "flask_25", "flask_50", "flask_100", "flask_250", "flask_500", "flask_1000", "flask_2000"];
-      const BEAKER_IDS = ["beaker_100", "beaker_250", "beaker_500", "beaker_1000"];
-
+      // 51 Reagents synced with Excel IDs + partial molar volume (pmv g/mL eq -> solidDensity) & tempSlope
       const REAGENTS_51 = [
-        { id:"naoh", name:"Sodyum Hidroksit", formula:"NaOH", mm:39.997, f:0.9940, dH:-44.5, sol20:109.0, kDiss:0.26, color:"#e0f2fe", solidColor:"#f8fafc", phase:"katı", cat:"baz", colored:false, acidType:"strong_base", eq:1, strongAcid:false },
-        { id:"koh", name:"Potasyum Hidroksit", formula:"KOH", mm:56.106, f:0.9880, dH:-57.6, sol20:112.0, kDiss:0.28, color:"#e0f2fe", solidColor:"#f1f5f9", phase:"katı", cat:"baz", colored:false, acidType:"strong_base", eq:1, strongAcid:false },
-        { id:"hcl", name:"Hidroklorik Asit (Derişik)", formula:"HCl", mm:36.458, f:0.9960, dH:-74.8, sol20:999, kDiss:1.0, color:"#bae6fd", solidColor:"#bae6fd", phase:"sıvı", cat:"asit", colored:false, acidType:"strong_acid", eq:1, strongAcid:true, stockMolarity:12.06, stockPercent:"%37" },
-        { id:"h2so4", name:"Sülfürik Asit (Derişik)", formula:"H2SO4", mm:98.079, f:0.9985, dH:-95.3, sol20:999, kDiss:1.0, color:"#fef9c3", solidColor:"#fef9c3", phase:"sıvı", cat:"asit", colored:false, acidType:"strong_acid", eq:2, strongAcid:true, stockMolarity:18.40, stockPercent:"%98" },
-        { id:"hno3", name:"Nitrik Asit (Derişik)", formula:"HNO3", mm:63.012, f:0.9820, dH:-33.3, sol20:999, kDiss:1.0, color:"#fef3c7", solidColor:"#fef3c7", phase:"sıvı", cat:"asit", colored:false, acidType:"strong_acid", eq:1, strongAcid:true, stockMolarity:14.40, stockPercent:"%65" },
-        { id:"ch3cooh", name:"Asetik Asit (Glasiyal)", formula:"CH3COOH", mm:60.052, f:0.9950, dH:-1.5, sol20:999, kDiss:1.0, color:"#e0f2fe", solidColor:"#e0f2fe", phase:"sıvı", cat:"asit", colored:false, acidType:"weak_acid", pKa:4.76, eq:1, strongAcid:false, stockMolarity:17.40, stockPercent:"%99.8" },
-        { id:"nh3", name:"Amonyak Çözeltisi", formula:"NH3", mm:17.031, f:0.9450, dH:-30.5, sol20:999, kDiss:1.0, color:"#e0f2fe", solidColor:"#e0f2fe", phase:"sıvı", cat:"baz", colored:false, acidType:"weak_base", pKb:4.75, eq:1, strongAcid:false, stockMolarity:13.40, stockPercent:"%25" },
-        { id:"h3po4", name:"Fosforik Asit (Derişik)", formula:"H3PO4", mm:97.994, f:0.9920, dH:-12.0, sol20:999, kDiss:1.0, color:"#f0f9ff", solidColor:"#f0f9ff", phase:"sıvı", cat:"asit", colored:false, acidType:"weak_acid", pKa:2.15, eq:1, strongAcid:false, stockMolarity:14.70, stockPercent:"%85" },
-        { id:"nahco3", name:"Sodyum Bikarbonat", formula:"NaHCO3", mm:84.007, f:1.0000, dH:16.7, sol20:9.6, kDiss:0.16, color:"#e0f2fe", solidColor:"#ffffff", phase:"katı", cat:"tuz", colored:false, acidType:"weak_base", pKb:7.63, eq:1, strongAcid:false },
-        { id:"na2co3", name:"Sodyum Karbonat", formula:"Na2CO3", mm:105.988, f:1.0000, dH:-26.7, sol20:21.5, kDiss:0.20, color:"#e0f2fe", solidColor:"#ffffff", phase:"katı", cat:"baz", colored:false, acidType:"weak_base", pKb:3.67, eq:1, strongAcid:false },
-        { id:"khso4", name:"Potasyum Hidrojen Sülfat", formula:"KHSO4", mm:136.169, f:1.0000, dH:18.5, sol20:49.0, kDiss:0.20, color:"#e0f2fe", solidColor:"#f8fafc", phase:"katı", cat:"asit", colored:false, acidType:"weak_acid", pKa:1.99, eq:1, strongAcid:false },
-        { id:"k2c2o4", name:"Potasyum Okzalat", formula:"K2C2O4", mm:166.219, f:1.0000, dH:19.2, sol20:36.0, kDiss:0.18, color:"#e0f2fe", solidColor:"#f8fafc", phase:"katı", cat:"tuz", colored:false, acidType:"neutral", eq:1, strongAcid:false },
-        { id:"nacl", name:"Sodyum Klorür", formula:"NaCl", mm:58.443, f:1.0000, dH:3.9, sol20:35.9, kDiss:0.25, color:"#e0f2fe", solidColor:"#ffffff", phase:"katı", cat:"tuz", colored:false, acidType:"neutral", eq:1, strongAcid:false },
-        { id:"kcl", name:"Potasyum Klorür", formula:"KCl", mm:74.551, f:1.0000, dH:17.2, sol20:34.2, kDiss:0.23, color:"#e0f2fe", solidColor:"#ffffff", phase:"katı", cat:"tuz", colored:false, acidType:"neutral", eq:1, strongAcid:false },
-        { id:"agno3", name:"Gümüş Nitrat", formula:"AgNO3", mm:169.873, f:1.0000, dH:22.6, sol20:216.0, kDiss:0.26, color:"#e0f2fe", solidColor:"#e2e8f0", phase:"katı", cat:"tuz", colored:false, acidType:"neutral", eq:1, strongAcid:false },
-        { id:"kmno4", name:"Potasyum Permanganat", formula:"KMnO4", mm:158.034, f:0.9680, dH:43.6, sol20:6.4, kDiss:0.09, color:"#7e22ce", solidColor:"#581c87", phase:"katı", cat:"tuz", colored:true, acidType:"neutral", eq:1, strongAcid:false },
-        { id:"na2s2o3", name:"Sodyum Tiyosülfat Pentahidrat", formula:"Na2S2O3·5H2O", mm:248.182, f:0.9720, dH:47.4, sol20:70.1, kDiss:0.20, color:"#e0f2fe", solidColor:"#f8fafc", phase:"katı", cat:"tuz", colored:false, acidType:"neutral", eq:1, strongAcid:false },
-        { id:"k2cr2o7", name:"Potasyum Dikromat", formula:"K2Cr2O7", mm:294.185, f:1.0000, dH:62.8, sol20:12.0, kDiss:0.12, color:"#f97316", solidColor:"#ea580c", phase:"katı", cat:"tuz", colored:true, acidType:"weak_acid", pKa:6.0, eq:1, strongAcid:false },
-        { id:"i2", name:"İyot", formula:"I2", mm:253.809, f:0.9920, dH:22.0, sol20:0.03, kDiss:0.06, color:"#92400e", solidColor:"#312e81", phase:"katı", cat:"tuz", colored:true, acidType:"neutral", eq:1, strongAcid:false, organicPreferred:true },
-        { id:"ki", name:"Potasyum İyodür", formula:"KI", mm:166.003, f:1.0000, dH:20.3, sol20:140.0, kDiss:0.28, color:"#e0f2fe", solidColor:"#f8fafc", phase:"katı", cat:"tuz", colored:false, acidType:"neutral", eq:1, strongAcid:false },
-        { id:"cuso4", name:"Bakır(II) Sülfat Pentahidrat", formula:"CuSO4·5H2O", mm:249.685, f:0.9910, dH:11.7, sol20:32.0, kDiss:0.11, color:"#0284c7", solidColor:"#0369a1", phase:"katı", cat:"tuz", colored:true, acidType:"weak_acid", pKa:7.5, eq:1, strongAcid:false },
-        { id:"fecl3", name:"Demir(III) Klorür", formula:"FeCl3", mm:162.204, f:0.9850, dH:-132.0, sol20:92.0, kDiss:0.22, color:"#d97706", solidColor:"#b45309", phase:"katı", cat:"tuz", colored:true, acidType:"weak_acid", pKa:2.2, eq:1, strongAcid:false },
-        { id:"feso4", name:"Demir(II) Sülfat Heptahidrat", formula:"FeSO4·7H2O", mm:278.014, f:0.9830, dH:18.0, sol20:25.6, kDiss:0.16, color:"#4ade80", solidColor:"#86efac", phase:"katı", cat:"tuz", colored:true, acidType:"weak_acid", pKa:6.8, eq:1, strongAcid:false },
-        { id:"cacl2", name:"Kalsiyum Klorür (Susuz)", formula:"CaCl2", mm:110.984, f:0.9780, dH:-81.3, sol20:74.5, kDiss:0.25, color:"#e0f2fe", solidColor:"#f8fafc", phase:"katı", cat:"tuz", colored:false, acidType:"neutral", eq:1, strongAcid:false },
-        { id:"ca_oh_2", name:"Kalsiyum Hidroksit", formula:"Ca(OH)2", mm:74.093, f:0.9350, dH:-16.7, sol20:0.17, kDiss:0.07, color:"#f1f5f9", solidColor:"#f1f5f9", phase:"katı", cat:"baz", colored:false, acidType:"strong_base", eq:2, strongAcid:false },
-        { id:"ba_oh_2", name:"Baryum Hidroksit", formula:"Ba(OH)2", mm:157.343, f:0.9500, dH:-51.8, sol20:3.9, kDiss:0.12, color:"#e0f2fe", solidColor:"#f8fafc", phase:"katı", cat:"baz", colored:false, acidType:"strong_base", eq:2, strongAcid:false },
-        { id:"mgo", name:"Magnezyum Oksit", formula:"MgO", mm:40.304, f:0.9600, dH:-37.0, sol20:0.01, kDiss:0.05, color:"#f1f5f9", solidColor:"#ffffff", phase:"katı", cat:"baz", colored:false, acidType:"weak_base", pKb:3.7, eq:2, strongAcid:false },
-        { id:"nh4cl", name:"Amonyum Klorür", formula:"NH4Cl", mm:53.491, f:1.0000, dH:14.8, sol20:37.2, kDiss:0.25, color:"#e0f2fe", solidColor:"#f8fafc", phase:"katı", cat:"tuz", colored:false, acidType:"weak_acid", pKa:9.25, eq:1, strongAcid:false },
-        { id:"nh4no3", name:"Amonyum Nitrat", formula:"NH4NO3", mm:80.043, f:1.0000, dH:25.7, sol20:192.0, kDiss:0.30, color:"#e0f2fe", solidColor:"#f8fafc", phase:"katı", cat:"tuz", colored:false, acidType:"weak_acid", pKa:9.25, eq:1, strongAcid:false },
-        { id:"nano3", name:"Sodyum Nitrat", formula:"NaNO3", mm:84.995, f:1.0000, dH:20.5, sol20:88.0, kDiss:0.26, color:"#e0f2fe", solidColor:"#f8fafc", phase:"katı", cat:"tuz", colored:false, acidType:"neutral", eq:1, strongAcid:false },
-        { id:"kno3", name:"Potasyum Nitrat", formula:"KNO3", mm:101.103, f:1.0000, dH:34.9, sol20:31.6, kDiss:0.17, color:"#e0f2fe", solidColor:"#f8fafc", phase:"katı", cat:"tuz", colored:false, acidType:"neutral", eq:1, strongAcid:false },
-        { id:"h2o2", name:"Hidrojen Peroksit", formula:"H2O2", mm:34.015, f:0.9300, dH:-0.5, sol20:999, kDiss:1.0, color:"#e0f2fe", solidColor:"#e0f2fe", phase:"sıvı", cat:"asit", colored:false, acidType:"neutral", eq:1, strongAcid:false, stockMolarity:9.79, stockPercent:"%30" },
-        { id:"c2h5oh", name:"Etanol", formula:"C2H5OH", mm:46.068, f:0.9960, dH:-10.1, sol20:999, kDiss:1.0, color:"#dbeafe", solidColor:"#dbeafe", phase:"sıvı", cat:"tuz", colored:false, acidType:"neutral", eq:1, strongAcid:false, stockMolarity:17.13, stockPercent:"%99.9", organicPreferred:true },
-        { id:"ch3oh", name:"Metanol", formula:"CH3OH", mm:32.042, f:0.9950, dH:-7.3, sol20:999, kDiss:1.0, color:"#dbeafe", solidColor:"#dbeafe", phase:"sıvı", cat:"tuz", colored:false, acidType:"neutral", eq:1, strongAcid:false, stockMolarity:24.70, stockPercent:"%99.8", organicPreferred:true },
-        { id:"c3h6o", name:"Aseton", formula:"C3H6O", mm:58.080, f:0.9940, dH:-10.0, sol20:999, kDiss:1.0, color:"#e0f2fe", solidColor:"#e0f2fe", phase:"sıvı", cat:"tuz", colored:false, acidType:"neutral", eq:1, strongAcid:false, stockMolarity:13.60, stockPercent:"%99.5", organicPreferred:true },
-        { id:"c2h2o4", name:"Okzalik Asit Dihidrat", formula:"H2C2O4·2H2O", mm:126.066, f:1.0000, dH:35.5, sol20:10.0, kDiss:0.14, color:"#f0f9ff", solidColor:"#ffffff", phase:"katı", cat:"asit", colored:false, acidType:"weak_acid", pKa:1.25, eq:2, strongAcid:false },
-        { id:"khp", name:"Potasyum Hidrojen Ftalat", formula:"KHP", mm:204.221, f:1.0000, dH:16.0, sol20:8.0, kDiss:0.11, color:"#f0f9ff", solidColor:"#ffffff", phase:"katı", cat:"asit", colored:false, acidType:"weak_acid", pKa:5.40, eq:1, strongAcid:false },
-        { id:"edta", name:"EDTA Disodyum Dihidrat", formula:"Na2EDTA·2H2O", mm:372.237, f:0.9990, dH:18.0, sol20:10.8, kDiss:0.10, color:"#f0f9ff", solidColor:"#ffffff", phase:"katı", cat:"tuz", colored:false, acidType:"weak_acid", pKa:6.16, eq:1, strongAcid:false },
-        { id:"phen", name:"Fenolftalein", formula:"C20H14O4", mm:318.323, f:1.0000, dH:12.0, sol20:0.04, kDiss:0.08, color:"#f472b6", solidColor:"#fbcfe8", phase:"katı", cat:"tuz", colored:true, acidType:"neutral", eq:1, strongAcid:false, organicPreferred:true },
-        { id:"mo", name:"Metil Oranj", formula:"C14H14N3NaO3S", mm:327.334, f:1.0000, dH:10.0, sol20:0.5, kDiss:0.12, color:"#fb923c", solidColor:"#f97316", phase:"katı", cat:"tuz", colored:true, acidType:"neutral", eq:1, strongAcid:false },
-        { id:"bacl2", name:"Baryum Klorür Dihidrat", formula:"BaCl2·2H2O", mm:244.264, f:1.0000, dH:20.6, sol20:35.8, kDiss:0.22, color:"#e0f2fe", solidColor:"#f8fafc", phase:"katı", cat:"tuz", colored:false, acidType:"neutral", eq:1, strongAcid:false },
-        { id:"znso4", name:"Çinko Sülfat Heptahidrat", formula:"ZnSO4·7H2O", mm:287.554, f:0.9950, dH:17.8, sol20:54.0, kDiss:0.20, color:"#e0f2fe", solidColor:"#f8fafc", phase:"katı", cat:"tuz", colored:false, acidType:"weak_acid", pKa:9.0, eq:1, strongAcid:false },
-        { id:"al2so4", name:"Alüminyum Sülfat", formula:"Al2(SO4)3", mm:342.150, f:0.9920, dH:-120.0, sol20:36.4, kDiss:0.16, color:"#e0f2fe", solidColor:"#f1f5f9", phase:"katı", cat:"tuz", colored:false, acidType:"weak_acid", pKa:4.9, eq:1, strongAcid:false },
-        { id:"naac", name:"Sodyum Asetat", formula:"CH3COONa", mm:82.034, f:1.0000, dH:-17.3, sol20:46.4, kDiss:0.24, color:"#e0f2fe", solidColor:"#ffffff", phase:"katı", cat:"tuz", colored:false, acidType:"weak_base", pKb:9.24, eq:1, strongAcid:false },
-        { id:"nh4ac", name:"Amonyum Asetat", formula:"CH3COONH4", mm:77.083, f:0.9970, dH:-2.4, sol20:148.0, kDiss:0.28, color:"#e0f2fe", solidColor:"#ffffff", phase:"katı", cat:"tuz", colored:false, acidType:"neutral", eq:1, strongAcid:false },
-        { id:"glc", name:"Glukoz", formula:"C6H12O6", mm:180.156, f:1.0000, dH:11.0, sol20:91.0, kDiss:0.20, color:"#e0f2fe", solidColor:"#ffffff", phase:"katı", cat:"tuz", colored:false, acidType:"neutral", eq:1, strongAcid:false },
-        { id:"suc", name:"Sakkaroz", formula:"C12H22O11", mm:342.297, f:1.0000, dH:5.4, sol20:200.0, kDiss:0.18, color:"#e0f2fe", solidColor:"#ffffff", phase:"katı", cat:"tuz", colored:false, acidType:"neutral", eq:1, strongAcid:false },
-        { id:"k2so4", name:"Potasyum Sülfat", formula:"K2SO4", mm:174.259, f:1.0000, dH:23.8, sol20:11.1, kDiss:0.16, color:"#e0f2fe", solidColor:"#ffffff", phase:"katı", cat:"tuz", colored:false, acidType:"neutral", eq:1, strongAcid:false },
-        { id:"na2so4", name:"Sodyum Sülfat", formula:"Na2SO4", mm:142.042, f:1.0000, dH:-2.3, sol20:19.5, kDiss:0.20, color:"#e0f2fe", solidColor:"#ffffff", phase:"katı", cat:"tuz", colored:false, acidType:"neutral", eq:1, strongAcid:false },
-        { id:"mgso4", name:"Magnezyum Sülfat", formula:"MgSO4", mm:120.366, f:0.9950, dH:-91.2, sol20:35.1, kDiss:0.22, color:"#e0f2fe", solidColor:"#ffffff", phase:"katı", cat:"tuz", colored:false, acidType:"neutral", eq:1, strongAcid:false },
-        { id:"cocl2", name:"Kobalt(II) Klorür Hekzahidrat", formula:"CoCl2·6H2O", mm:237.930, f:0.9900, dH:15.0, sol20:52.9, kDiss:0.20, color:"#e11d48", solidColor:"#be123c", phase:"katı", cat:"tuz", colored:true, acidType:"neutral", eq:1, strongAcid:false }
+        {id:"naoh",name:"Sodyum Hidroksit",formula:"NaOH",mm:39.997,f:0.9940,dH:-44.5,sol20:109.0,kDiss:0.26,tempSlope:0.015,solidD:2.13,color:"#e0f2fe",solidColor:"#f8fafc",phase:"katı",cat:"baz",colored:false,acidType:"strong_base",eq:1},
+        {id:"koh",name:"Potasyum Hidroksit",formula:"KOH",mm:56.106,f:0.9880,dH:-57.6,sol20:112.0,kDiss:0.28,tempSlope:0.016,solidD:2.04,color:"#e0f2fe",solidColor:"#f1f5f9",phase:"katı",cat:"baz",colored:false,acidType:"strong_base",eq:1},
+        {id:"hcl",name:"Hidroklorik Asit (Derişik)",formula:"HCl",mm:36.458,f:0.9960,dH:-74.8,sol20:999,kDiss:1.0,tempSlope:0,solidD:1.19,color:"#bae6fd",solidColor:"#bae6fd",phase:"sıvı",cat:"asit",colored:false,acidType:"strong_acid",eq:1,strongAcid:true,stockMolarity:12.06,stockPercent:"%37"},
+        {id:"h2so4",name:"Sülfürik Asit (Derişik)",formula:"H2SO4",mm:98.079,f:0.9985,dH:-95.3,sol20:999,kDiss:1.0,tempSlope:0,solidD:1.84,color:"#fef9c3",solidColor:"#fef9c3",phase:"sıvı",cat:"asit",colored:false,acidType:"strong_acid",eq:2,strongAcid:true,stockMolarity:18.40,stockPercent:"%98"},
+        {id:"hno3",name:"Nitrik Asit (Derişik)",formula:"HNO3",mm:63.012,f:0.9820,dH:-33.3,sol20:999,kDiss:1.0,tempSlope:0,solidD:1.41,color:"#fef3c7",solidColor:"#fef3c7",phase:"sıvı",cat:"asit",colored:false,acidType:"strong_acid",eq:1,strongAcid:true,stockMolarity:14.40,stockPercent:"%65"},
+        {id:"asetik_asit",name:"Asetik Asit (Glasiyal)",formula:"CH3COOH",mm:60.052,f:0.9950,dH:-1.5,sol20:999,kDiss:1.0,tempSlope:0,solidD:1.05,color:"#e0f2fe",solidColor:"#e0f2fe",phase:"sıvı",cat:"asit",colored:false,acidType:"weak_acid",pKa:4.76,eq:1,stockMolarity:17.40,stockPercent:"%99.8"},
+        {id:"nh3_aq",name:"Amonyak Çözeltisi",formula:"NH3",mm:17.031,f:0.9450,dH:-30.5,sol20:999,kDiss:1.0,tempSlope:0,solidD:0.91,color:"#e0f2fe",solidColor:"#e0f2fe",phase:"sıvı",cat:"baz",colored:false,acidType:"weak_base",pKb:4.75,eq:1,stockMolarity:13.40,stockPercent:"%25"},
+        {id:"h3po4",name:"Fosforik Asit (Derişik)",formula:"H3PO4",mm:97.994,f:0.9920,dH:-12.0,sol20:999,kDiss:1.0,tempSlope:0,solidD:1.69,color:"#f0f9ff",solidColor:"#f0f9ff",phase:"sıvı",cat:"asit",colored:false,acidType:"weak_acid",pKa:2.15,eq:1,stockMolarity:14.70,stockPercent:"%85"},
+        {id:"h3bo3",name:"Borik Asit",formula:"H3BO3",mm:61.833,f:1.0000,dH:22.0,sol20:4.7,kDiss:0.06,tempSlope:0.045,solidD:1.44,color:"#e0f2fe",solidColor:"#ffffff",phase:"katı",cat:"asit",colored:false,acidType:"weak_acid",pKa:9.24,eq:1},
+        {id:"sitrik_asit",name:"Sitrik Asit",formula:"C6H8O7",mm:192.124,f:1.0000,dH:18.0,sol20:59.2,kDiss:0.18,tempSlope:0.025,solidD:1.66,color:"#e0f2fe",solidColor:"#ffffff",phase:"katı",cat:"asit",colored:false,acidType:"weak_acid",pKa:3.13,eq:1},
+        {id:"nahco3",name:"Sodyum Bikarbonat",formula:"NaHCO3",mm:84.007,f:1.0000,dH:16.7,sol20:9.6,kDiss:0.14,tempSlope:0.015,solidD:2.20,color:"#e0f2fe",solidColor:"#ffffff",phase:"katı",cat:"tuz",colored:false,acidType:"weak_base",pKb:7.63,eq:1},
+        {id:"na2co3",name:"Sodyum Karbonat",formula:"Na2CO3",mm:105.988,f:1.0000,dH:-26.7,sol20:21.5,kDiss:0.18,tempSlope:0.020,solidD:2.54,color:"#e0f2fe",solidColor:"#ffffff",phase:"katı",cat:"baz",colored:false,acidType:"weak_base",pKb:3.67,eq:1},
+        {id:"caco3",name:"Kalsiyum Karbonat",formula:"CaCO3",mm:100.087,f:1.0000,dH:0.0,sol20:0.0013,kDiss:0.01,tempSlope:0.0,solidD:2.71,color:"#f1f5f9",solidColor:"#ffffff",phase:"katı",cat:"tuz",colored:false,acidType:"neutral",eq:1,insoluble:true},
+        {id:"nacl",name:"Sodyum Klorür",formula:"NaCl",mm:58.443,f:1.0000,dH:3.9,sol20:35.9,kDiss:0.25,tempSlope:0.0012,solidD:2.16,color:"#e0f2fe",solidColor:"#ffffff",phase:"katı",cat:"tuz",colored:false,acidType:"neutral",eq:1},
+        {id:"kcl",name:"Potasyum Klorür",formula:"KCl",mm:74.551,f:1.0000,dH:17.2,sol20:34.2,kDiss:0.23,tempSlope:0.010,solidD:1.98,color:"#e0f2fe",solidColor:"#ffffff",phase:"katı",cat:"tuz",colored:false,acidType:"neutral",eq:1},
+        {id:"agno3",name:"Gümüş Nitrat",formula:"AgNO3",mm:169.873,f:1.0000,dH:22.6,sol20:216.0,kDiss:0.26,tempSlope:0.030,solidD:4.35,color:"#e0f2fe",solidColor:"#e2e8f0",phase:"katı",cat:"tuz",colored:false,acidType:"neutral",eq:1},
+        {id:"kmno4",name:"Potasyum Permanganat",formula:"KMnO4",mm:158.034,f:0.9680,dH:43.6,sol20:6.4,kDiss:0.05,tempSlope:0.052,solidD:2.70,color:"#7e22ce",solidColor:"#581c87",phase:"katı",cat:"tuz",colored:true,acidType:"neutral",eq:1},
+        {id:"na2s2o3_5h2o",name:"Sodyum Tiyosülfat Pentahidrat",formula:"Na2S2O3·5H2O",mm:248.182,f:0.9720,dH:47.4,sol20:70.1,kDiss:0.20,tempSlope:0.035,solidD:1.73,color:"#e0f2fe",solidColor:"#f8fafc",phase:"katı",cat:"tuz",colored:false,acidType:"neutral",eq:1},
+        {id:"k2cr2o7",name:"Potasyum Dikromat",formula:"K2Cr2O7",mm:294.185,f:1.0000,dH:62.8,sol20:12.0,kDiss:0.07,tempSlope:0.055,solidD:2.68,color:"#f97316",solidColor:"#ea580c",phase:"katı",cat:"tuz",colored:true,acidType:"weak_acid",pKa:6.0,eq:1},
+        {id:"i2",name:"İyot",formula:"I2",mm:253.809,f:0.9920,dH:22.0,sol20:0.03,kDiss:0.03,tempSlope:0.025,solidD:4.93,color:"#92400e",solidColor:"#312e81",phase:"katı",cat:"tuz",colored:true,acidType:"neutral",eq:1,organicPreferred:true},
+        {id:"ki",name:"Potasyum İyodür",formula:"KI",mm:166.003,f:1.0000,dH:20.3,sol20:140.0,kDiss:0.28,tempSlope:0.008,solidD:3.12,color:"#e0f2fe",solidColor:"#f8fafc",phase:"katı",cat:"tuz",colored:false,acidType:"neutral",eq:1},
+        {id:"nai",name:"Sodyum İyodür",formula:"NaI",mm:149.894,f:0.9920,dH:-7.5,sol20:179.0,kDiss:0.28,tempSlope:0.010,solidD:3.67,color:"#e0f2fe",solidColor:"#f8fafc",phase:"katı",cat:"tuz",colored:false,acidType:"neutral",eq:1},
+        {id:"cuso4",name:"Bakır(II) Sülfat (Susuz)",formula:"CuSO4",mm:159.609,f:0.9900,dH:-66.5,sol20:20.7,kDiss:0.12,tempSlope:0.022,solidD:3.60,color:"#0284c7",solidColor:"#e2e8f0",phase:"katı",cat:"tuz",colored:true,acidType:"weak_acid",pKa:7.5,eq:1},
+        {id:"cuso4_5h2o",name:"Bakır(II) Sülfat Pentahidrat",formula:"CuSO4·5H2O",mm:249.685,f:0.9910,dH:11.7,sol20:32.0,kDiss:0.08,tempSlope:0.028,solidD:2.29,color:"#0284c7",solidColor:"#0369a1",phase:"katı",cat:"tuz",colored:true,acidType:"weak_acid",pKa:7.5,eq:1},
+        {id:"fecl3",name:"Demir(III) Klorür",formula:"FeCl3",mm:162.204,f:0.9850,dH:-132.0,sol20:92.0,kDiss:0.22,tempSlope:0.018,solidD:2.90,color:"#d97706",solidColor:"#b45309",phase:"katı",cat:"tuz",colored:true,acidType:"weak_acid",pKa:2.2,eq:1},
+        {id:"feso4_7h2o",name:"Demir(II) Sülfat Heptahidrat",formula:"FeSO4·7H2O",mm:278.014,f:0.9830,dH:18.0,sol20:25.6,kDiss:0.12,tempSlope:0.025,solidD:1.90,color:"#4ade80",solidColor:"#86efac",phase:"katı",cat:"tuz",colored:true,acidType:"weak_acid",pKa:6.8,eq:1},
+        {id:"niso4_6h2o",name:"Nikel(II) Sülfat Hekzahidrat",formula:"NiSO4·6H2O",mm:262.848,f:0.9900,dH:14.0,sol20:42.5,kDiss:0.11,tempSlope:0.022,solidD:2.07,color:"#10b981",solidColor:"#34d399",phase:"katı",cat:"tuz",colored:true,acidType:"neutral",eq:1},
+        {id:"cocl2_6h2o",name:"Kobalt(II) Klorür Hekzahidrat",formula:"CoCl2·6H2O",mm:237.930,f:0.9900,dH:15.0,sol20:52.9,kDiss:0.16,tempSlope:0.018,solidD:1.92,color:"#e11d48",solidColor:"#be123c",phase:"katı",cat:"tuz",colored:true,acidType:"neutral",eq:1},
+        {id:"pb_no3_2",name:"Kurşun(II) Nitrat",formula:"Pb(NO3)2",mm:331.209,f:1.0000,dH:38.0,sol20:56.5,kDiss:0.14,tempSlope:0.020,solidD:4.53,color:"#e0f2fe",solidColor:"#f8fafc",phase:"katı",cat:"tuz",colored:false,acidType:"neutral",eq:1},
+        {id:"cacl2",name:"Kalsiyum Klorür (Susuz)",formula:"CaCl2",mm:110.984,f:0.9780,dH:-81.3,sol20:74.5,kDiss:0.25,tempSlope:0.018,solidD:2.15,color:"#e0f2fe",solidColor:"#f8fafc",phase:"katı",cat:"tuz",colored:false,acidType:"neutral",eq:1},
+        {id:"ca_oh_2",name:"Kalsiyum Hidroksit",formula:"Ca(OH)2",mm:74.093,f:0.9350,dH:-16.7,sol20:0.17,kDiss:0.03,tempSlope:-0.010,solidD:2.21,color:"#f1f5f9",solidColor:"#f1f5f9",phase:"katı",cat:"baz",colored:false,acidType:"strong_base",eq:2},
+        {id:"ba_oh_2",name:"Baryum Hidroksit",formula:"Ba(OH)2",mm:157.343,f:0.9500,dH:-51.8,sol20:3.9,kDiss:0.07,tempSlope:0.040,solidD:3.74,color:"#e0f2fe",solidColor:"#f8fafc",phase:"katı",cat:"baz",colored:false,acidType:"strong_base",eq:2},
+        {id:"nh4cl",name:"Amonyum Klorür",formula:"NH4Cl",mm:53.491,f:1.0000,dH:14.8,sol20:37.2,kDiss:0.25,tempSlope:0.018,solidD:1.53,color:"#e0f2fe",solidColor:"#f8fafc",phase:"katı",cat:"tuz",colored:false,acidType:"weak_acid",pKa:9.25,eq:1},
+        {id:"na2so4",name:"Sodyum Sülfat",formula:"Na2SO4",mm:142.042,f:1.0000,dH:-2.3,sol20:19.5,kDiss:0.18,tempSlope:0.010,solidD:2.66,color:"#e0f2fe",solidColor:"#ffffff",phase:"katı",cat:"tuz",colored:false,acidType:"neutral",eq:1},
+        {id:"kal_so4_2_12h2o",name:"Potasyum Alüminyum Sülfat (Şap)",formula:"KAl(SO4)2·12H2O",mm:474.388,f:0.9950,dH:42.0,sol20:11.4,kDiss:0.08,tempSlope:0.048,solidD:1.76,color:"#e0f2fe",solidColor:"#f8fafc",phase:"katı",cat:"tuz",colored:false,acidType:"weak_acid",pKa:3.3,eq:1},
+        {id:"h2o2",name:"Hidrojen Peroksit",formula:"H2O2",mm:34.015,f:0.9300,dH:-0.5,sol20:999,kDiss:1.0,tempSlope:0,solidD:1.11,color:"#e0f2fe",solidColor:"#e0f2fe",phase:"sıvı",cat:"asit",colored:false,acidType:"neutral",eq:1,stockMolarity:9.79,stockPercent:"%30"},
+        {id:"etanol",name:"Etanol",formula:"C2H5OH",mm:46.068,f:0.9960,dH:-10.1,sol20:999,kDiss:1.0,tempSlope:0,solidD:0.789,color:"#dbeafe",solidColor:"#dbeafe",phase:"sıvı",cat:"tuz",colored:false,acidType:"neutral",eq:1,stockMolarity:17.13,stockPercent:"%99.9",organicPreferred:true},
+        {id:"metanol",name:"Metanol",formula:"CH3OH",mm:32.042,f:0.9950,dH:-7.3,sol20:999,kDiss:1.0,tempSlope:0,solidD:0.792,color:"#dbeafe",solidColor:"#dbeafe",phase:"sıvı",cat:"tuz",colored:false,acidType:"neutral",eq:1,stockMolarity:24.70,stockPercent:"%99.8",organicPreferred:true},
+        {id:"izopropanol",name:"İzopropanol",formula:"C3H8O",mm:60.095,f:0.9950,dH:-8.0,sol20:999,kDiss:1.0,tempSlope:0,solidD:0.786,color:"#e0f2fe",solidColor:"#e0f2fe",phase:"sıvı",cat:"tuz",colored:false,acidType:"neutral",eq:1,stockMolarity:13.08,stockPercent:"%99.5",organicPreferred:true},
+        {id:"aseton",name:"Aseton",formula:"C3H6O",mm:58.080,f:0.9940,dH:-10.0,sol20:999,kDiss:1.0,tempSlope:0,solidD:0.784,color:"#e0f2fe",solidColor:"#e0f2fe",phase:"sıvı",cat:"tuz",colored:false,acidType:"neutral",eq:1,stockMolarity:13.60,stockPercent:"%99.5",organicPreferred:true},
+        {id:"hekzan",name:"n-Hekzan",formula:"C6H14",mm:86.175,f:0.9950,dH:0.0,sol20:0.001,kDiss:0.1,tempSlope:0,solidD:0.659,color:"#fefce8",solidColor:"#fefce8",phase:"sıvı",cat:"tuz",colored:false,acidType:"neutral",eq:1,stockMolarity:7.65,stockPercent:"%99",immiscibleWithWater:true},
+        {id:"dietil_eter",name:"Dietil Eter",formula:"C4H10O",mm:74.121,f:0.9900,dH:0.0,sol20:6.0,kDiss:0.1,tempSlope:0,solidD:0.713,color:"#fef9c3",solidColor:"#fef9c3",phase:"sıvı",cat:"tuz",colored:false,acidType:"neutral",eq:1,stockMolarity:9.62,stockPercent:"%99",immiscibleWithWater:true},
+        {id:"okzalik_asit",name:"Okzalik Asit Dihidrat",formula:"H2C2O4·2H2O",mm:126.066,f:1.0000,dH:35.5,sol20:10.0,kDiss:0.08,tempSlope:0.045,solidD:1.65,color:"#f0f9ff",solidColor:"#ffffff",phase:"katı",cat:"asit",colored:false,acidType:"weak_acid",pKa:1.25,eq:2},
+        {id:"fenolftalein",name:"Fenolftalein",formula:"C20H14O4",mm:318.323,f:1.0000,dH:12.0,sol20:0.04,kDiss:0.04,tempSlope:0.015,solidD:1.30,color:"#f472b6",solidColor:"#fbcfe8",phase:"katı",cat:"tuz",colored:true,acidType:"neutral",eq:1,organicPreferred:true},
+        {id:"metil_oranj",name:"Metil Oranj",formula:"C14H14N3NaO3S",mm:327.334,f:1.0000,dH:10.0,sol20:0.5,kDiss:0.08,tempSlope:0.015,solidD:1.28,color:"#fb923c",solidColor:"#f97316",phase:"katı",cat:"tuz",colored:true,acidType:"neutral",eq:1},
+        {id:"bacl2",name:"Baryum Klorür Dihidrat",formula:"BaCl2·2H2O",mm:244.264,f:1.0000,dH:20.6,sol20:35.8,kDiss:0.18,tempSlope:0.012,solidD:3.10,color:"#e0f2fe",solidColor:"#f8fafc",phase:"katı",cat:"tuz",colored:false,acidType:"neutral",eq:1},
+        {id:"znso4_7h2o",name:"Çinko Sülfat Heptahidrat",formula:"ZnSO4·7H2O",mm:287.554,f:0.9950,dH:17.8,sol20:54.0,kDiss:0.18,tempSlope:0.015,solidD:1.96,color:"#e0f2fe",solidColor:"#f8fafc",phase:"katı",cat:"tuz",colored:false,acidType:"weak_acid",pKa:9.0,eq:1},
+        {id:"d_glikoz",name:"D-Glukoz",formula:"C6H12O6",mm:180.156,f:1.0000,dH:11.0,sol20:91.0,kDiss:0.20,tempSlope:0.025,solidD:1.54,color:"#e0f2fe",solidColor:"#ffffff",phase:"katı",cat:"tuz",colored:false,acidType:"neutral",eq:1},
+        {id:"sakkaroz",name:"Sakkaroz",formula:"C12H22O11",mm:342.297,f:1.0000,dH:5.4,sol20:200.0,kDiss:0.16,tempSlope:0.020,solidD:1.59,color:"#e0f2fe",solidColor:"#ffffff",phase:"katı",cat:"tuz",colored:false,acidType:"neutral",eq:1},
+        {id:"ure",name:"Üre",formula:"CH4N2O",mm:60.055,f:1.0000,dH:15.3,sol20:108.0,kDiss:0.24,tempSlope:0.020,solidD:1.32,color:"#e0f2fe",solidColor:"#ffffff",phase:"katı",cat:"tuz",colored:false,acidType:"neutral",eq:1},
+        {id:"h2o",name:"Saf Su (Deiyonize)",formula:"H2O",mm:18.015,f:1.0000,dH:0.0,sol20:999,kDiss:1.0,tempSlope:0,solidD:0.998,color:"#bae6fd",solidColor:"#bae6fd",phase:"sıvı",cat:"tuz",colored:false,acidType:"neutral",eq:1,stockMolarity:55.5,stockPercent:"%100"}
       ];
 
-      function safeGet(key) {
-        try { const raw = window.localStorage.getItem(key); return raw ? JSON.parse(raw) : null; }
-        catch (err) { return null; }
-      }
-      function safeSet(key, val) {
-        try { window.localStorage.setItem(key, JSON.stringify(val)); return true; }
-        catch (err) { return false; }
-      }
+      function safeGet(key) { try { const r = window.localStorage.getItem(key); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
+      function safeSet(key, val) { try { window.localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; } }
 
       function createDefaultState() {
         return {
-          vesselType: "flask", vesselId: "flask_250", mode: "solid",
-          solventId: "h2o", selectedSolidId: "naoh", selectedStockId: "hcl",
-          waterMl: 0, stockLiquidMl: 0, tempC: AMBIENT_C, probeIn: false,
-          probeTempC: AMBIENT_C, rpm: 0, iceBath: false, stopperClosed: false,
-          shakeCount: 0, homogeneity: 100, speed: 1, overfilled: false, solutes: []
+          vesselType:"flask", vesselId:"flask_250", mode:"solid", solventId:"h2o",
+          selectedSolidId:"naoh", selectedStockId:"hcl", waterMl:0, stockLiquidMl:0,
+          tempC:AMBIENT_C, probeIn:false, probeTempC:AMBIENT_C, rpm:0,
+          iceBath:false, heaterOn:false, heaterTargetC:60,
+          stopperClosed:false, shakeCount:0, homogeneity:100, speed:1, overfilled:false, solutes:[]
         };
       }
 
       let state = createDefaultState();
-      let modalMode = "solid";
-      let modalCategory = "ALL";
-      let visualVolMl = 0;
-      let stirAngle = 0;
-      let splashFrames = 0;
-      let solidPourAnim = { active: false, frames: 0, color: "#f8fafc", grains: [] };
-      let liquidPourAnim = { active: false, frames: 0, isDroplet: false, isPipette: false, color: "#bae6fd", drops: [] };
-      let ripples = [];
-      let suspendedParticles = [];
-      let incomingQueuePayload = null;
-      let lastIncomingSig = "";
-      let saveTimer = null;
-
-      // Dirty-flag caches to eliminate unnecessary SVG DOM rebuilds on tablets
-      const cache = {
-        liquidKey: "", vortexKey: "", moundKey: "", outerKey: "",
-        stopperKey: "", loupeKey: "", textKey: "", lastUiTs: 0
-      };
+      let modalMode = "solid", modalCategory = "ALL", visualVolMl = 0, stirAngle = 0, splashFrames = 0;
+      let solidPourAnim = { active:false, frames:0, color:"#f8fafc", grains:[] };
+      let liquidPourAnim = { active:false, frames:0, isDroplet:false, isPipette:false, color:"#bae6fd", drops:[] };
+      let ripples = [], suspendedParticles = [], incomingQueuePayload = null, lastIncomingSig = "", saveTimer = null;
+      const cache = { liquidKey:"", vortexKey:"", moundKey:"", outerKey:"", loupeKey:"", lastUiTs:0 };
 
       function el(id) { return document.getElementById(id); }
       function getVessel() { return VESSELS[state.vesselId] || VESSELS.flask_250; }
       function getSolvent() { return SOLVENTS[state.solventId] || SOLVENTS.h2o; }
-      function getTotalVolumeMl() { return state.waterMl + state.stockLiquidMl; }
       function getReagentById(id) { return REAGENTS_51.find(function (r) { return r.id === id; }) || REAGENTS_51[0]; }
+
+      // Volume displacement (ΔV) from dissolved & undissolved solids
+      function getSolidDisplacementMl() {
+        return state.solutes.reduce(function (sum, s) {
+          if (s.phase === "sıvı") return sum;
+          const d = Number(s.solidD) || 2.0;
+          return sum + (Number(s.grams || 0) / d) * 0.65; // realistic partial molar volume factor (~65% of crystal bulk)
+        }, 0);
+      }
+      function getTotalVolumeMl() {
+        return state.waterMl + state.stockLiquidMl + getSolidDisplacementMl();
+      }
 
       function scheduleSave() {
         if (saveTimer) return;
-        saveTimer = setTimeout(function () {
-          saveTimer = null;
-          safeSet(STORAGE_KEY, state);
-        }, 300);
+        saveTimer = setTimeout(function () { saveTimer = null; safeSet(STORAGE_KEY, state); }, 300);
       }
 
+      // Layer-based realistic solubility model across all reagents & solvents
       function getEffectiveSolubility(sol, solvent, tempC) {
+        if (sol.insoluble) return sol.sol20; // e.g., CaCO3 stays insoluble even when heated
+        const dt = tempC - 20;
         let base = sol.sol20;
         if (solvent.id === "h2o") {
-          return base * (1 + Math.max(-0.3, (tempC - 20) * 0.015));
+          const factor = 1 + (sol.tempSlope != null ? sol.tempSlope : 0.015) * dt;
+          return Math.max(0.01, base * factor);
         }
         if (sol.organicPreferred) {
-          if (solvent.id === "etoh" || solvent.id === "meoh") base = Math.max(base, 8.5);
-          else if (solvent.id === "acetone") base = Math.max(base, 14.0);
-          else if (solvent.id === "hexane") base = sol.id === "i2" ? 3.2 : 0.4;
-          return base * (1 + Math.max(-0.25, (tempC - 20) * 0.018));
+          if (solvent.id === "etanol" || solvent.id === "metanol" || solvent.id === "izopropanol") base = Math.max(base, 8.5);
+          else if (solvent.id === "aseton") base = Math.max(base, 14.0);
+          else base = sol.id === "i2" ? 3.2 : 0.4;
+          return Math.max(0.01, base * (1 + Math.max(-0.25, dt * 0.018)));
         }
         if (sol.cat === "tuz" || sol.cat === "baz") {
-          if (solvent.id === "hexane") return 0.002;
-          if (solvent.id === "acetone") return base * 0.015;
-          if (solvent.id === "etoh") return base * 0.04;
-          if (solvent.id === "meoh") return base * 0.07;
+          if (!solvent.polar) return 0.002;
+          if (solvent.id === "aseton") return Math.max(0.01, base * 0.015);
+          return Math.max(0.02, base * 0.05 * (1 + dt * 0.008));
         }
-        return base * (solvent.id === "hexane" ? 0.01 : 0.25);
+        return Math.max(0.01, base * (solvent.polar ? 0.25 : 0.01));
+      }
+
+      function hasPhaseSeparation() {
+        const sv = getSolvent();
+        if (state.waterMl <= 0.1) return false;
+        return state.solutes.some(function (s) {
+          return (sv.isAqueous && s.immiscibleWithWater) || (!sv.polar && s.id === "h2o");
+        });
       }
 
       function updateSolventUI() {
@@ -775,161 +740,64 @@
         if (sv.flammable) meta += ' <span class="tag tag-flam">🔥 Alevlenir</span>';
         if (!sv.isAqueous) meta += " • Organik ortam (standart sulu pH geçersiz)";
         el("solventMetaBox").innerHTML = meta;
-        cache.outerKey = "";
-        cache.liquidKey = "";
+        cache.outerKey = ""; cache.liquidKey = "";
       }
 
       function matchReagent(item) {
         if (!item) return REAGENTS_51[0];
-        if (item.id) {
-          const byId = REAGENTS_51.find(function (r) { return r.id === item.id; });
-          if (byId) return byId;
-        }
+        if (item.id) { const b = REAGENTS_51.find(function (r) { return r.id === item.id; }); if (b) return b; }
         const fNorm = String(item.formula || "").toLowerCase().trim();
-        if (fNorm) {
-          const byF = REAGENTS_51.find(function (r) { return r.formula.toLowerCase() === fNorm; });
-          if (byF) return byF;
-        }
-        const nNorm = String(item.name || "").toLowerCase().trim();
-        if (nNorm) {
-          const byN = REAGENTS_51.find(function (r) { return r.name.toLowerCase().indexOf(nNorm) !== -1; });
-          if (byN) return byN;
-        }
-        return {
-          id: item.id || "custom_" + Date.now(),
-          name: item.name || "Teraziden Gelen Madde",
-          formula: item.formula || "X",
-          mm: Number(item.mm) || 100.0,
-          f: Number(item.f) || 1.0,
-          dH: 0, sol20: 100.0, kDiss: 0.22,
-          color: item.color || "#e0f2fe", solidColor: item.color || "#f8fafc",
-          phase: (item.phase === "sivi" || item.phase === "sıvı") ? "sıvı" : "katı",
-          cat: "tuz", colored: false, acidType: "neutral", eq: 1, strongAcid: false
-        };
+        if (fNorm) { const b = REAGENTS_51.find(function (r) { return r.formula.toLowerCase() === fNorm; }); if (b) return b; }
+        return REAGENTS_51[0];
       }
 
       function renderIncomingFromBalance(force) {
-        const card = el("incomingFromBalanceCard");
-        const list = el("incomingButtonsList");
-        let rawText = "";
-        try { rawText = window.localStorage.getItem(WEIGHED_QUEUE_KEY) || ""; } catch (err) { rawText = ""; }
+        const card = el("incomingFromBalanceCard"), list = el("incomingButtonsList");
+        let rawText = ""; try { rawText = window.localStorage.getItem(WEIGHED_QUEUE_KEY) || ""; } catch (e) {}
         if (!force && rawText === lastIncomingSig) return;
         lastIncomingSig = rawText;
-
-        let raw = null;
-        try { raw = rawText ? JSON.parse(rawText) : null; } catch (err) { raw = null; }
-        if (!raw || typeof raw !== "object") {
-          incomingQueuePayload = null; card.classList.remove("show"); list.innerHTML = ""; return;
-        }
-
+        let raw = null; try { raw = rawText ? JSON.parse(rawText) : null; } catch (e) {}
+        if (!raw || typeof raw !== "object") { incomingQueuePayload = null; card.classList.remove("show"); list.innerHTML = ""; return; }
         incomingQueuePayload = raw;
-        const entries = [];
-        if (Array.isArray(raw.items) && raw.items.length > 0) {
-          raw.items.forEach(function (it, idx) {
-            const g = Number(it.grams != null ? it.grams : (raw.mass_g || raw.netWeightG || 0));
-            if (Number.isFinite(g) && g > 0) entries.push({ item: it, idx: idx, grams: g });
-          });
-        } else if (raw.reagent) {
-          const g = Number(raw.mass_g != null ? raw.mass_g : (raw.netWeightG || 0));
-          if (Number.isFinite(g) && g > 0) entries.push({ item: raw.reagent, idx: 0, grams: g });
-        } else if (raw.substance || raw.formula) {
-          const g = Number(raw.mass_g != null ? raw.mass_g : (raw.netWeightG || 0));
-          if (Number.isFinite(g) && g > 0) {
-            entries.push({
-              item: { name: raw.substance || raw.name || "Tartılan Madde", formula: raw.formula || "", f: raw.f || 1.0, mm: raw.molar_mass || raw.mm || 100, phase: raw.phase || "katı" },
-              idx: 0, grams: g
-            });
-          }
-        }
-
-        if (!entries.length) { card.classList.remove("show"); list.innerHTML = ""; return; }
+        const entries = Array.isArray(raw.items) && raw.items.length ? raw.items.map(function (it, idx) { return { item: it, idx: idx, grams: Number(it.grams || raw.mass_g || 0) }; }) : (raw.reagent ? [{ item: raw.reagent, idx: 0, grams: Number(raw.mass_g || raw.netWeightG || 0) }] : []);
+        const valid = entries.filter(function (e) { return Number.isFinite(e.grams) && e.grams > 0; });
+        if (!valid.length) { card.classList.remove("show"); list.innerHTML = ""; return; }
         card.classList.add("show");
-        list.innerHTML = entries.map(function (entry) {
-          const it = entry.item;
-          const isLiq = (it.phase === "sivi" || it.phase === "sıvı");
-          return (
-            '<button type="button" class="incoming-btn" data-inc-idx="' + entry.idx + '">' +
-              '<span>' + (isLiq ? "💧 Sıvı" : "🧂 Katı") + " • " + entry.grams.toFixed(4) + " g" + (it.formula ? " " + it.formula : "") + (it.name ? " (" + it.name + ")" : "") +
-              '<small>Teraziden hazır geldi • f=' + Number(it.f || 1.0).toFixed(4) + ' • Kaba eklemek için tıkla</small></span>' +
-              '<span class="incoming-badge">+ Kaba Ekle</span>' +
-            '</button>'
-          );
+        list.innerHTML = valid.map(function (e) {
+          const it = e.item, isLiq = (it.phase === "sivi" || it.phase === "sıvı");
+          return '<button type="button" class="incoming-btn" data-inc-idx="' + e.idx + '"><span>' + (isLiq ? "💧 Sıvı" : "🧂 Katı") + " • " + e.grams.toFixed(4) + " g " + (it.formula || "") + ' (' + (it.name || "") + ')<small>Teraziden geldi • f=' + Number(it.f || 1).toFixed(4) + '</small></span><span class="incoming-badge">+ Kaba Ekle</span></button>';
         }).join("");
       }
 
       function addIncomingItemToVessel(idx) {
         if (!incomingQueuePayload) return;
-        let targetItem = null, grams = 0;
-        if (Array.isArray(incomingQueuePayload.items) && incomingQueuePayload.items[idx]) {
-          targetItem = incomingQueuePayload.items[idx];
-          grams = Number(targetItem.grams || 0);
-        } else if (incomingQueuePayload.reagent) {
-          targetItem = incomingQueuePayload.reagent;
-          grams = Number(incomingQueuePayload.mass_g || incomingQueuePayload.netWeightG || 0);
-        } else {
-          targetItem = { name: incomingQueuePayload.substance || incomingQueuePayload.name || "Tartılan Madde", formula: incomingQueuePayload.formula || "", f: incomingQueuePayload.f || 1.0, mm: incomingQueuePayload.molar_mass || incomingQueuePayload.mm || 100, phase: incomingQueuePayload.phase || "katı" };
-          grams = Number(incomingQueuePayload.mass_g || incomingQueuePayload.netWeightG || 0);
-        }
-        if (!targetItem || !Number.isFinite(grams) || grams <= 0) { showGlpWarn("Teraziden gelen kütle geçersiz."); return; }
-
-        const base = matchReagent(targetItem);
-        const sv = getSolvent();
-        const isLiq = (targetItem.phase === "sivi" || targetItem.phase === "sıvı" || base.phase === "sıvı");
-
-        state.solutes.push(Object.assign({}, base, {
-          grams: grams, dissolvedGrams: isLiq ? grams : 0,
-          f: Number(targetItem.f) || base.f, mm: Number(targetItem.mm) || base.mm,
-          isConcAcid: Boolean(base.strongAcid && isLiq)
-        }));
-
-        if (isLiq) {
-          const addedMl = grams / sv.density;
-          state.stockLiquidMl += addedMl;
-          startLiquidPourAnimation(addedMl, true, base.color);
-          checkOverfill();
-        } else {
-          startSolidPourAnimation(base.solidColor || base.color);
-        }
-
+        const src = Array.isArray(incomingQueuePayload.items) && incomingQueuePayload.items[idx] ? incomingQueuePayload.items[idx] : incomingQueuePayload.reagent;
+        const grams = Number(src && src.grams != null ? src.grams : (incomingQueuePayload.mass_g || 0));
+        if (!src || !Number.isFinite(grams) || grams <= 0) return;
+        const base = matchReagent(src), sv = getSolvent(), isLiq = (src.phase === "sivi" || src.phase === "sıvı" || base.phase === "sıvı");
+        state.solutes.push(Object.assign({}, base, { grams: grams, dissolvedGrams: isLiq ? grams : 0, f: Number(src.f) || base.f, mm: Number(src.mm) || base.mm, isConcAcid: Boolean(base.strongAcid && isLiq) }));
+        if (isLiq) { state.stockLiquidMl += grams / sv.density; startLiquidPourAnimation(grams / sv.density, true, base.color); checkOverfill(); }
+        else startSolidPourAnimation(base.solidColor || base.color);
         state.homogeneity = Math.min(state.homogeneity, 45);
-        log("Teraziden kaba aktarıldı: " + grams.toFixed(4) + " g " + base.formula + " (" + (isLiq ? "sıvı" : "katı") + ")");
-
-        if (Array.isArray(incomingQueuePayload.items) && incomingQueuePayload.items.length > 1) {
-          incomingQueuePayload.items.splice(idx, 1);
-          safeSet(WEIGHED_QUEUE_KEY, incomingQueuePayload);
-        } else {
-          try { window.localStorage.removeItem(WEIGHED_QUEUE_KEY); } catch (err) {}
-          incomingQueuePayload = null;
-        }
-        renderIncomingFromBalance(true);
-        scheduleSave();
+        log("Teraziden eklendi: " + grams.toFixed(4) + " g " + base.formula);
+        if (Array.isArray(incomingQueuePayload.items) && incomingQueuePayload.items.length > 1) { incomingQueuePayload.items.splice(idx, 1); safeSet(WEIGHED_QUEUE_KEY, incomingQueuePayload); }
+        else { try { window.localStorage.removeItem(WEIGHED_QUEUE_KEY); } catch (e) {} incomingQueuePayload = null; }
+        renderIncomingFromBalance(true); scheduleSave();
       }
 
       function log(msg) {
-        const box = el("logBox");
-        if (!box) return;
-        const line = document.createElement("div");
-        line.textContent = "[" + new Date().toLocaleTimeString("tr-TR") + " | " + state.speed + "x] " + msg;
-        box.insertBefore(line, box.firstChild);
-        if (box.children.length > 60) box.removeChild(box.lastChild);
+        const box = el("logBox"); if (!box) return;
+        const line = document.createElement("div"); line.textContent = "[" + new Date().toLocaleTimeString("tr-TR") + " | " + state.speed + "x] " + msg;
+        box.insertBefore(line, box.firstChild); if (box.children.length > 60) box.removeChild(box.lastChild);
       }
-
-      function showGlpError(msg) {
-        const b = el("glpErrorBanner"); b.textContent = "🚨 " + msg; b.classList.add("show"); log("GLP ALARM: " + msg);
-      }
+      function showGlpError(msg) { const b = el("glpErrorBanner"); b.textContent = "🚨 " + msg; b.classList.add("show"); log("GLP ALARM: " + msg); }
       function clearGlpError() { el("glpErrorBanner").classList.remove("show"); }
-      function showGlpWarn(msg) {
-        const b = el("glpWarnBanner"); b.textContent = "⚠ " + msg; b.classList.add("show");
-      }
+      function showGlpWarn(msg) { const b = el("glpWarnBanner"); b.textContent = "⚠ " + msg; b.classList.add("show"); }
       function clearGlpWarn() { el("glpWarnBanner").classList.remove("show"); }
 
       function populateVolumeSelect() {
-        const sel = el("volumeSelect");
-        const ids = state.vesselType === "flask" ? FLASK_IDS : BEAKER_IDS;
-        sel.innerHTML = ids.map(function (id) {
-          const v = VESSELS[id];
-          return '<option value="' + v.id + '">' + (v.type === "flask" ? v.capMl + " mL (±" + v.tolMl + " mL • Sınıf A)" : v.capMl + " mL (Borosilikat)") + "</option>";
-        }).join("");
+        const sel = el("volumeSelect"), ids = state.vesselType === "flask" ? FLASK_IDS : BEAKER_IDS;
+        sel.innerHTML = ids.map(function (id) { const v = VESSELS[id]; return '<option value="' + v.id + '">' + (v.type === "flask" ? v.capMl + " mL (±" + v.tolMl + " mL • Sınıf A)" : v.capMl + " mL (Borosilikat)") + "</option>"; }).join("");
         if (ids.indexOf(state.vesselId) === -1) state.vesselId = state.vesselType === "flask" ? "flask_250" : "beaker_250";
         sel.value = state.vesselId;
         el("btnTypeFlask").classList.toggle("active", state.vesselType === "flask");
@@ -944,33 +812,21 @@
         if (volMl <= 0) return 322;
         const pct = volMl / vessel.capMl;
         if (vessel.type === "beaker") return Math.max(134, 322 - Math.min(1.05, pct) * 172);
-        if (pct <= 0.88) return 322 - Math.pow(pct / 0.88, 0.82) * 144;
-        return Math.max(76, 178 - ((pct - 0.88) / 0.12) * 60);
+        return pct <= 0.88 ? 322 - Math.pow(pct / 0.88, 0.82) * 144 : Math.max(76, 178 - ((pct - 0.88) / 0.12) * 60);
       }
-
       function startSolidPourAnimation(color) {
-        solidPourAnim.active = true; solidPourAnim.frames = 34; solidPourAnim.color = color || "#f8fafc";
-        solidPourAnim.grains = Array.from({ length: 14 }, function (_, i) {
-          return { x: 297 + Math.random() * 6, y: 74 + Math.random() * 22, vy: 4.4 + Math.random() * 3.0, r: 1.5 + Math.random() * 1.2, delay: i * 1.3 };
-        });
+        solidPourAnim = { active:true, frames:30, color:color || "#f8fafc", grains:Array.from({length:12}, function (_, i) { return { x:297 + Math.random() * 6, y:74 + Math.random() * 20, vy:4.6 + Math.random() * 2.5, r:1.6, delay:i * 1.4 }; }) };
       }
-
       function startLiquidPourAnimation(ml, isPipette, color) {
-        liquidPourAnim.active = true; liquidPourAnim.frames = ml <= 1.5 ? 24 : 32;
-        liquidPourAnim.isDroplet = ml <= 1.5; liquidPourAnim.isPipette = isPipette; liquidPourAnim.color = color || getSolvent().color;
-        liquidPourAnim.drops = Array.from({ length: ml <= 1.5 ? 4 : 1 }, function (_, i) { return { y: 74, vy: 5.5, delay: i * 6 }; });
+        liquidPourAnim = { active:true, frames:ml <= 1.5 ? 22 : 30, isDroplet:ml <= 1.5, isPipette:isPipette, color:color || getSolvent().color, drops:Array.from({length:ml <= 1.5 ? 4 : 1}, function (_, i) { return { y:74, vy:5.5, delay:i * 6 }; }) };
       }
-
-      function spawnRipple(maxR) { if (ripples.length < 6) ripples.push({ r: 3, maxR: maxR || 22, opacity: 0.85 }); }
+      function spawnRipple(maxR) { if (ripples.length < 5) ripples.push({ r:3, maxR:maxR || 20, opacity:0.8 }); }
 
       function setMode(mode) {
         state.mode = mode;
-        document.querySelectorAll("#modeTabsRow .mode-tab").forEach(function (btn) { btn.classList.toggle("active", btn.getAttribute("data-mode") === mode); });
-        el("pane-solid").classList.toggle("active", mode === "solid");
-        el("pane-dilute").classList.toggle("active", mode === "dilute");
-        scheduleSave();
+        document.querySelectorAll("#modeTabsRow .mode-tab").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-mode") === mode); });
+        el("pane-solid").classList.toggle("active", mode === "solid"); el("pane-dilute").classList.toggle("active", mode === "dilute"); scheduleSave();
       }
-
       function updatePickerTriggers() {
         const sol = getReagentById(state.selectedSolidId);
         el("solidSwatch").style.background = sol.solidColor || sol.color;
@@ -979,19 +835,14 @@
         const stk = getReagentById(state.selectedStockId);
         el("stockSwatch").style.background = stk.color;
         el("stockPickerName").textContent = stk.name + " (" + stk.formula + ")";
-        el("stockPickerMeta").textContent = "M₁=" + (stk.stockMolarity ? stk.stockMolarity.toFixed(2) + " M (" + (stk.stockPercent || "") + ")" : "Stok") + " • f=" + stk.f.toFixed(4);
+        el("stockPickerMeta").textContent = "M₁=" + (stk.stockMolarity ? stk.stockMolarity.toFixed(2) + " M" : "Stok") + " • f=" + stk.f.toFixed(4);
       }
-
       function updateDilutionCalc() {
-        const m1 = parseFloat(el("dilM1Input").value), m2 = parseFloat(el("dilM2Input").value), v2 = parseFloat(el("dilV2Input").value);
-        const box = el("dilCalcBox");
-        if (!Number.isFinite(m1) || !Number.isFinite(m2) || !Number.isFinite(v2) || m1 <= 0 || m2 <= 0 || v2 <= 0) {
-          box.className = "banner banner-warn show"; box.textContent = "Geçerli pozitif M₁, M₂ ve V₂ değerleri girin."; return null;
-        }
+        const m1 = parseFloat(el("dilM1Input").value), m2 = parseFloat(el("dilM2Input").value), v2 = parseFloat(el("dilV2Input").value), box = el("dilCalcBox");
+        if (!Number.isFinite(m1) || !Number.isFinite(m2) || !Number.isFinite(v2) || m1 <= 0 || m2 <= 0 || v2 <= 0) { box.className = "banner banner-warn show"; box.textContent = "Geçerli pozitif değerler girin."; return null; }
         const v1 = (m2 * v2) / m1;
-        if (v1 > v2) { box.className = "banner banner-err show"; box.textContent = "Hedef derişim M₂, stok M₁ değerinden büyük olamaz!"; return null; }
-        box.className = "banner banner-ok show";
-        box.textContent = "Hesaplanan V₁ = " + v1.toFixed(3) + " mL stok + " + (v2 - v1).toFixed(2) + " mL " + getSolvent().formula;
+        if (v1 > v2) { box.className = "banner banner-err show"; box.textContent = "M₂ stok M₁ değerinden büyük olamaz!"; return null; }
+        box.className = "banner banner-ok show"; box.textContent = "Hesaplanan V₁ = " + v1.toFixed(3) + " mL stok + " + (v2 - v1).toFixed(2) + " mL " + getSolvent().formula;
         return v1;
       }
 
@@ -999,18 +850,14 @@
         modalMode = forMode; modalCategory = "ALL";
         el("pickerTitle").textContent = forMode === "stock" ? "Stok Çözelti Kataloğu" : "Reaktif Kataloğu (51 Madde)";
         document.querySelectorAll("#pickerChipBar .chip-btn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-cat") === "ALL"); });
-        el("pickerSearchInput").value = ""; el("reagentPickerModal").classList.add("open");
-        renderPickerCards(); el("pickerSearchInput").focus();
+        el("pickerSearchInput").value = ""; el("reagentPickerModal").classList.add("open"); renderPickerCards(); el("pickerSearchInput").focus();
       }
       function closePickerModal() { el("reagentPickerModal").classList.remove("open"); }
-
       function renderPickerCards() {
-        const grid = el("pickerCardGrid");
         const q = (el("pickerSearchInput").value || "").trim().toLowerCase();
         const filtered = REAGENTS_51.filter(function (r) {
           if (modalMode === "stock" && !r.stockMolarity) return false;
-          const matchQ = !q || r.name.toLowerCase().indexOf(q) !== -1 || r.formula.toLowerCase().indexOf(q) !== -1;
-          if (!matchQ) return false;
+          if (q && r.name.toLowerCase().indexOf(q) === -1 && r.formula.toLowerCase().indexOf(q) === -1) return false;
           if (modalCategory === "ALL") return true;
           if (modalCategory === "asit_baz") return r.cat === "asit" || r.cat === "baz";
           if (modalCategory === "tuz_renkli") return r.cat === "tuz" || r.colored;
@@ -1018,556 +865,361 @@
           if (modalCategory === "endo") return r.dH > 5;
           return true;
         });
-        if (!filtered.length) { grid.innerHTML = '<div style="grid-column:1/-1; padding:18px; text-align:center; color:#526880; font-size:12px;">Eşleşen reaktif bulunamadı.</div>'; return; }
         const activeId = modalMode === "stock" ? state.selectedStockId : state.selectedSolidId;
-        grid.innerHTML = filtered.map(function (r) {
-          const isSel = r.id === activeId;
-          const thermTag = r.dH < -5 ? '<span class="tag tag-exo">Ekzotermik (' + r.dH + ')</span>' : (r.dH > 5 ? '<span class="tag tag-endo">Endotermik (+' + r.dH + ')</span>' : '<span class="tag tag-norm">Nötr</span>');
-          const extraTag = r.colored ? '<span class="tag tag-col">Renkli</span>' : (r.f === 1.0 ? '<span class="tag tag-norm">Primer</span>' : "");
-          return (
-            '<button type="button" class="reagent-card' + (isSel ? " selected" : "") + '" data-reagent-id="' + r.id + '">' +
-              '<div class="rc-top"><span style="display:flex; align-items:center; gap:6px; min-width:0;"><span class="swatch" style="background:' + (r.solidColor || r.color) + ';"></span><strong style="font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + r.name + '</strong></span><span style="font-size:10.5px; font-weight:800; color:#0f766e;">' + r.formula + '</span></div>' +
-              '<div class="rc-meta">MA: ' + r.mm + " • f=" + r.f.toFixed(4) + " • " + (r.phase === "sıvı" ? "Sıvı" : "Katı") + "</div>" +
-              "<div>" + thermTag + extraTag + "</div>" +
-            "</button>"
-          );
-        }).join("");
-      }
-
-      function selectPickerReagent(id) {
-        const r = getReagentById(id);
-        if (modalMode === "stock") {
-          state.selectedStockId = r.id;
-          if (r.stockMolarity) el("dilM1Input").value = r.stockMolarity.toFixed(2);
-          updateDilutionCalc();
-        } else {
-          state.selectedSolidId = r.id;
-        }
-        updatePickerTriggers(); closePickerModal(); scheduleSave();
-        log("Reaktif seçildi: " + r.name + " (" + r.formula + ", f=" + r.f.toFixed(4) + ")");
+        el("pickerCardGrid").innerHTML = filtered.length ? filtered.map(function (r) {
+          const therm = r.dH < -5 ? '<span class="tag tag-exo">Ekzo (' + r.dH + ')</span>' : (r.dH > 5 ? '<span class="tag tag-endo">Endo (+' + r.dH + ')</span>' : '<span class="tag tag-norm">Nötr</span>');
+          return '<button type="button" class="reagent-card' + (r.id === activeId ? " selected" : "") + '" data-reagent-id="' + r.id + '"><div class="rc-top"><span style="display:flex;align-items:center;gap:6px;min-width:0;"><span class="swatch" style="background:' + (r.solidColor || r.color) + ';"></span><strong style="font-size:12px;">' + r.name + '</strong></span><span style="font-size:10.5px;font-weight:800;color:#0f766e;">' + r.formula + '</span></div><div class="rc-meta">MA: ' + r.mm + " • f=" + r.f.toFixed(4) + "</div><div>" + therm + "</div></button>";
+        }).join("") : '<div style="grid-column:1/-1;padding:18px;text-align:center;color:#526880;">Eşleşen reaktif yok.</div>';
       }
 
       function addManualSolid() {
-        const r = getReagentById(state.selectedSolidId);
-        const g = parseFloat(el("solidMassInput").value);
-        if (!Number.isFinite(g) || g <= 0) { showGlpWarn("Geçerli pozitif bir kütle (g) girin."); return; }
+        const r = getReagentById(state.selectedSolidId), g = parseFloat(el("solidMassInput").value);
+        if (!Number.isFinite(g) || g <= 0) { showGlpWarn("Geçerli pozitif bir kütle girin."); return; }
         state.solutes.push(Object.assign({}, r, { grams: g, dissolvedGrams: 0, isConcAcid: false }));
         state.homogeneity = Math.min(state.homogeneity, 45);
         startSolidPourAnimation(r.solidColor || r.color);
-        log("Huniyle eklendi: " + g + " g " + r.formula + " (f=" + r.f.toFixed(4) + ")");
+        log("Huniyle eklendi: " + g.toFixed(4) + " g " + r.formula + " (ΔV ≈ +" + ((g / (r.solidD || 2)) * 0.65).toFixed(2) + " mL)");
         scheduleSave();
       }
-
       function pipetteStock() {
-        const v1 = updateDilutionCalc();
-        if (v1 === null) return;
-        const r = getReagentById(state.selectedStockId);
-        const sv = getSolvent();
-        const m1 = parseFloat(el("dilM1Input").value) || r.stockMolarity || 1.0;
-        const vessel = getVessel();
-        if (r.strongAcid && state.waterMl < vessel.capMl * 0.15) {
-          splashFrames = 28; state.tempC = Math.min(sv.bp - 2, state.tempC + 28);
-          showGlpError("K01 GÜVENLİK ALARMI: KURU KABA DERİŞİK ASİT! Önce kaba en az %15 çözücü koyun.");
-        }
-        const moles = m1 * (v1 / 1000);
-        state.stockLiquidMl += v1;
-        const dT = (-moles * r.dH) / ((Math.max(getTotalVolumeMl(), 25) / 1000) * (sv.isAqueous ? 4.184 : 2.4));
-        state.tempC = Math.max(1.0, Math.min(sv.bp - 1, state.tempC + dT));
-        state.solutes.push(Object.assign({}, r, { grams: moles * r.mm, dissolvedGrams: moles * r.mm, isConcAcid: r.strongAcid }));
+        const v1 = updateDilutionCalc(); if (v1 === null) return;
+        const r = getReagentById(state.selectedStockId), sv = getSolvent(), m1 = parseFloat(el("dilM1Input").value) || r.stockMolarity || 1.0, vessel = getVessel();
+        if (r.strongAcid && state.waterMl < vessel.capMl * 0.15) { splashFrames = 26; state.tempC = Math.min(sv.bp - 2, state.tempC + 26); showGlpError("K01 GÜVENLİK ALARMI: KURU KABA DERİŞİK ASİT!"); }
+        if (r.immiscibleWithWater && sv.isAqueous) showGlpWarn("FAZ AYRIMI: " + r.name + " su ile karışmaz; iki ayrı faz oluşacaktır!");
+        const moles = m1 * (v1 / 1000); state.stockLiquidMl += v1;
+        state.tempC = Math.max(1.0, Math.min(sv.bp - 1, state.tempC + (-moles * r.dH) / ((Math.max(getTotalVolumeMl(), 25) / 1000) * (sv.isAqueous ? 4.184 : 2.4))));
+        state.solutes.push(Object.assign({}, r, { grams: moles * r.mm, dissolvedGrams: moles * r.mm, isConcAcid: Boolean(r.strongAcid) }));
         state.homogeneity = Math.min(state.homogeneity, 48);
-        startLiquidPourAnimation(v1, true, r.color);
-        checkOverfill();
-        log("Stoktan pipetlendi: " + v1.toFixed(3) + " mL " + r.formula + " (" + m1.toFixed(2) + " M).");
-        scheduleSave();
+        startLiquidPourAnimation(v1, true, r.color); checkOverfill();
+        log("Stoktan pipetlendi: " + v1.toFixed(3) + " mL " + r.formula); scheduleSave();
       }
-
       function addSolvent(ml) {
-        const vessel = getVessel();
-        const sv = getSolvent();
-        const hasConcAcid = state.solutes.some(function (s) { return s.isConcAcid; });
-        if (hasConcAcid && sv.isAqueous && state.waterMl < vessel.capMl * 0.15) {
-          splashFrames = 28; state.tempC = Math.min(96, state.tempC + 30);
-          showGlpError("K01 GÜVENLİK ALARMI: ASİT ÜZERİNE SU DÖKÜLMEZ! Şiddetli ekzotermik sıçrama oluştu!");
-        }
-        if (sv.flammable && state.tempC > sv.bp - 15) {
-          showGlpWarn("ALEVLENİR ÇÖZÜCÜ UYARISI: " + sv.name + " kaynama noktasına (" + sv.bp + " °C) yaklaştı!");
-        }
+        const vessel = getVessel(), sv = getSolvent();
+        if (state.solutes.some(function (s) { return s.isConcAcid; }) && sv.isAqueous && state.waterMl < vessel.capMl * 0.15) { splashFrames = 26; state.tempC = Math.min(96, state.tempC + 28); showGlpError("K01 GÜVENLİK ALARMI: ASİT ÜZERİNE SU DÖKÜLMEZ!"); }
         state.waterMl += ml;
-        const totalV = getTotalVolumeMl();
-        if (totalV > 0) state.tempC = ((totalV - ml) * state.tempC + ml * AMBIENT_C) / totalV;
+        const tot = getTotalVolumeMl(); if (tot > 0) state.tempC = ((tot - ml) * state.tempC + ml * AMBIENT_C) / tot;
         state.homogeneity = Math.max(25, state.homogeneity - 10);
-        startLiquidPourAnimation(ml, false, sv.color);
-        checkOverfill();
-        log("+" + ml + " mL " + sv.name + " eklendi (Toplam: " + totalV.toFixed(2) + " mL).");
-        scheduleSave();
+        startLiquidPourAnimation(ml, false, sv.color); checkOverfill();
+        log("+" + ml + " mL " + sv.name + " eklendi."); scheduleSave();
       }
-
       function fillToMark() {
         const vessel = getVessel(), sv = getSolvent(), curV = getTotalVolumeMl();
         if (curV >= vessel.capMl) { checkOverfill(); return; }
-        const needed = vessel.capMl - curV;
-        state.waterMl += needed;
-        state.homogeneity = Math.min(state.homogeneity, 55);
+        const needed = vessel.capMl - curV; state.waterMl += needed;
         startLiquidPourAnimation(needed, false, sv.color);
-        if (vessel.type === "flask" && (state.tempC > 25.0 || state.tempC < 15.0)) {
-          showGlpWarn("20°C TERMAL KALİBRASYON UYARISI: Çözelti " + state.tempC.toFixed(2) + " °C iken çizgiye tamamlandı!");
-        } else if (!sv.hazard) { clearGlpWarn(); }
-        checkOverfill();
-        log("Kalibrasyon çizgisine tamamlandı: " + vessel.capMl + " mL (" + sv.formula + ", T=" + state.tempC.toFixed(2) + " °C).");
-        scheduleSave();
+        if (vessel.type === "flask" && (state.tempC > 25.0 || state.tempC < 15.0)) showGlpWarn("20°C TERMAL KALİBRASYON UYARISI: T=" + state.tempC.toFixed(2) + " °C iken çizgiye tamamlandı!");
+        checkOverfill(); log("Çizgiye tamamlandı: " + vessel.capMl + " mL (" + sv.formula + ")"); scheduleSave();
       }
-
       function checkOverfill() {
-        const vessel = getVessel(), totalV = getTotalVolumeMl();
-        if (vessel.type === "flask" && totalV > vessel.capMl + vessel.tolMl) {
-          state.overfilled = true;
-          showGlpError("MENİSKÜS AŞILDI! (" + totalV.toFixed(3) + " mL > " + vessel.capMl + " ±" + vessel.tolMl + " mL).");
-        } else {
-          state.overfilled = false;
-        }
+        const v = getVessel(), tot = getTotalVolumeMl();
+        if (v.type === "flask" && tot > v.capMl + v.tolMl) { state.overfilled = true; showGlpError("MENİSKÜS AŞILDI! (" + tot.toFixed(2) + " mL > " + v.capMl + " mL)"); }
+        else state.overfilled = false;
       }
-
       function invertAndShake() {
-        const vessel = getVessel();
-        if (vessel.type === "flask" && !state.stopperClosed) { showGlpWarn("Balon jojeyi ters-düz etmeden önce Cam Tıpayı kapatın!"); return; }
-        state.shakeCount = Math.min(3, state.shakeCount + 1);
-        state.homogeneity = Math.min(100, state.homogeneity + 35);
+        if (getVessel().type === "flask" && !state.stopperClosed) { showGlpWarn("Önce Cam Tıpayı kapatın!"); return; }
+        state.shakeCount = Math.min(3, state.shakeCount + 1); state.homogeneity = Math.min(100, state.homogeneity + 35);
         const root = el("vesselRoot"); root.classList.remove("tilting"); void root.offsetWidth; root.classList.add("tilting");
         el("btnInvertShake").textContent = "🔄 Ters-Düz Et / Çalkala (" + state.shakeCount + "/3)";
-        log("Kap ters-düz edilerek çalkalandı (" + state.shakeCount + "/3). Homojenlik: %" + Math.round(state.homogeneity));
         scheduleSave();
       }
 
       function computeMetrics() {
-        const sv = getSolvent();
-        const totalV = getTotalVolumeMl();
-        const volL = totalV / 1000;
-        let totalGrams = 0, totalDissolved = 0, nominalMoles = 0, realMoles = 0;
-        let hPlus = 0, ohMinus = 0, weakAcidM = 0, weakAcidPKa = 4.76, weakBaseM = 0, weakBasePKb = 4.75;
-
+        const sv = getSolvent(), totalV = getTotalVolumeMl(), volL = totalV / 1000;
+        let totalGrams = 0, totalDissolved = 0, nominalMoles = 0, realMoles = 0, hPlus = 0, ohMinus = 0;
         state.solutes.forEach(function (s) {
-          totalGrams += s.grams;
-          totalDissolved += s.dissolvedGrams;
-          const nNom = s.dissolvedGrams / s.mm;
-          const nReal = nNom * s.f;
+          totalGrams += s.grams; totalDissolved += s.dissolvedGrams;
+          const nNom = s.dissolvedGrams / s.mm, nReal = nNom * s.f;
           nominalMoles += nNom; realMoles += nReal;
           if (volL > 0 && sv.isAqueous) {
-            const c = nReal / volL;
-            if (s.acidType === "strong_acid") hPlus += c * (s.eq || 1);
-            else if (s.acidType === "strong_base") ohMinus += c * (s.eq || 1);
-            else if (s.acidType === "weak_acid") { weakAcidM += c; weakAcidPKa = s.pKa || 4.76; }
-            else if (s.acidType === "weak_base") { weakBaseM += c; weakBasePKb = s.pKb || 4.75; }
+            if (s.acidType === "strong_acid") hPlus += (nReal / volL) * (s.eq || 1);
+            else if (s.acidType === "strong_base") ohMinus += (nReal / volL) * (s.eq || 1);
           }
         });
-
-        const nominalM = volL > 0 ? nominalMoles / volL : 0;
         const realM = volL > 0 ? realMoles / volL : 0;
-        const m20 = realM * (1 + sv.alpha * (state.tempC - 20.0));
-        const dissolvePct = totalGrams > 0 ? (totalDissolved / totalGrams) * 100 : 100;
-        const undissolvedG = Math.max(0, totalGrams - totalDissolved);
-
         let pH = null;
         if (sv.isAqueous) {
-          pH = 7.00;
-          if (volL > 0) {
-            if (hPlus > ohMinus + 1e-7) pH = -Math.log10(Math.max(1e-7, hPlus - ohMinus));
-            else if (ohMinus > hPlus + 1e-7) pH = 14 + Math.log10(Math.max(1e-7, ohMinus - hPlus));
-            else if (weakAcidM > 1e-6) pH = -Math.log10(Math.max(1e-7, Math.sqrt(Math.pow(10, -weakAcidPKa) * weakAcidM)));
-            else if (weakBaseM > 1e-6) pH = 14 + Math.log10(Math.max(1e-7, Math.sqrt(Math.pow(10, -weakBasePKb) * weakBaseM)));
-          }
+          pH = 7.0;
+          if (hPlus > ohMinus + 1e-7) pH = -Math.log10(Math.max(1e-7, hPlus - ohMinus));
+          else if (ohMinus > hPlus + 1e-7) pH = 14 + Math.log10(Math.max(1e-7, ohMinus - hPlus));
           pH = Math.max(0, Math.min(14, pH));
         }
-
-        return { totalV, totalGrams, nominalM, realM, m20, dissolvePct, undissolvedG, pH };
+        return {
+          totalV: totalV, deltaV: getSolidDisplacementMl(), totalGrams: totalGrams,
+          nominalM: volL > 0 ? nominalMoles / volL : 0, realM: realM,
+          m20: realM * (1 + sv.alpha * (state.tempC - 20.0)),
+          dissolvePct: totalGrams > 0 ? (totalDissolved / totalGrams) * 100 : 100,
+          undissolvedG: Math.max(0, totalGrams - totalDissolved), pH: pH
+        };
       }
 
-      function exportSolution(target) {
+      // MULTI-SOLUTION QUEUE EXPORT TO BENCH (array format)
+      function exportToBench() {
         const m = computeMetrics(), sv = getSolvent();
         if (m.totalV <= 0) { showGlpWarn("Aktarılacak çözelti hacmi 0 mL!"); return; }
         const primary = state.solutes[0] || getReagentById(state.selectedSolidId);
         const label = el("exportLabelInput").value.trim() || (m.m20.toFixed(4) + " M " + primary.formula + " (" + sv.formula + ")");
         const payload = {
           id: (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID() : String(Date.now()),
-          source: "hazirlama_v4", target: target, destination: target,
-          timestamp: new Date().toISOString(), created_at: Date.now(),
-          name: label, label: label,
-          reagent: primary.name + " (" + primary.formula + ")",
-          solvent: { id: sv.id, name: sv.name, formula: sv.formula, density: sv.density, isAqueous: sv.isAqueous },
+          source: "101lab_hazirlama", target: "bench", timestamp: new Date().toISOString(),
+          name: label, label: label, reagent: primary.name + " (" + primary.formula + ")",
+          reagentId: primary.id,
+          solvent: { id: sv.id, name: sv.name, formula: sv.formula, density: sv.density, isAqueous: sv.isAqueous, polar: sv.polar },
           netMassG: Number(m.totalGrams.toFixed(4)), factorF: primary.f,
           nominalM: Number(m.nominalM.toFixed(5)), realM: Number(m.realM.toFixed(5)),
           molarity_M: Number(m.realM.toFixed(5)), corrected20M: Number(m.m20.toFixed(5)),
           volumeMl: Number(m.totalV.toFixed(2)), volume_mL: Number(m.totalV.toFixed(2)),
-          tempC: Number(state.tempC.toFixed(2)),
-          pH: m.pH === null ? null : Number(m.pH.toFixed(2)),
-          homogeneityPct: Math.round(state.homogeneity),
-          vessel: getVessel().name, solutes: state.solutes
+          tempC: Number(state.tempC.toFixed(2)), pH: m.pH === null ? null : Number(m.pH.toFixed(2)),
+          solutes: state.solutes
         };
-        safeSet(BRIDGE_KEY, payload);
-        safeSet(SOLUTIONS_QUEUE_KEY, payload);
+
+        let existing = safeGet(SOLUTIONS_QUEUE_KEY);
+        let queue = Array.isArray(existing) ? existing : (existing && typeof existing === "object" ? [existing] : []);
+        queue.push(payload);
+        safeSet(SOLUTIONS_QUEUE_KEY, queue);
+
         const eb = el("exportBanner");
-        eb.textContent = "✓ Kaydedildi (" + SOLUTIONS_QUEUE_KEY + ") → " + target.toUpperCase() + " | " + label + " (" + m.totalV.toFixed(1) + " mL, " + sv.formula + ")";
+        eb.textContent = "✓ Bench kuyruğuna eklendi (" + queue.length + " çözelti bekliyor) | " + label;
         eb.classList.add("show");
-        log("Köprüye kaydedildi → " + target.toUpperCase() + ": " + label);
-        if (target === "bench") {
-          try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: "NAVIGATE", target: "bench", queueKey: SOLUTIONS_QUEUE_KEY }, "*"); } catch (err) {}
-        }
+        log("Bench kuyruğuna gönderildi (" + queue.length + "): " + label);
       }
 
       function resetModule() {
-        state = createDefaultState();
-        visualVolMl = 0; ripples = []; suspendedParticles = []; splashFrames = 0;
+        state = createDefaultState(); visualVolMl = 0; ripples = []; suspendedParticles = []; splashFrames = 0;
         Object.keys(cache).forEach(function (k) { cache[k] = k === "lastUiTs" ? 0 : ""; });
         populateVolumeSelect(); updateSolventUI();
-        el("rpmSlider").value = "0"; el("dilV2Input").value = "250";
-        el("btnInvertShake").textContent = "🔄 Ters-Düz Et / Çalkala (0/3)";
-        el("btnToggleProbe").textContent = "🌡 Probu Çözeltiye Daldır";
-        el("probeGroup").setAttribute("transform", "translate(0,0)");
-        el("probeStateLabel").textContent = "PROB STANDDA";
-        el("exportBanner").classList.remove("show");
-        clearGlpError(); clearGlpWarn(); setMode("solid");
-        updatePickerTriggers(); updateDilutionCalc(); renderIncomingFromBalance(true);
-        safeSet(STORAGE_KEY, state);
-        log("Modül 2: Çözelti Hazırlama & Seyreltme v4 sıfırlandı.");
+        el("rpmSlider").value = "0"; el("heaterTempSlider").value = "60"; el("dilV2Input").value = "250";
+        el("btnToggleHeater").textContent = "🔥 Hotplate: Kapalı"; el("btnToggleHeater").className = "btn ghost";
+        el("exportBanner").classList.remove("show"); clearGlpError(); clearGlpWarn();
+        setMode("solid"); updatePickerTriggers(); updateDilutionCalc(); renderIncomingFromBalance(true);
+        safeSet(STORAGE_KEY, state); log("Çözelti Hazırlama sıfırlandı.");
       }
 
-      // Optimized requestAnimationFrame loop (pauses when tab hidden, dirty-checks SVG DOM)
-      let lastTs = performance.now();
-      let rafId = null;
-
+      let lastTs = performance.now(), rafId = null;
       function frameLoop(now) {
         if (document.hidden) { rafId = null; return; }
-        const dtReal = Math.min(0.05, (now - lastTs) / 1000);
-        lastTs = now;
-        const dtSim = dtReal * state.speed;
-        const vessel = getVessel();
-        const sv = getSolvent();
-        const targetVol = getTotalVolumeMl();
+        const dtReal = Math.min(0.05, (now - lastTs) / 1000); lastTs = now;
+        const dtSim = dtReal * state.speed, vessel = getVessel(), sv = getSolvent(), targetVol = getTotalVolumeMl();
 
-        // Subtle evaporation for volatile organic solvents when stopper is open
         if (!state.stopperClosed && state.waterMl > 0.05 && sv.evapRate > 0.0005) {
-          const loss = sv.evapRate * (1 + Math.max(0, state.tempC - 20) * 0.06) * dtSim;
-          state.waterMl = Math.max(0, state.waterMl - loss);
+          state.waterMl = Math.max(0, state.waterMl - sv.evapRate * (1 + Math.max(0, state.tempC - 20) * 0.06) * dtSim);
         }
-
         visualVolMl += (targetVol - visualVolMl) * Math.min(1, dtReal * 8);
-        if (Math.abs(targetVol - visualVolMl) < 0.01) visualVolMl = targetVol;
 
-        const stirFactor = 1 + (state.rpm / 220);
-        const tempFactor = Math.max(0.5, 1 + (state.tempC - 20) * 0.025);
+        // Hotplate / Ice Bath / Ambient thermal control
+        const envT = state.heaterOn ? Math.min(sv.bp - 0.5, state.heaterTargetC) : (state.iceBath ? 2.0 : AMBIENT_C);
+        const kTherm = state.heaterOn ? 0.065 : (state.iceBath ? 0.07 : 0.014);
+        state.tempC += (envT - state.tempC) * kTherm * dtSim;
+        state.probeTempC += ((state.probeIn ? state.tempC : AMBIENT_C) - state.probeTempC) * Math.min(1, dtReal * 3.5);
+
+        const stirFactor = 1 + (state.rpm / 220), tempFactor = Math.max(0.5, 1 + (state.tempC - 20) * 0.028);
         let activeDissolvingColor = null;
-
         if (targetVol > 0) {
           state.solutes.forEach(function (sol) {
             if (sol.phase === "sıvı") { sol.dissolvedGrams = sol.grams; return; }
             const maxDiss = Math.min(sol.grams, getEffectiveSolubility(sol, sv, state.tempC) * (targetVol / 100));
             const rem = maxDiss - sol.dissolvedGrams;
             if (rem > 1e-6) {
-              const step = Math.min(rem, rem * sol.kDiss * stirFactor * tempFactor * dtSim * 0.38);
+              const step = Math.min(rem, rem * sol.kDiss * stirFactor * tempFactor * dtSim * 0.35);
               sol.dissolvedGrams += step;
-              const dT = (-(step / sol.mm) * sol.dH) / ((Math.max(targetVol, 30) / 1000) * (sv.isAqueous ? 4.184 : 2.4));
-              state.tempC = Math.max(1.0, Math.min(sv.bp - 1, state.tempC + dT));
+              state.tempC = Math.max(1.0, Math.min(sv.bp - 0.5, state.tempC + (-(step / sol.mm) * sol.dH) / ((Math.max(targetVol, 30) / 1000) * (sv.isAqueous ? 4.184 : 2.4))));
               activeDissolvingColor = sol.solidColor || sol.color;
             }
           });
         }
+        if (state.rpm > 0 && state.homogeneity < 100) state.homogeneity = Math.min(100, state.homogeneity + (state.rpm / 260) * dtSim * 3.2);
 
-        if (state.rpm > 0 && state.homogeneity < 100) {
-          state.homogeneity = Math.min(100, state.homogeneity + (state.rpm / 260) * dtSim * 3.2);
-        }
-        const envT = state.iceBath ? 2.0 : AMBIENT_C;
-        state.tempC += (envT - state.tempC) * (state.iceBath ? 0.07 : 0.014) * dtSim;
-        state.probeTempC += ((state.probeIn ? state.tempC : AMBIENT_C) - state.probeTempC) * Math.min(1, dtReal * 3.5);
-
-        const m = computeMetrics();
-        const surfY = getLiquidSurfaceY(visualVolMl, vessel);
-
+        const m = computeMetrics(), surfY = getLiquidSurfaceY(visualVolMl, vessel), twoPhase = hasPhaseSeparation();
         let solColor = sv.color;
-        for (let i = state.solutes.length - 1; i >= 0; i--) {
-          if (state.solutes[i].dissolvedGrams > 0.001 && state.solutes[i].colored) { solColor = state.solutes[i].color; break; }
-        }
+        for (let i = state.solutes.length - 1; i >= 0; i--) { if (state.solutes[i].dissolvedGrams > 0.001 && state.solutes[i].colored) { solColor = state.solutes[i].color; break; } }
         const mixFrac = state.homogeneity / 100;
-        el("diffTopStop").setAttribute("stop-color", solColor);
-        el("diffMidStop").setAttribute("stop-color", solColor);
-        el("diffBotStop").setAttribute("stop-color", solColor);
-        el("diffTopStop").setAttribute("stop-opacity", (0.28 + 0.44 * mixFrac).toFixed(2));
-        el("diffMidStop").setAttribute("stop-opacity", (0.50 + 0.28 * mixFrac).toFixed(2));
+        el("diffTopStop").setAttribute("stop-color", solColor); el("diffMidStop").setAttribute("stop-color", solColor); el("diffBotStop").setAttribute("stop-color", solColor);
+        el("diffTopStop").setAttribute("stop-opacity", (0.28 + 0.44 * mixFrac).toFixed(2)); el("diffMidStop").setAttribute("stop-opacity", (0.50 + 0.28 * mixFrac).toFixed(2));
 
-        // Dirty-checked liquid layer
-        const liquidKey = surfY.toFixed(1) + "|" + state.rpm + "|" + (visualVolMl > 0.01) + "|" + vessel.type;
+        const liquidKey = surfY.toFixed(1) + "|" + state.rpm + "|" + (visualVolMl > 0.01) + "|" + vessel.type + "|" + twoPhase;
         if (liquidKey !== cache.liquidKey) {
           cache.liquidKey = liquidKey;
           el("clippedInterior").setAttribute("clip-path", vessel.type === "flask" ? "url(#flaskInteriorClip)" : "url(#beakerInteriorClip)");
           if (visualVolMl > 0.01) {
-            const meniscusCurve = surfY + 4 + (state.rpm > 0 ? Math.min(11, (state.rpm / 1200) * 11) : 0);
-            el("liquidLayer").innerHTML =
-              '<path d="M200 ' + surfY.toFixed(1) + " Q300 " + meniscusCurve.toFixed(1) + ' 400 ' + surfY.toFixed(1) + ' L400 330 L200 330 Z" fill="url(#diffusionGrad)" />' +
-              '<path d="M200 ' + surfY.toFixed(1) + " Q300 " + meniscusCurve.toFixed(1) + ' 400 ' + surfY.toFixed(1) + '" fill="none" stroke="#0284c7" stroke-width="1.8" opacity="0.85" />';
-          } else { el("liquidLayer").innerHTML = ""; }
+            if (twoPhase) {
+              const midY = (surfY + 322) / 2;
+              el("liquidLayer").innerHTML = '<rect x="200" y="' + surfY.toFixed(1) + '" width="200" height="' + (midY - surfY).toFixed(1) + '" fill="#fef08a" opacity="0.68" /><rect x="200" y="' + midY.toFixed(1) + '" width="200" height="' + (330 - midY).toFixed(1) + '" fill="#bae6fd" opacity="0.78" /><line x1="200" y1="' + midY.toFixed(1) + '" x2="400" y2="' + midY.toFixed(1) + '" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 2" />';
+            } else {
+              const meniscusCurve = surfY + 4 + (state.rpm > 0 ? Math.min(11, (state.rpm / 1200) * 11) : 0);
+              el("liquidLayer").innerHTML = '<path d="M200 ' + surfY.toFixed(1) + " Q300 " + meniscusCurve.toFixed(1) + ' 400 ' + surfY.toFixed(1) + ' L400 330 L200 330 Z" fill="url(#diffusionGrad)" /><path d="M200 ' + surfY.toFixed(1) + " Q300 " + meniscusCurve.toFixed(1) + ' 400 ' + surfY.toFixed(1) + '" fill="none" stroke="#0284c7" stroke-width="1.8" opacity="0.85" />';
+            }
+          } else el("liquidLayer").innerHTML = "";
         }
 
-        // Stirrer animation (only runs when RPM > 0)
         if (state.rpm > 0 && visualVolMl > 1) {
           stirAngle += (state.rpm / 180) * dtReal * 6;
           const barScaleX = Math.max(0.22, Math.abs(Math.cos(stirAngle)));
-          el("stirBarLayer").style.display = "block";
-          el("stirBarRect").setAttribute("transform", "translate(" + (300 - 300 * barScaleX).toFixed(1) + ",0) scale(" + barScaleX.toFixed(2) + ",1)");
-          const swirlY = Math.min(300, surfY + (318 - surfY) * 0.55);
-          const dx = Math.sin(stirAngle) * 18;
-          el("vortexLinesLayer").innerHTML = '<path d="M' + (266 + dx).toFixed(1) + " " + swirlY.toFixed(1) + " Q300 " + (swirlY + 8).toFixed(1) + " " + (334 + dx).toFixed(1) + " " + swirlY.toFixed(1) + '" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.52" />';
+          el("stirBarLayer").style.display = "block"; el("stirBarRect").setAttribute("transform", "translate(" + (300 - 300 * barScaleX).toFixed(1) + ",0) scale(" + barScaleX.toFixed(2) + ",1)");
+          el("vortexLinesLayer").innerHTML = '<path d="M' + (266 + Math.sin(stirAngle) * 18).toFixed(1) + " " + Math.min(300, surfY + 24).toFixed(1) + " Q300 " + Math.min(308, surfY + 32).toFixed(1) + " " + (334 + Math.sin(stirAngle) * 18).toFixed(1) + " " + Math.min(300, surfY + 24).toFixed(1) + '" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.52" />';
           cache.vortexKey = "on";
-        } else if (cache.vortexKey !== "off") {
-          el("stirBarLayer").style.display = "none";
-          el("vortexLinesLayer").innerHTML = "";
-          cache.vortexKey = "off";
-        }
+        } else if (cache.vortexKey !== "off") { el("stirBarLayer").style.display = "none"; el("vortexLinesLayer").innerHTML = ""; cache.vortexKey = "off"; }
 
-        // Dirty-checked solid mound
         const moundKey = m.undissolvedG.toFixed(3);
         if (moundKey !== cache.moundKey) {
           cache.moundKey = moundKey;
-          if (m.undissolvedG > 0.0005) {
-            const moundColor = (state.solutes[state.solutes.length - 1] && (state.solutes[state.solutes.length - 1].solidColor || state.solutes[state.solutes.length - 1].color)) || "#f8fafc";
-            const hMound = Math.min(34, 4 + Math.sqrt(m.undissolvedG) * 12);
-            const wMound = Math.min(68, 22 + Math.sqrt(m.undissolvedG) * 20);
-            el("solidMoundLayer").innerHTML = '<path d="M' + (300 - wMound).toFixed(1) + " 323 Q300 " + (322 - hMound * 1.45).toFixed(1) + " " + (300 + wMound).toFixed(1) + ' 323 Z" fill="' + moundColor + '" stroke="#64748b" stroke-width="0.9" opacity="0.95" />';
-          } else { el("solidMoundLayer").innerHTML = ""; }
+          el("solidMoundLayer").innerHTML = m.undissolvedG > 0.0005 ? '<path d="M' + (300 - Math.min(68, 22 + Math.sqrt(m.undissolvedG) * 20)).toFixed(1) + " 323 Q300 " + (322 - Math.min(34, 4 + Math.sqrt(m.undissolvedG) * 12) * 1.45).toFixed(1) + " " + (300 + Math.min(68, 22 + Math.sqrt(m.undissolvedG) * 20)).toFixed(1) + ' 323 Z" fill="' + ((state.solutes[state.solutes.length - 1] && (state.solutes[state.solutes.length - 1].solidColor || state.solutes[state.solutes.length - 1].color)) || "#f8fafc") + '" stroke="#64748b" stroke-width="0.9" opacity="0.95" />' : "";
         }
 
-        // Capped particles (max 16)
-        if (activeDissolvingColor && visualVolMl > 1 && suspendedParticles.length < 16) {
-          suspendedParticles.push({ x: 300 + (Math.random() - 0.5) * 44, y: 316 - Math.random() * 8, vx: (Math.random() - 0.5) * (state.rpm > 0 ? 1.8 : 0.5), vy: -(0.6 + Math.random() * 1.2), r: 1.2 + Math.random() * 1.1, color: activeDissolvingColor, alpha: 0.9 });
-        }
-        if (suspendedParticles.length > 0) {
-          let partSvg = "";
+        if (activeDissolvingColor && visualVolMl > 1 && suspendedParticles.length < 14) suspendedParticles.push({ x:300 + (Math.random() - 0.5) * 44, y:316 - Math.random() * 8, vx:(Math.random() - 0.5) * 1.2, vy:-(0.6 + Math.random() * 1.1), r:1.3, color:activeDissolvingColor, alpha:0.9 });
+        if (suspendedParticles.length) {
+          let ps = "";
           for (let i = suspendedParticles.length - 1; i >= 0; i--) {
-            const p = suspendedParticles[i];
-            if (state.rpm > 0) p.vx += Math.sin(stirAngle + i) * 0.14;
-            p.x += p.vx; p.y += p.vy; p.alpha -= 0.02 * Math.max(1, state.speed * 0.4);
-            if (p.alpha <= 0.05 || p.y < surfY + 4) suspendedParticles.splice(i, 1);
-            else partSvg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + p.r.toFixed(1) + '" fill="' + p.color + '" opacity="' + p.alpha.toFixed(2) + '" />';
+            const p = suspendedParticles[i]; p.x += p.vx; p.y += p.vy; p.alpha -= 0.02;
+            if (p.alpha <= 0.05 || p.y < surfY + 4) suspendedParticles.splice(i, 1); else ps += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + p.r + '" fill="' + p.color + '" opacity="' + p.alpha.toFixed(2) + '" />';
           }
-          el("dissolvingParticlesLayer").innerHTML = partSvg;
+          el("dissolvingParticlesLayer").innerHTML = ps;
         }
-
-        if (ripples.length > 0) {
-          let ripSvg = "";
-          for (let i = ripples.length - 1; i >= 0; i--) {
-            const rp = ripples[i]; rp.r += 1.4; rp.opacity -= 0.05;
-            if (rp.opacity <= 0 || rp.r > rp.maxR) ripples.splice(i, 1);
-            else ripSvg += '<ellipse cx="300" cy="' + (surfY + 2).toFixed(1) + '" rx="' + rp.r.toFixed(1) + '" ry="' + (rp.r * 0.25).toFixed(1) + '" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="' + rp.opacity.toFixed(2) + '" />';
-          }
-          el("rippleLayer").innerHTML = ripSvg;
-        }
-
         if (solidPourAnim.active) {
-          el("solidPourOverlay").style.display = "block";
-          solidPourAnim.frames--;
-          let gSvg = "";
-          solidPourAnim.grains.forEach(function (g) {
-            if (g.delay > 0) g.delay--;
-            else { g.y += g.vy; if (g.y < 318) gSvg += '<circle cx="' + g.x.toFixed(1) + '" cy="' + g.y.toFixed(1) + '" r="' + g.r.toFixed(1) + '" fill="' + solidPourAnim.color + '" stroke="#475569" stroke-width="0.3" />'; }
-          });
-          el("fallingGrainsLayer").innerHTML = gSvg;
+          el("solidPourOverlay").style.display = "block"; solidPourAnim.frames--;
+          let gs = ""; solidPourAnim.grains.forEach(function (g) { if (g.delay > 0) g.delay--; else { g.y += g.vy; if (g.y < 318) gs += '<circle cx="' + g.x.toFixed(1) + '" cy="' + g.y.toFixed(1) + '" r="' + g.r + '" fill="' + solidPourAnim.color + '" />'; } });
+          el("fallingGrainsLayer").innerHTML = gs;
           if (solidPourAnim.frames <= 0) { solidPourAnim.active = false; el("solidPourOverlay").style.display = "none"; }
         }
-
         if (liquidPourAnim.active) {
-          el("liquidPourOverlay").style.display = "block";
-          el("pisetNozzle").style.display = liquidPourAnim.isPipette ? "none" : "block";
-          el("pipetteTip").style.display = liquidPourAnim.isPipette ? "block" : "none";
-          liquidPourAnim.frames--;
-          if (liquidPourAnim.isDroplet) {
-            let dSvg = "";
-            liquidPourAnim.drops.forEach(function (d) {
-              if (d.delay > 0) d.delay--;
-              else { d.y += d.vy; if (d.y < surfY) dSvg += '<ellipse cx="300" cy="' + d.y.toFixed(1) + '" rx="3.2" ry="5.5" fill="' + liquidPourAnim.color + '" stroke="#0284c7" stroke-width="0.7" />'; else if (d.y < surfY + 7) spawnRipple(16); }
-            });
-            el("pourStreamLayer").innerHTML = dSvg;
-          } else {
-            el("pourStreamLayer").innerHTML = '<line x1="300" y1="70" x2="300" y2="' + Math.max(76, surfY + 2).toFixed(1) + '" stroke="' + liquidPourAnim.color + '" stroke-width="5.5" stroke-linecap="round" opacity="0.82" />';
-            if (liquidPourAnim.frames % 8 === 0) spawnRipple(24);
-          }
+          el("liquidPourOverlay").style.display = "block"; el("pisetNozzle").style.display = liquidPourAnim.isPipette ? "none" : "block"; el("pipetteTip").style.display = liquidPourAnim.isPipette ? "block" : "none"; liquidPourAnim.frames--;
+          el("pourStreamLayer").innerHTML = '<line x1="300" y1="70" x2="300" y2="' + Math.max(76, surfY + 2).toFixed(1) + '" stroke="' + liquidPourAnim.color + '" stroke-width="5" opacity="0.8" />';
           if (liquidPourAnim.frames <= 0) { liquidPourAnim.active = false; el("liquidPourOverlay").style.display = "none"; }
         }
 
-        // Dirty-checked outer glass & stopper
         const outerKey = vessel.id + "|" + state.stopperClosed + "|" + sv.id;
         if (outerKey !== cache.outerKey) {
           cache.outerKey = outerKey;
           if (vessel.type === "flask") {
             el("meniscusLoupeGroup").style.display = "block";
-            el("glassOuterLayer").innerHTML =
-              '<path d="M284 70 L316 70 L316 178 C344 194 386 238 384 286 C383 310 362 325 336 325 L264 325 C238 325 217 310 216 286 C214 238 256 194 284 178 Z" fill="url(#glassBodyGrad)" stroke="#334155" stroke-width="2.6" />' +
-              '<ellipse cx="300" cy="70" rx="18" ry="4" fill="#e2e8f0" stroke="#334155" stroke-width="2" />' +
-              '<line x1="278" y1="118" x2="322" y2="118" stroke="#dc2626" stroke-width="1.6" />' +
-              '<text x="300" y="250" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">' + vessel.capMl + " mL</text>" +
-              '<text x="300" y="265" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">' + sv.formula + " • 20°C • ±" + vessel.tolMl + " mL</text>";
-            el("stopperLayer").innerHTML = state.stopperClosed ? '<path d="M286 48 L314 48 L311 72 L289 72 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.8" /><ellipse cx="300" cy="48" rx="16" ry="5" fill="#f8fafc" stroke="#475569" stroke-width="1.6" />' : "";
+            el("glassOuterLayer").innerHTML = '<path d="M284 70 L316 70 L316 178 C344 194 386 238 384 286 C383 310 362 325 336 325 L264 325 C238 325 217 310 216 286 C214 238 256 194 284 178 Z" fill="url(#glassBodyGrad)" stroke="#334155" stroke-width="2.6" /><line x1="278" y1="118" x2="322" y2="118" stroke="#dc2626" stroke-width="1.6" /><text x="300" y="250" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">' + vessel.capMl + ' mL</text><text x="300" y="265" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">' + sv.formula + ' • ±' + vessel.tolMl + ' mL</text>';
+            el("stopperLayer").innerHTML = state.stopperClosed ? '<path d="M286 48 L314 48 L311 72 L289 72 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.8" />' : "";
           } else {
             el("meniscusLoupeGroup").style.display = "none"; el("stopperLayer").innerHTML = "";
-            el("glassOuterLayer").innerHTML = '<path d="M218 128 L223 134 L223 308 Q223 325 240 325 L360 325 Q377 325 377 308 L377 128 Z" fill="url(#glassBodyGrad)" stroke="#334155" stroke-width="2.6" /><text x="266" y="168" font-size="10.5" font-weight="800" fill="#475569">' + vessel.capMl + " mL (" + sv.formula + ")</text>";
+            el("glassOuterLayer").innerHTML = '<path d="M218 128 L223 134 L223 308 Q223 325 240 325 L360 325 Q377 325 377 308 L377 128 Z" fill="url(#glassBodyGrad)" stroke="#334155" stroke-width="2.6" /><text x="266" y="168" font-size="10.5" font-weight="800" fill="#475569">' + vessel.capMl + ' mL</text>';
           }
         }
-
-        // Dirty-checked loupe
         if (vessel.type === "flask") {
-          const diffMl = visualVolMl - vessel.capMl;
-          const loupeKey = diffMl.toFixed(2) + "|" + solColor;
-          if (loupeKey !== cache.loupeKey) {
-            cache.loupeKey = loupeKey;
-            const menBottomY = 128 + Math.max(-52, Math.min(52, -diffMl * (16 / Math.max(0.25, vessel.tolMl * 4))));
-            el("loupeLiquidLayer").innerHTML = visualVolMl > 0 ? '<path d="M503 ' + (menBottomY - 6).toFixed(1) + " Q536 " + (menBottomY + 6).toFixed(1) + " 569 " + (menBottomY - 6).toFixed(1) + ' L569 198 L503 198 Z" fill="' + solColor + '" opacity="0.72" />' : "";
-            const ring = el("loupeRing"), lText = el("loupeStatusText");
-            if (Math.abs(diffMl) <= vessel.tolMl) { ring.setAttribute("stroke", "#15803d"); lText.setAttribute("fill", "#15803d"); lText.textContent = "TAM ÇİZGİDE"; }
-            else if (diffMl > vessel.tolMl) { ring.setAttribute("stroke", "#dc2626"); lText.setAttribute("fill", "#dc2626"); lText.textContent = "MENİSKÜS AŞILDI"; }
-            else { ring.setAttribute("stroke", "#d97706"); lText.setAttribute("fill", "#d97706"); lText.textContent = "EKSİK (" + diffMl.toFixed(1) + " mL)"; }
+          const diffMl = visualVolMl - vessel.capMl, lk = diffMl.toFixed(2) + "|" + solColor;
+          if (lk !== cache.loupeKey) {
+            cache.loupeKey = lk;
+            const my = 128 + Math.max(-52, Math.min(52, -diffMl * (16 / Math.max(0.25, vessel.tolMl * 4))));
+            el("loupeLiquidLayer").innerHTML = visualVolMl > 0 ? '<path d="M503 ' + (my - 6).toFixed(1) + " Q536 " + (my + 6).toFixed(1) + " 569 " + (my - 6).toFixed(1) + ' L569 198 L503 198 Z" fill="' + solColor + '" opacity="0.72" />' : "";
+            const ok = Math.abs(diffMl) <= vessel.tolMl, over = diffMl > vessel.tolMl;
+            el("loupeRing").setAttribute("stroke", ok ? "#15803d" : (over ? "#dc2626" : "#d97706"));
+            el("loupeStatusText").setAttribute("fill", ok ? "#15803d" : (over ? "#dc2626" : "#d97706"));
+            el("loupeStatusText").textContent = ok ? "TAM ÇİZGİDE" : (over ? "MENİSKÜS AŞILDI" : "EKSİK (" + diffMl.toFixed(1) + " mL)");
           }
         }
 
-        // Throttle numeric DOM text updates to ~10 Hz (every 100 ms)
         if (now - cache.lastUiTs > 100) {
           cache.lastUiTs = now;
           el("iceBathLayer").style.display = state.iceBath ? "block" : "none";
           el("steamLayer").style.display = state.tempC > Math.min(45.0, sv.bp - 18) ? "block" : "none";
-          if (splashFrames > 0) splashFrames--;
-          el("splashLayer").style.display = splashFrames > 0 ? "block" : "none";
-          el("stirLed").setAttribute("fill", state.rpm > 0 ? "#22c55e" : "#64748b");
-          el("stirText").textContent = "MANYETİK KARIŞTIRICI: " + state.rpm + " RPM";
-          el("rpmValueLabel").textContent = state.rpm + " RPM";
+          if (splashFrames > 0) splashFrames--; el("splashLayer").style.display = splashFrames > 0 ? "block" : "none";
+          el("hotplateTopRect").setAttribute("fill", state.heaterOn ? "#dc2626" : "#334155");
+          el("stirLed").setAttribute("fill", state.heaterOn ? "#ef4444" : (state.rpm > 0 ? "#22c55e" : "#64748b"));
+          el("stirText").textContent = "HOTPLATE: " + (state.heaterOn ? state.heaterTargetC + "°C" : "OFF") + " • " + state.rpm + " RPM";
+          el("rpmValueLabel").textContent = state.rpm + " RPM"; el("heaterTempLabel").textContent = state.heaterTargetC + " °C";
           el("btnToggleStopper").textContent = "Cam Tıpa: " + (state.stopperClosed ? "Kapalı" : "Açık");
           el("btnToggleStopper").style.display = vessel.type === "flask" ? "inline-block" : "none";
-          el("mNominalVal").textContent = m.nominalM.toFixed(4) + " M";
-          el("mRealVal").textContent = m.realM.toFixed(4) + " M";
-          el("m20Val").textContent = m.m20.toFixed(4) + " M";
+          el("mNominalVal").textContent = m.nominalM.toFixed(4) + " M"; el("mRealVal").textContent = m.realM.toFixed(4) + " M"; el("m20Val").textContent = m.m20.toFixed(4) + " M";
           el("volReadout").textContent = m.totalV.toFixed(2) + " / " + vessel.capMl + " mL";
           el("dissolvePctVal").textContent = m.dissolvePct.toFixed(1) + " %";
+          el("deltaVVal").textContent = "+" + m.deltaV.toFixed(2) + " mL";
           el("homogPctVal").textContent = Math.round(state.homogeneity) + " %";
           el("tempReadout").textContent = state.tempC.toFixed(2) + " °C";
           el("phMetricLabel").textContent = sv.isAqueous ? "Tahmini pH" : "Ortam (Organik)";
-          el("phReadout").textContent = sv.isAqueous ? m.pH.toFixed(2) : "pH Uygulanamaz";
+          el("phReadout").textContent = sv.isAqueous ? m.pH.toFixed(2) : "pH Yok";
           el("probeLiveTemp").textContent = state.probeTempC.toFixed(2) + " °C";
           el("saturationBadge").style.display = (m.undissolvedG > 0.01 && m.totalV > 0) ? "inline-block" : "none";
         }
-
         rafId = window.requestAnimationFrame(frameLoop);
       }
 
-      document.addEventListener("visibilitychange", function () {
-        if (!document.hidden && rafId === null) {
-          lastTs = performance.now();
-          rafId = window.requestAnimationFrame(frameLoop);
-          renderIncomingFromBalance(false);
-        }
-      });
+      document.addEventListener("visibilitychange", function () { if (!document.hidden && rafId === null) { lastTs = performance.now(); rafId = window.requestAnimationFrame(frameLoop); renderIncomingFromBalance(false); } });
 
       document.addEventListener("DOMContentLoaded", function () {
-        const saved = safeGet(STORAGE_KEY);
-        if (saved && typeof saved === "object") state = Object.assign(createDefaultState(), saved);
-        visualVolMl = getTotalVolumeMl();
-
-        populateVolumeSelect();
-        updateSolventUI();
+        const saved = safeGet(STORAGE_KEY); if (saved && typeof saved === "object") state = Object.assign(createDefaultState(), saved);
+        visualVolMl = getTotalVolumeMl(); populateVolumeSelect(); updateSolventUI();
 
         el("solventSelect").addEventListener("change", function (e) {
-          state.solventId = e.target.value;
-          updateSolventUI();
-          updateDilutionCalc();
-          const sv = getSolvent();
-          if (sv.hazard) showGlpWarn(sv.name + ": " + sv.hazard);
-          else clearGlpWarn();
-          log("Çözücü değiştirildi: " + sv.name + " (" + sv.formula + ", ρ=" + sv.density + " g/mL)");
-          scheduleSave();
+          state.solventId = e.target.value; updateSolventUI(); updateDilutionCalc();
+          const sv = getSolvent(); if (sv.hazard) showGlpWarn(sv.name + ": " + sv.hazard); else clearGlpWarn();
+          log("Çözücü değişti: " + sv.name); scheduleSave();
         });
-
         el("vesselTypeRow").addEventListener("click", function (e) {
           const btn = e.target.closest(".vt-btn"); if (!btn) return;
-          const vtype = btn.getAttribute("data-vtype"); if (vtype === state.vesselType) return;
-          state.vesselType = vtype; state.vesselId = vtype === "flask" ? "flask_250" : "beaker_250";
-          populateVolumeSelect(); el("dilV2Input").value = getVessel().capMl;
-          updateDilutionCalc(); checkOverfill(); scheduleSave();
+          state.vesselType = btn.getAttribute("data-vtype"); state.vesselId = state.vesselType === "flask" ? "flask_250" : "beaker_250";
+          populateVolumeSelect(); el("dilV2Input").value = getVessel().capMl; updateDilutionCalc(); checkOverfill(); scheduleSave();
         });
-
-        el("volumeSelect").addEventListener("change", function (e) {
-          state.vesselId = e.target.value; populateVolumeSelect();
-          el("dilV2Input").value = getVessel().capMl; updateDilutionCalc(); checkOverfill(); scheduleSave();
-        });
-
-        el("btnToggleStopper").addEventListener("click", function () {
-          state.stopperClosed = !state.stopperClosed; cache.outerKey = ""; scheduleSave();
-        });
+        el("volumeSelect").addEventListener("change", function (e) { state.vesselId = e.target.value; populateVolumeSelect(); el("dilV2Input").value = getVessel().capMl; updateDilutionCalc(); checkOverfill(); scheduleSave(); });
+        el("btnToggleStopper").addEventListener("click", function () { state.stopperClosed = !state.stopperClosed; cache.outerKey = ""; scheduleSave(); });
         el("btnInvertShake").addEventListener("click", invertAndShake);
         el("btnResetModule").addEventListener("click", resetModule);
-
         el("btnToggleProbe").addEventListener("click", function () {
           state.probeIn = !state.probeIn;
           el("btnToggleProbe").textContent = state.probeIn ? "🌡 Probu Standa Çıkar" : "🌡 Probu Çözeltiye Daldır";
           el("probeGroup").setAttribute("transform", state.probeIn ? "translate(170, 20)" : "translate(0,0)");
-          el("probeStateLabel").textContent = state.probeIn ? "PROB ÇÖZELTİDE" : "PROB STANDDA";
-          scheduleSave();
+          el("probeStateLabel").textContent = state.probeIn ? "PROB ÇÖZELTİDE" : "PROB STANDDA"; scheduleSave();
         });
-
         el("btnToggleIce").addEventListener("click", function () {
-          state.iceBath = !state.iceBath;
+          state.iceBath = !state.iceBath; if (state.iceBath) state.heaterOn = false;
           el("btnToggleIce").textContent = "🧊 Buz Banyosu: " + (state.iceBath ? "Açık" : "Kapalı");
           el("btnToggleIce").classList.toggle("active-toggle", state.iceBath);
-          scheduleSave();
+          el("btnToggleHeater").textContent = "🔥 Hotplate: " + (state.heaterOn ? "Açık" : "Kapalı");
+          el("btnToggleHeater").classList.toggle("active-heat", state.heaterOn); scheduleSave();
         });
-
+        el("btnToggleHeater").addEventListener("click", function () {
+          if (getVessel().type === "flask") showGlpWarn("ISO 1042 Notu: Balon joje yerine Beher kullanılması önerilir!");
+          state.heaterOn = !state.heaterOn; if (state.heaterOn) state.iceBath = false;
+          el("btnToggleHeater").textContent = "🔥 Hotplate: " + (state.heaterOn ? "Açık" : "Kapalı");
+          el("btnToggleHeater").classList.toggle("active-heat", state.heaterOn);
+          el("btnToggleIce").textContent = "🧊 Buz Banyosu: " + (state.iceBath ? "Açık" : "Kapalı");
+          el("btnToggleIce").classList.toggle("active-toggle", state.iceBath); scheduleSave();
+        });
+        el("heaterTempSlider").addEventListener("input", function (e) { state.heaterTargetC = Number(e.target.value); scheduleSave(); });
         el("rpmSlider").value = String(state.rpm);
         el("rpmSlider").addEventListener("input", function (e) { state.rpm = Number(e.target.value); scheduleSave(); });
-
         el("speedButtonsRow").addEventListener("click", function (e) {
           const btn = e.target.closest("button[data-speed]"); if (!btn) return;
           state.speed = Number(btn.getAttribute("data-speed")) || 1;
-          document.querySelectorAll("#speedButtonsRow button[data-speed]").forEach(function (b) { b.classList.toggle("active-speed", b === btn); });
-          scheduleSave();
+          document.querySelectorAll("#speedButtonsRow button[data-speed]").forEach(function (b) { b.classList.toggle("active-speed", b === btn); }); scheduleSave();
         });
-
-        el("incomingButtonsList").addEventListener("click", function (e) {
-          const btn = e.target.closest("button[data-inc-idx]"); if (!btn) return;
-          addIncomingItemToVessel(Number(btn.getAttribute("data-inc-idx")));
-        });
-        el("btnDismissIncoming").addEventListener("click", function () {
-          try { window.localStorage.removeItem(WEIGHED_QUEUE_KEY); } catch (err) {}
-          renderIncomingFromBalance(true); log("Teraziden gelen kuyruk temizlendi.");
-        });
-
-        // Event-driven bridge check (no heavy polling loop)
+        el("incomingButtonsList").addEventListener("click", function (e) { const b = e.target.closest("button[data-inc-idx]"); if (b) addIncomingItemToVessel(Number(b.getAttribute("data-inc-idx"))); });
+        el("btnDismissIncoming").addEventListener("click", function () { try { window.localStorage.removeItem(WEIGHED_QUEUE_KEY); } catch (e) {} renderIncomingFromBalance(true); });
         window.addEventListener("storage", function (e) { if (e.key === WEIGHED_QUEUE_KEY) renderIncomingFromBalance(true); });
         window.addEventListener("focus", function () { renderIncomingFromBalance(false); });
-
-        el("modeTabsRow").addEventListener("click", function (e) { const tab = e.target.closest(".mode-tab"); if (tab) setMode(tab.getAttribute("data-mode")); });
+        el("modeTabsRow").addEventListener("click", function (e) { const t = e.target.closest(".mode-tab"); if (t) setMode(t.getAttribute("data-mode")); });
         el("btnOpenSolidPicker").addEventListener("click", function () { openPickerModal("solid"); });
         el("btnOpenStockPicker").addEventListener("click", function () { openPickerModal("stock"); });
         el("btnClosePicker").addEventListener("click", closePickerModal);
         el("reagentPickerModal").addEventListener("click", function (e) { if (e.target === el("reagentPickerModal")) closePickerModal(); });
         el("pickerSearchInput").addEventListener("input", renderPickerCards);
         el("pickerChipBar").addEventListener("click", function (e) {
-          const chip = e.target.closest(".chip-btn"); if (!chip) return;
-          modalCategory = chip.getAttribute("data-cat") || "ALL";
-          document.querySelectorAll("#pickerChipBar .chip-btn").forEach(function (b) { b.classList.toggle("active", b === chip); });
-          renderPickerCards();
+          const c = e.target.closest(".chip-btn"); if (!c) return;
+          modalCategory = c.getAttribute("data-cat") || "ALL";
+          document.querySelectorAll("#pickerChipBar .chip-btn").forEach(function (b) { b.classList.toggle("active", b === c); }); renderPickerCards();
         });
-        el("pickerCardGrid").addEventListener("click", function (e) { const card = e.target.closest(".reagent-card"); if (card) selectPickerReagent(card.getAttribute("data-reagent-id")); });
+        el("pickerCardGrid").addEventListener("click", function (e) {
+          const c = e.target.closest(".reagent-card"); if (!c) return;
+          const id = c.getAttribute("data-reagent-id"); if (!id) return;
+          if (modalMode === "stock") { state.selectedStockId = id; const r = getReagentById(id); if (r.stockMolarity) el("dilM1Input").value = r.stockMolarity.toFixed(2); updateDilutionCalc(); }
+          else state.selectedSolidId = id;
+          updatePickerTriggers(); closePickerModal(); scheduleSave();
+        });
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePickerModal(); });
-
         el("btnAddSolid").addEventListener("click", addManualSolid);
-        ["dilM1Input", "dilM2Input", "dilV2Input"].forEach(function (id) { el(id).addEventListener("input", updateDilutionCalc); });
+        ["dilM1Input","dilM2Input","dilV2Input"].forEach(function (id) { el(id).addEventListener("input", updateDilutionCalc); });
         el("btnPipetteStock").addEventListener("click", pipetteStock);
-        el("waterButtonsRow").addEventListener("click", function (e) { const btn = e.target.closest("button[data-water]"); if (btn) addSolvent(Number(btn.getAttribute("data-water"))); });
+        el("waterButtonsRow").addEventListener("click", function (e) { const b = e.target.closest("button[data-water]"); if (b) addSolvent(Number(b.getAttribute("data-water"))); });
         el("btnFillToMark").addEventListener("click", fillToMark);
-        el("exportButtonsRow").addEventListener("click", function (e) { const btn = e.target.closest("button[data-export]"); if (btn) exportSolution(btn.getAttribute("data-export")); });
+        el("btnExportBench").addEventListener("click", exportToBench);
 
-        setMode(state.mode || "solid");
-        el("dilV2Input").value = getVessel().capMl;
-        updatePickerTriggers();
-        updateDilutionCalc();
-        renderIncomingFromBalance(true);
-        log("Modül 2: Çözelti Hazırlama & Seyreltme v4 hazır (optimize + çoklu çözücü).");
+        setMode(state.mode || "solid"); el("dilV2Input").value = getVessel().capMl;
+        updatePickerTriggers(); updateDilutionCalc(); renderIncomingFromBalance(true);
+        log("101Lab — Çözelti Hazırlama hazır.");
         rafId = window.requestAnimationFrame(frameLoop);
       });
     })();
   </script>
 </body>
 </html>
-
