@@ -716,6 +716,31 @@
       ];
       const ACID_HYDROLYSIS_SALTS = new Set(["pb_no3_2", "cuso4", "cuso4_5h2o", "niso4_6h2o", "znso4_7h2o", "cocl2_6h2o"]);
 
+      const DRIFT_PROFILES = {
+        naoh: { mode: "hygroscopic", rateUgPerTick: 180, label: "Nem çeker (higroskopik)" },
+        koh: { mode: "hygroscopic", rateUgPerTick: 200, label: "Çok yüksek nem/CO2 çekimi" },
+        fecl3: { mode: "hygroscopic", rateUgPerTick: 190, label: "Şiddetli nem çekimi ve hidroliz" },
+        cacl2: { mode: "hygroscopic", rateUgPerTick: 210, label: "Çok kuvvetli higroskopik" },
+        cuso4: { mode: "hygroscopic", rateUgPerTick: 140, label: "Susuz tuz; nem çeker" },
+        nai: { mode: "hygroscopic", rateUgPerTick: 120, label: "Nem çekici halojenür" },
+        ba_oh_2: { mode: "hygroscopic", rateUgPerTick: 130, label: "Nem ve CO2 ile BaCO3" },
+        h2so4: { mode: "mixed_hygro", rateUgPerTick: 150, label: "Kuvvetli higroskopik (%98 H2SO4)" },
+        hcl: { mode: "volatile", rateUgPerTick: 260, label: "Uçucu HCl(g) buhar kaybı" },
+        hno3: { mode: "volatile", rateUgPerTick: 240, label: "NOx / asit buhar kaybı" },
+        asetik_asit: { mode: "volatile", rateUgPerTick: 180, label: "Uçucu organik asit kaybı" },
+        nh3_aq: { mode: "volatile", rateUgPerTick: 300, label: "Hızlı NH3 buharlaşması" },
+        h2o2: { mode: "volatile", rateUgPerTick: 160, label: "O2 bozunma / buhar kaybı" },
+        etanol: { mode: "volatile", rateUgPerTick: 220, label: "Uçucu alkol buharlaşması" },
+        metanol: { mode: "volatile", rateUgPerTick: 250, label: "Hızlı metanol buharlaşması" },
+        izopropanol: { mode: "volatile", rateUgPerTick: 210, label: "Uçucu IPA buharlaşması" },
+        aseton: { mode: "volatile", rateUgPerTick: 320, label: "Çok uçucu keton buharlaşması" },
+        hekzan: { mode: "volatile", rateUgPerTick: 340, label: "Çok uçucu apolar buharlaşma" },
+        dietil_eter: { mode: "volatile", rateUgPerTick: 380, label: "Aşırı uçucu eter buharlaşması" },
+        i2: { mode: "volatile", rateUgPerTick: 110, label: "Süblimasyon kaybı" }
+      };
+      const loggedDriftIds = new Set();
+
+
       const UG_PER_GRAM = 1000000;
       const READABILITY_UG = 100;
       const MAX_CAPACITY_UG = Math.round(MAX_CAPACITY_G * UG_PER_GRAM);
@@ -1292,20 +1317,54 @@
 
         let drifted = false;
         if (!state.isLocked && state.containerOnPan && state.items.length) {
+          const bottleOpen = (state.containerId === "tartim_sisesi" && !state.bottleCapClosed);
           state.items.forEach(function (it) {
-            if (it.prop === "higroskopik" && doorsOpen) { it.grams += 0.00016; drifted = true; }
-            else if ((it.prop === "ucucu" || it.prop === "organik_cozucu") && (doorsOpen || (state.containerId === "tartim_sisesi" && !state.bottleCapClosed))) {
-              const loss = doorsOpen ? 0.00024 : 0.00010;
-              if (it.grams > loss) { it.grams -= loss; drifted = true; }
+            const curUg = typeof it.massUg === "number" ? it.massUg : toUg(it.grams);
+            const prof = DRIFT_PROFILES[it.id] || null;
+            if ((it.prop === "higroskopik" || (prof && (prof.mode === "hygroscopic" || prof.mode === "mixed_hygro"))) && doorsOpen) {
+              const gainUg = prof ? prof.rateUgPerTick : 160;
+              const nextUg = curUg + gainUg;
+              it.massUg = nextUg;
+              it.grams = ugToG(nextUg);
+              drifted = true;
+              if (!loggedDriftIds.has("gain:" + it.id)) {
+                loggedDriftIds.add("gain:" + it.id);
+                log("Nem çekimi aktif (" + it.formula + "): kapı açıkken kütle artıyor.");
+              }
+            } else if ((it.prop === "ucucu" || it.prop === "organik_cozucu" || (prof && prof.mode === "volatile")) && (doorsOpen || bottleOpen)) {
+              const baseLoss = prof ? prof.rateUgPerTick : 240;
+              const lossUg = doorsOpen ? baseLoss : Math.round(baseLoss * 0.42);
+              if (curUg > lossUg) {
+                const nextUg = curUg - lossUg;
+                it.massUg = nextUg;
+                it.grams = ugToG(nextUg);
+                drifted = true;
+                if (!loggedDriftIds.has("loss:" + it.id)) {
+                  loggedDriftIds.add("loss:" + it.id);
+                  log("Buharlaşma/uçuculuk aktif (" + it.formula + "): kütle azalıyor.");
+                }
+              }
             }
           });
+          if (drifted) {
+            const tbody = el("panTableBody");
+            if (tbody) {
+              tbody.innerHTML = state.items.map(function (it) {
+                const ug = typeof it.massUg === "number" ? it.massUg : toUg(it.grams);
+                return "<tr><td>" + it.name + " (" + it.formula + ")</td><td>" + (it.phase === "sivi" ? "Sıvı" : "Katı") + "</td><td>" + formatUg4(ug) + "</td><td>" + it.f.toFixed(4) + "</td></tr>";
+              }).join("");
+            }
+          }
         }
-
-        const gross = getGrossWeight(), liveNet = gross - state.tareOffset;
+        const grossUg = getGrossWeightUg();
+        const tareUg = typeof state.tareOffsetUg === "number" ? state.tareOffsetUg : toUg(state.tareOffset);
+        const gross = ugToG(grossUg);
+        const liveNetUg = grossUg - tareUg;
+        const liveNet = ugToG(liveNetUg);
         const effectiveNet = state.isLocked && state.lockedWeightG !== null ? state.lockedWeightG : liveNet;
-        el("grossReadout").textContent = gross.toFixed(4) + " g";
-        el("tareReadout").textContent = state.tareOffset.toFixed(4) + " g";
-        el("netReadout").textContent = effectiveNet.toFixed(4) + " g";
+        el("grossReadout").textContent = formatUg4(grossUg) + " g";
+        el("tareReadout").textContent = formatUg4(tareUg) + " g";
+        el("netReadout").textContent = (state.isLocked && state.lockedWeightG !== null) ? Number(state.lockedWeightG).toFixed(4) + " g" : formatUg4(liveNetUg) + " g";
 
         if (isOverload(gross)) {
           ledBox.className = "led-display overload";
@@ -1327,7 +1386,7 @@
           displayWeight += (liveNet - displayWeight) * 0.34;
           if (Math.abs(liveNet - displayWeight) < 0.00005) displayWeight = liveNet;
           const jitter = doorsOpen ? (Math.random() - 0.5) * 0.0004 : (settleTimer > 0 ? (Math.random() - 0.5) * 0.0002 : 0);
-          ledWeight.textContent = (displayWeight + jitter).toFixed(4) + " g";
+          const dispUg = toUg(displayWeight + jitter); ledWeight.textContent = formatUg4(dispUg) + " g";
 
           if (settleTimer > 0) {
             settleTimer--;
@@ -1405,7 +1464,7 @@
         el("btnUndo").addEventListener("click", undoLastAddition);
         el("btnSendHazirlama").addEventListener("click", sendToHazirlama);
 
-        displayWeight = getGrossWeight() - state.tareOffset;
+        displayWeight = ugToG(getGrossWeightUg() - (typeof state.tareOffsetUg === "number" ? state.tareOffsetUg : toUg(state.tareOffset)));
         updateFactorInfo();
         updateVisuals();
         loopTimer = setInterval(simulationTick, 100);
